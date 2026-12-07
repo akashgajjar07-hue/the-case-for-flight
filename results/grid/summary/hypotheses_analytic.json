@@ -1,0 +1,67 @@
+{
+  "H1": {
+    "best_case_saving_aed": -3.19,
+    "combinations": 1296,
+    "note": "True by construction of the tested ranges: the largest handling saving is below the cheapest drone attempt.",
+    "status": "supported",
+    "worst_case_saving_aed": -78.84
+  },
+  "H2": {
+    "archetypes": [
+      {
+        "archetype": "compact_urban",
+        "base_e_star": 225108,
+        "holds": true,
+        "max_over_min": {
+          "envelope": 1.6859,
+          "fixed_opex": null,
+          "road_rate": null
+        }
+      },
+      {
+        "archetype": "dispersed_industrial",
+        "base_e_star": 8049,
+        "holds": true,
+        "max_over_min": {
+          "envelope": 1.6081,
+          "fixed_opex": 3.9707,
+          "road_rate": 7.5241
+        }
+      }
+    ],
+    "note": "A null ratio means at least one tested value has no finite break-even volume.",
+    "status": "supported"
+  },
+  "H4": {
+    "by_group": [
+      {
+        "archetype": "compact_urban",
+        "envelope": "conservative",
+        "marginal": 780,
+        "reversed": 708
+      },
+      {
+        "archetype": "compact_urban",
+        "envelope": "permissive",
+        "marginal": 954,
+        "reversed": 852
+      },
+      {
+        "archetype": "dispersed_industrial",
+        "envelope": "conservative",
+        "marginal": 3693,
+        "reversed": 3324
+      },
+      {
+        "archetype": "dispersed_industrial",
+        "envelope": "permissive",
+        "marginal": 3951,
+        "reversed": 3585
+      }
+    ],
+    "marginal_rows": 9378,
+    "reversed_rows": 8469,
+    "reversed_share": 0.90307,
+    "status": "not supported"
+  }
+}

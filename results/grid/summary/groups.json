@@ -1,0 +1,274 @@
+[
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 0,
+    "invest": 3930,
+    "invest_n": {
+      "1": 1884,
+      "2": 0,
+      "4": 2046
+    },
+    "invest_share": 0.03328,
+    "no_feasible": 19683,
+    "no_gain": 94485,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 30,
+    "invest": 3816,
+    "invest_n": {
+      "1": 1815,
+      "2": 0,
+      "4": 2001
+    },
+    "invest_share": 0.03231,
+    "no_feasible": 19683,
+    "no_gain": 94599,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 122,
+    "invest": 3534,
+    "invest_n": {
+      "1": 1626,
+      "2": 0,
+      "4": 1908
+    },
+    "invest_share": 0.02992,
+    "no_feasible": 19683,
+    "no_gain": 94881,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 186,
+    "invest": 3375,
+    "invest_n": {
+      "1": 1545,
+      "2": 0,
+      "4": 1830
+    },
+    "invest_share": 0.02858,
+    "no_feasible": 19683,
+    "no_gain": 95040,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 0,
+    "invest": 5559,
+    "invest_n": {
+      "1": 2991,
+      "2": 0,
+      "4": 2568
+    },
+    "invest_share": 0.04707,
+    "no_feasible": 19683,
+    "no_gain": 92856,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 30,
+    "invest": 5436,
+    "invest_n": {
+      "1": 2907,
+      "2": 0,
+      "4": 2529
+    },
+    "invest_share": 0.04603,
+    "no_feasible": 19683,
+    "no_gain": 92979,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 122,
+    "invest": 4965,
+    "invest_n": {
+      "1": 2562,
+      "2": 0,
+      "4": 2403
+    },
+    "invest_share": 0.04204,
+    "no_feasible": 19683,
+    "no_gain": 93450,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "compact_urban",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 186,
+    "invest": 4677,
+    "invest_n": {
+      "1": 2382,
+      "2": 0,
+      "4": 2295
+    },
+    "invest_share": 0.0396,
+    "no_feasible": 19683,
+    "no_gain": 93738,
+    "station": "OMAA",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 0,
+    "invest": 12261,
+    "invest_n": {
+      "1": 3810,
+      "2": 5481,
+      "4": 2970
+    },
+    "invest_share": 0.10382,
+    "no_feasible": 39366,
+    "no_gain": 66471,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 30,
+    "invest": 11892,
+    "invest_n": {
+      "1": 3666,
+      "2": 5352,
+      "4": 2874
+    },
+    "invest_share": 0.1007,
+    "no_feasible": 39366,
+    "no_gain": 66840,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 122,
+    "invest": 11172,
+    "invest_n": {
+      "1": 3372,
+      "2": 5058,
+      "4": 2742
+    },
+    "invest_share": 0.0946,
+    "no_feasible": 39366,
+    "no_gain": 67560,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "conservative",
+    "grounding_days": 186,
+    "invest": 10824,
+    "invest_n": {
+      "1": 3243,
+      "2": 4902,
+      "4": 2679
+    },
+    "invest_share": 0.09165,
+    "no_feasible": 39366,
+    "no_gain": 67908,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 0,
+    "invest": 18216,
+    "invest_n": {
+      "1": 6573,
+      "2": 11643,
+      "4": 0
+    },
+    "invest_share": 0.15424,
+    "no_feasible": 39366,
+    "no_gain": 60516,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 30,
+    "invest": 17862,
+    "invest_n": {
+      "1": 6381,
+      "2": 11481,
+      "4": 0
+    },
+    "invest_share": 0.15125,
+    "no_feasible": 39366,
+    "no_gain": 60870,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 122,
+    "invest": 16680,
+    "invest_n": {
+      "1": 5706,
+      "2": 10974,
+      "4": 0
+    },
+    "invest_share": 0.14124,
+    "no_feasible": 39366,
+    "no_gain": 62052,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "combinations": 118098,
+    "envelope": "permissive",
+    "grounding_days": 186,
+    "invest": 15801,
+    "invest_n": {
+      "1": 5283,
+      "2": 10518,
+      "4": 0
+    },
+    "invest_share": 0.1338,
+    "no_feasible": 39366,
+    "no_gain": 62931,
+    "station": "OMAL",
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  }
+]
