@@ -32,6 +32,7 @@ class Params:
     deterministic_fail_every: int = 0       # F18 only
     road_kg_per_km: float = 0.23
     drone_kg_per_km: float = 0.025
+    courier_extra_min: float = 0.0          # Gate 1 test only: courier minutes charged beyond driving
 
 
 @dataclass
@@ -124,7 +125,7 @@ class DaySim:
         end = deliver + s.road.handover + back
         if end > s.road.hard_stop:
             return None
-        base = (out + back) / 60.0 * s.p.c_time + (s.net.km[0, lane + 1] + s.net.km[lane + 1, 0]) * s.p.c_km
+        base = (out + back + s.p.courier_extra_min) / 60.0 * s.p.c_time + (s.net.km[0, lane + 1] + s.net.km[lane + 1, 0]) * s.p.c_km
         return c, assigned, depart, deliver, end, base
 
     def courier_cost(self, trip):
@@ -304,7 +305,8 @@ class Simulation:
         self.drone_km = net.drone_km(params.detour)
         self.tau = net.tau(params.detour, params.speed, params.turnaround)
         cong = road.mean_arrival_congestion()
-        self.c_ded = 2 * net.lane_minutes * cong / 60 * params.c_time + 2 * net.lane_km * params.c_km
+        self.c_ded = ((2 * net.lane_minutes * cong + params.courier_extra_min) / 60 * params.c_time
+                      + 2 * net.lane_km * params.c_km)
         self.record = record_resources
         count, days = len(demand), len(demand.start) - 1
         self.delivered = np.full(count, np.nan)

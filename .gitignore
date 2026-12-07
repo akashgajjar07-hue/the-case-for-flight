@@ -28,3 +28,7 @@ __pycache__/
 results/checkpoints/units.jsonl
 results/audit/prepublish.json
 results/audit/lighthouse.json
+reviews/
+references/
+*legacy*
+dist/

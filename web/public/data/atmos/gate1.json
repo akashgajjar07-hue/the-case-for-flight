@@ -1,0 +1,1009 @@
+{
+  "baseline_config_hash": "9eee562ffca03d89",
+  "baseline_files": {
+    "results/des/summary/runs.csv": "d3f1d3b1972d8f3837261129e0f6b197ce05301698fc231a24f09093e951811f",
+    "results/des/summary/verdicts.json": "7fbe1cf2362888ff206820b3846a4c306a309b2abd98964deb08beecb33ef862",
+    "results/exposure/summary/exposure.json": "3ea15f6407aead07e20548fead2b4cf147761d3add32504ee53cbc3be0946cf3",
+    "results/grid/summary/groups.json": "3ff5009c57d3e4ec6a11f489f9a73fc1d3a53bbc84610153610c852ebe4ce4ce"
+  },
+  "disclosures": {
+    "drone_prelaunch_delay": "none in the model",
+    "regulatory_status": "Unknown",
+    "safety": "Not assessed",
+    "weekdays_only_check": "not run"
+  },
+  "fleet_check": [
+    {
+      "courier_trips_avoided": 503,
+      "demand": 30,
+      "drone_attempts": 594,
+      "drone_running_cost_aed": 10688,
+      "net_running_saving_aed": 38980,
+      "road_cost_saved_aed": 49668,
+      "urgent_on_time_drone": 0.9969,
+      "urgent_on_time_road": 0.9935
+    },
+    {
+      "courier_trips_avoided": 1624,
+      "demand": 60,
+      "drone_attempts": 2115,
+      "drone_running_cost_aed": 38075,
+      "net_running_saving_aed": 112934,
+      "road_cost_saved_aed": 151009,
+      "urgent_on_time_drone": 0.9463,
+      "urgent_on_time_road": 0.8828
+    },
+    {
+      "courier_trips_avoided": 1200,
+      "demand": 120,
+      "drone_attempts": 5441,
+      "drone_running_cost_aed": 97932,
+      "net_running_saving_aed": 23323,
+      "road_cost_saved_aed": 121254,
+      "urgent_on_time_drone": 0.7257,
+      "urgent_on_time_road": 0.3227
+    }
+  ],
+  "headlines": [
+    {
+      "claim": "City network, cautious weather: tested combinations that favoured drones",
+      "id": "city_invest",
+      "note": "Unchanged when courier handover and waiting time are also charged (urgent-only and drone-first).",
+      "source_key": "results/des/summary/verdicts.json#/0/invest",
+      "status": "verified",
+      "value": {
+        "k": 0,
+        "of": 243
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Industrial network, cautious weather: tested combinations that favoured drones",
+      "id": "industrial_invest",
+      "note": "Under the specified road-cost rule. Charging courier handover and waiting time raises it (see road_cost_rule).",
+      "source_key": "results/des/summary/verdicts.json#/3/invest",
+      "status": "verified",
+      "value": {
+        "k": 6,
+        "of": 243
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Cases where 'drone only for urgent parcels' had lower yearly running cost than 'lowest expected cost while on time'",
+      "id": "h5_urgent_only_cheaper",
+      "note": "Running cost = road cost plus drone attempts; excludes ownership and fixed cost. Cautious limits, recorded weather, no no-fly period. Paired 95% intervals. Unchanged under both alternative road-cost rules.",
+      "source_key": "results/des/summary/hypotheses_des.json#/H5/p3_cheaper_than_p2",
+      "status": "verified",
+      "value": {
+        "k": 16,
+        "of": 18,
+        "other_way": 2
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Borderline calculated investments that lost their value under a 122-day no-fly stress",
+      "id": "h4_reversed",
+      "note": "Calculated rows, not businesses or probabilities. About nine in ten under every road-cost rule tested.",
+      "source_key": "results/grid/summary/hypotheses_analytic.json#/H4/reversed_rows",
+      "status": "verified",
+      "value": {
+        "borderline": "positive value no greater than 15% of the purchase cost",
+        "days": 122,
+        "k": 8469,
+        "of": 9378,
+        "share": 0.90307
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Matched cases where recorded weather gave clearly higher busy-day backup trips than shuffled weather",
+      "id": "h3_fallback_peaks",
+      "note": "Paired 95% intervals over simulation seeds. No mechanism is claimed.",
+      "source_key": "results/des/summary/hypotheses_des.json#/H3",
+      "status": "verified",
+      "value": {
+        "higher": 0,
+        "lower": 30,
+        "of": 36,
+        "unclear": 6
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Legacy explanation that the dispatcher's weather guess causes the H3 result",
+      "id": "legacy_h3_mechanism",
+      "note": "Not demonstrated from the run ledgers.",
+      "source_key": null,
+      "status": "removed",
+      "value": null,
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Legacy ranking of inputs by how often they flip the answer",
+      "id": "legacy_flip_ranking",
+      "note": "Mixed two comparison definitions and included zero demand.",
+      "source_key": null,
+      "status": "removed",
+      "value": null,
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Share of daytime hours passing the assumed limits",
+      "id": "pass_share_OMAA_conservative",
+      "note": "Airport reports used as a stand-in for a business site.",
+      "source_key": "results/exposure/summary/exposure.json#/stations/OMAA/conservative",
+      "status": "verified",
+      "value": {
+        "block": 0.24042,
+        "mean_closure_h": 4.628,
+        "mean_closure_shuffled_h": 1.721,
+        "pass": 0.75932,
+        "unknown": 0.00026
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Share of daytime hours passing the assumed limits",
+      "id": "pass_share_OMAA_permissive",
+      "note": "Airport reports used as a stand-in for a business site.",
+      "source_key": "results/exposure/summary/exposure.json#/stations/OMAA/permissive",
+      "status": "verified",
+      "value": {
+        "block": 0.01685,
+        "mean_closure_h": 2.156,
+        "mean_closure_shuffled_h": 1.056,
+        "pass": 0.98289,
+        "unknown": 0.00026
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Share of daytime hours passing the assumed limits",
+      "id": "pass_share_OMAL_conservative",
+      "note": "Airport reports used as a stand-in for a business site.",
+      "source_key": "results/exposure/summary/exposure.json#/stations/OMAL/conservative",
+      "status": "verified",
+      "value": {
+        "block": 0.31394,
+        "mean_closure_h": 5.854,
+        "mean_closure_shuffled_h": 2.444,
+        "pass": 0.68576,
+        "unknown": 0.00029
+      },
+      "version": "gate1-2026-12-08"
+    },
+    {
+      "claim": "Share of daytime hours passing the assumed limits",
+      "id": "pass_share_OMAL_permissive",
+      "note": "Airport reports used as a stand-in for a business site.",
+      "source_key": "results/exposure/summary/exposure.json#/stations/OMAL/permissive",
+      "status": "verified",
+      "value": {
+        "block": 0.02477,
+        "mean_closure_h": 2.679,
+        "mean_closure_shuffled_h": 1.092,
+        "pass": 0.97494,
+        "unknown": 0.00029
+      },
+      "version": "gate1-2026-12-08"
+    }
+  ],
+  "industrial_lanes": {
+    "chosen_options": [
+      {
+        "combinations": 6,
+        "demand": 60,
+        "envelope": "conservative",
+        "grounding": 0,
+        "n": 2,
+        "policy": "P3"
+      },
+      {
+        "combinations": 5,
+        "demand": 60,
+        "envelope": "conservative",
+        "grounding": 122,
+        "n": 2,
+        "policy": "P3"
+      },
+      {
+        "combinations": 15,
+        "demand": 60,
+        "envelope": "permissive",
+        "grounding": 0,
+        "n": 2,
+        "policy": "P3"
+      }
+    ],
+    "flown_road_km": [
+      12.8,
+      24.1,
+      30.1
+    ],
+    "flown_straight_km": [
+      6.9,
+      19.7,
+      21.7
+    ],
+    "lanes_flown": 8,
+    "lanes_total": 8,
+    "network_road_km": [
+      12.8,
+      24.1,
+      30.1
+    ],
+    "network_straight_km": [
+      6.9,
+      19.7,
+      21.7
+    ],
+    "not_modelled": "aircraft range, battery endurance and payload",
+    "source": "data/interim/lanes.json (from OpenStreetMap) and per-shipment run ledgers",
+    "successful_drone_deliveries": 278792,
+    "unit": "km, one way, hub to facility: min, median, max across lanes"
+  },
+  "replay_matched_across_rules": true,
+  "road_cost_rule": {
+    "alternatives_extra_minutes": {
+      "baseline": 0,
+      "handover": 5,
+      "lag_and_handover": 20
+    },
+    "baseline": "A courier trip costs driving time and distance (specification v0.3 section 5.6). Loading and stop time on scheduled vans are covered by the per-parcel handling charge (section 4.4).",
+    "city_invest_of_243": {
+      "baseline": 0,
+      "handover": 0,
+      "lag_and_handover": 0
+    },
+    "group_verdicts_change": false,
+    "h4": {
+      "0": {
+        "marginal_rows": 9378,
+        "reversed_rows": 8469,
+        "reversed_share": 0.90307,
+        "status": "not supported"
+      },
+      "20": {
+        "marginal_rows": 11268,
+        "reversed_rows": 10320,
+        "reversed_share": 0.91587,
+        "status": "not supported"
+      },
+      "5": {
+        "marginal_rows": 9786,
+        "reversed_rows": 8886,
+        "reversed_share": 0.90803,
+        "status": "not supported"
+      }
+    },
+    "h5": {
+      "0": {
+        "cases": 18,
+        "cost_aware_cheaper": 2,
+        "urgent_only_cheaper": 16
+      },
+      "20": {
+        "cases": 18,
+        "cost_aware_cheaper": 2,
+        "urgent_only_cheaper": 16
+      },
+      "5": {
+        "cases": 18,
+        "cost_aware_cheaper": 2,
+        "urgent_only_cheaper": 16
+      }
+    },
+    "industrial_invest_of_243": {
+      "baseline": {
+        "conservative_g0": 6,
+        "conservative_g122": 5,
+        "permissive_g0": 15
+      },
+      "handover": {
+        "conservative_g0": 8,
+        "conservative_g122": 6,
+        "permissive_g0": 15
+      },
+      "lag_and_handover": {
+        "conservative_g0": 12,
+        "conservative_g122": 10,
+        "permissive_g0": 24
+      }
+    },
+    "limit": "Alternative counts reprice urgent-only and drone-first exactly; the cost-aware rule would need a rerun, so alternative industrial counts could be higher.",
+    "repricing_check_max_error_aed": 0.0004999998491257429
+  },
+  "sensitivity_common_scenario": {
+    "compact_urban": [
+      {
+        "best_dnpv": [
+          -405487.3,
+          -746658.11,
+          -1315276.12
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "fixed_opex",
+        "label": "Drone fixed cost per year",
+        "tested": [
+          60000.0,
+          150000.0,
+          300000.0
+        ]
+      },
+      {
+        "best_dnpv": [
+          -646658.11,
+          -746658.11,
+          -1296658.11
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "capex",
+        "label": "Drone and hub capital",
+        "tested": [
+          "low",
+          "base",
+          "high"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -558621.54,
+          -746658.11,
+          -902060.22
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "horizon",
+        "label": "Horizon (years)",
+        "tested": [
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "best_dnpv": [
+          -768248.26,
+          -763671.34,
+          -746658.11,
+          -689590.68,
+          -530229.38
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "eligible_per_day",
+        "label": "Eligible parcels per day",
+        "tested": [
+          10,
+          30,
+          60,
+          120,
+          240
+        ]
+      },
+      {
+        "best_dnpv": [
+          -824340.98,
+          -746658.11,
+          -683404.34
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "discount",
+        "label": "Discount rate",
+        "tested": [
+          0.05,
+          0.1,
+          0.15
+        ]
+      },
+      {
+        "best_dnpv": [
+          -771214.64,
+          -746658.11,
+          -691247.42
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "road_rate",
+        "label": "Road cost level (driver time and km)",
+        "tested": [
+          "low",
+          "base",
+          "high"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -709610.32,
+          -746658.11,
+          -765257.68
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "urgent_deadline",
+        "label": "Urgent deadline (minutes)",
+        "tested": [
+          60,
+          90,
+          120
+        ]
+      },
+      {
+        "best_dnpv": [
+          -763128.04,
+          -746658.11,
+          -713718.24
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "urgent_share",
+        "label": "Urgent share",
+        "tested": [
+          0.05,
+          0.2,
+          0.5
+        ]
+      },
+      {
+        "best_dnpv": [
+          -761178.31,
+          -746658.11,
+          -716668.5
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "batch_interval",
+        "label": "Minutes between van runs",
+        "tested": [
+          30,
+          60,
+          120
+        ]
+      },
+      {
+        "best_dnpv": [
+          -728074.34,
+          -746658.11,
+          -768958.63
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "c_d",
+        "label": "Cost per drone attempt",
+        "tested": [
+          8.0,
+          18.0,
+          30.0
+        ]
+      },
+      {
+        "best_dnpv": [
+          -758400.82,
+          -746658.11,
+          -733243.07
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "congestion",
+        "label": "Road congestion",
+        "tested": [
+          "low",
+          "base",
+          "high"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -746658.11,
+          -734239.68
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "salvage_share",
+        "label": "Salvage share",
+        "tested": [
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "best_dnpv": [
+          -742829.73,
+          -746658.11,
+          -753710.38
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "p_fb",
+        "label": "Fallback probability",
+        "tested": [
+          0.02,
+          0.08333333333333333,
+          0.2
+        ]
+      },
+      {
+        "best_dnpv": [
+          -746658.11,
+          -739468.77
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "envelope",
+        "label": "Weather envelope",
+        "tested": [
+          "conservative",
+          "permissive"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -746658.11,
+          -747109.36,
+          -748325.89,
+          -748940.29
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "grounding_days",
+        "label": "Grounding days in year 1",
+        "tested": [
+          0,
+          30,
+          122,
+          186
+        ]
+      },
+      {
+        "best_dnpv": [
+          -746658.11,
+          -746648.8
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "unknown_as_pass",
+        "label": "Unknown weather hours counted as",
+        "tested": [
+          "closed",
+          "open"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -746658.11,
+          -746658.11,
+          -746658.11
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "detour",
+        "label": "Flight detour factor",
+        "tested": [
+          1.2,
+          1.4,
+          1.6
+        ]
+      },
+      {
+        "best_dnpv": [
+          -746658.11,
+          -746658.11,
+          -746658.11
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "drone_speed",
+        "label": "Drone speed (m/s)",
+        "tested": [
+          10.0,
+          15.0,
+          20.0
+        ]
+      }
+    ],
+    "dispersed_industrial": [
+      {
+        "best_dnpv": [
+          -737148.24,
+          -589240.39,
+          -285068.84,
+          280869.66,
+          1526177.1
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN",
+          "INVEST",
+          "NO_FEASIBLE_SERVICE"
+        ],
+        "input": "eligible_per_day",
+        "label": "Eligible parcels per day",
+        "tested": [
+          10,
+          30,
+          60,
+          120,
+          240
+        ]
+      },
+      {
+        "best_dnpv": [
+          -647730.72,
+          -285068.84,
+          320254.91
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "INVEST"
+        ],
+        "input": "urgent_share",
+        "label": "Urgent share",
+        "tested": [
+          0.05,
+          0.2,
+          0.5
+        ]
+      },
+      {
+        "best_dnpv": [
+          56101.96,
+          -285068.84,
+          -853686.86
+        ],
+        "decisions": [
+          "INVEST",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "fixed_opex",
+        "label": "Drone fixed cost per year",
+        "tested": [
+          60000.0,
+          150000.0,
+          300000.0
+        ]
+      },
+      {
+        "best_dnpv": [
+          -556791.76,
+          -285068.84,
+          316796.61
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "INVEST"
+        ],
+        "input": "road_rate",
+        "label": "Road cost level (driver time and km)",
+        "tested": [
+          "low",
+          "base",
+          "high"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -185068.84,
+          -285068.84,
+          -835068.84
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "capex",
+        "label": "Drone and hub capital",
+        "tested": [
+          "low",
+          "base",
+          "high"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -106611.37,
+          -285068.84,
+          -470221.81
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "urgent_deadline",
+        "label": "Urgent deadline (minutes)",
+        "tested": [
+          60,
+          90,
+          120
+        ]
+      },
+      {
+        "best_dnpv": [
+          -382202.63,
+          -285068.84,
+          -154810.7
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "batch_interval",
+        "label": "Minutes between van runs",
+        "tested": [
+          30,
+          60,
+          120
+        ]
+      },
+      {
+        "best_dnpv": [
+          -405673.15,
+          -285068.84,
+          -190506.89
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "congestion",
+        "label": "Road congestion",
+        "tested": [
+          "low",
+          "base",
+          "high"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -285068.84,
+          -96024.21
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "envelope",
+        "label": "Weather envelope",
+        "tested": [
+          "conservative",
+          "permissive"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -219337.57,
+          -285068.84,
+          -363946.37
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "c_d",
+        "label": "Cost per drone attempt",
+        "tested": [
+          8.0,
+          18.0,
+          30.0
+        ]
+      },
+      {
+        "best_dnpv": [
+          -243485.41,
+          -285068.84,
+          -361669.9
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "p_fb",
+        "label": "Fallback probability",
+        "tested": [
+          0.02,
+          0.08333333333333333,
+          0.2
+        ]
+      },
+      {
+        "best_dnpv": [
+          -255807.31,
+          -285068.84,
+          -309251.93
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "horizon",
+        "label": "Horizon (years)",
+        "tested": [
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "best_dnpv": [
+          -285068.84,
+          -295658.02,
+          -320178.27,
+          -331797.21
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "grounding_days",
+        "label": "Grounding days in year 1",
+        "tested": [
+          0,
+          30,
+          122,
+          186
+        ]
+      },
+      {
+        "best_dnpv": [
+          -297157.56,
+          -285068.84,
+          -275225.53
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "discount",
+        "label": "Discount rate",
+        "tested": [
+          0.05,
+          0.1,
+          0.15
+        ]
+      },
+      {
+        "best_dnpv": [
+          -285068.84,
+          -272650.42
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "salvage_share",
+        "label": "Salvage share",
+        "tested": [
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "best_dnpv": [
+          -285068.84,
+          -284825.79
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "unknown_as_pass",
+        "label": "Unknown weather hours counted as",
+        "tested": [
+          "closed",
+          "open"
+        ]
+      },
+      {
+        "best_dnpv": [
+          -285068.84,
+          -285068.84,
+          -285068.84
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "detour",
+        "label": "Flight detour factor",
+        "tested": [
+          1.2,
+          1.4,
+          1.6
+        ]
+      },
+      {
+        "best_dnpv": [
+          -285068.84,
+          -285068.84,
+          -285068.84
+        ],
+        "decisions": [
+          "NO_GAIN",
+          "NO_GAIN",
+          "NO_GAIN"
+        ],
+        "input": "drone_speed",
+        "label": "Drone speed (m/s)",
+        "tested": [
+          10.0,
+          15.0,
+          20.0
+        ]
+      }
+    ]
+  },
+  "version": "gate1-2026-12-08"
+}
