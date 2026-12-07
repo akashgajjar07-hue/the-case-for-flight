@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Case for Flight: when does the sky make business sense?"
+authors:
+  - family-names: Gajjar
+    given-names: Akash
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/akashgajjar07-hue/the-case-for-flight"
+url: "https://akashgajjar07-hue.github.io/the-case-for-flight/"
+abstract: "A UAE-contextual, partially empirical scenario study of drone investment for light business-to-business logistics. Independent, AI-assisted research."
