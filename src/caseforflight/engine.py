@@ -76,6 +76,14 @@ class DaySim:
         drive_cost = total * cong / 60.0 * s.p.c_time + km * s.p.c_km
         return {i: at[int(lanes[i])] for i in parcels}, duration, drive_cost, km
 
+    def keeps_promises(self, load, i, slot):
+        """Joining must not make a parcel already on this departure late (strong road baseline)."""
+        if not load:
+            return True
+        before = self.tour(load, slot)[0]
+        after = self.tour(load + [i], slot)[0]
+        return all(after[p] <= self.deadline(p) for p in load if before[p] <= self.deadline(p))
+
     def batch_option(self, i, now, deadline):
         s = self.s
         free = sorted(self.vans)
@@ -86,7 +94,7 @@ class DaySim:
             if slot < now:
                 continue
             ready = free[0] <= slot
-            if ready and len(load) < s.road.capacity:
+            if ready and len(load) < s.road.capacity and self.keeps_promises(load, i, slot):
                 at, duration, _, _ = self.tour(load + [i], slot)
                 if slot + duration > s.road.hard_stop:
                     return None
@@ -95,7 +103,7 @@ class DaySim:
                     _, _, drive, _ = self.tour([i], slot)
                     cost += drive
                 return Option("batch", at[i], at[i] <= deadline, cost, slot=slot)
-            if ready and load:                       # a full departure commits a van
+            if ready and load:                       # a departure we cannot join still commits a van
                 _, duration, _, _ = self.tour(load, slot)
                 free[0] = slot + duration
                 free.sort()

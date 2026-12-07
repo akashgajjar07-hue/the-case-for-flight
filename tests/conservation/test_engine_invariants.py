@@ -142,3 +142,14 @@ def test_runs_anyway_costs_more_than_cancel():
 def test_road_capacity_shortage_produces_failures_not_free_capacity():
     _, res = run("P0", per_day=240, road=load_road(vans=0, couriers=1))
     assert res.summary["failed_not_dispatched"] > 0
+
+
+@pytest.mark.parametrize("per_day", [60, 240])
+def test_a_batch_promise_is_not_broken_by_later_parcels(per_day):
+    road = load_road(vans=50)                         # enough vans that no departure is carried over
+    demand, res = run("P0", per_day=per_day, road=road)
+    deadline = np.where(demand.urgent, demand.arrive + road.urgent_deadline,
+                        np.minimum(demand.arrive + road.standard_deadline, road.standard_cap))
+    promised = np.array([r == "batch_on_time" for r in res.shipments["reason"]])
+    assert promised.any()
+    assert (res.shipments["delivered"][promised] <= deadline[promised] + 1e-9).all()
