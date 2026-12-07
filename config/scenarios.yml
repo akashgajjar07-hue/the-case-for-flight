@@ -1,0 +1,4 @@
+grounding_wording: >-
+  Stress scenarios informed by the dated 2026 UAE suspension timeline. They are not measured
+  grounding durations for any particular operator.
+weather_modes: {observed: "Reported hourly states", permuted: "Month x hour-of-day day-permutation control"}

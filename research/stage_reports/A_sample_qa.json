@@ -1,0 +1,211 @@
+[
+  {
+    "bad_timestamp": 0,
+    "censored_visibility_pct": 51.76,
+    "checks": {
+      "decode_ge_99": true,
+      "temp_plausible": true,
+      "vis_plausible": true,
+      "wind_plausible": true
+    },
+    "conflicting_duplicate_rows": 0,
+    "conservative": {
+      "block": 26,
+      "pass": 46
+    },
+    "coverage_pct": 100.0,
+    "decode_success_pct": 100.0,
+    "duplicate_share_pct": 0.0,
+    "gust_status": {
+      "not_reported": 170
+    },
+    "identical_duplicates": 0,
+    "off_hour_specials": 2,
+    "operating_hours": 72,
+    "permissive": {
+      "pass": 72
+    },
+    "quarantine_examples": [],
+    "quarantined": 0,
+    "raw_rows": 170,
+    "routine_on_hour": 168,
+    "stale_hour_pct": 0.0,
+    "station": "OMAA",
+    "temp_c_range": [
+      32.0,
+      44.0
+    ],
+    "unknown_hour_pct": 0.0,
+    "vis_km_range": [
+      4.0,
+      10.0
+    ],
+    "weather_categories": {
+      "dust": 6,
+      "haze": 8
+    },
+    "week": "sample-2024-07",
+    "wind_kt_range": [
+      2,
+      16
+    ]
+  },
+  {
+    "bad_timestamp": 0,
+    "censored_visibility_pct": 76.92,
+    "checks": {
+      "decode_ge_99": true,
+      "temp_plausible": true,
+      "vis_plausible": true,
+      "wind_plausible": true
+    },
+    "conflicting_duplicate_rows": 0,
+    "conservative": {
+      "block": 9,
+      "pass": 63
+    },
+    "coverage_pct": 100.0,
+    "decode_success_pct": 100.0,
+    "duplicate_share_pct": 0.0,
+    "gust_status": {
+      "not_reported": 181,
+      "present": 1
+    },
+    "identical_duplicates": 0,
+    "off_hour_specials": 14,
+    "operating_hours": 72,
+    "permissive": {
+      "block": 3,
+      "pass": 69
+    },
+    "quarantine_examples": [],
+    "quarantined": 0,
+    "raw_rows": 182,
+    "routine_on_hour": 168,
+    "stale_hour_pct": 0.0,
+    "station": "OMAA",
+    "temp_c_range": [
+      16.0,
+      35.0
+    ],
+    "unknown_hour_pct": 0.0,
+    "vis_km_range": [
+      0.2,
+      10.0
+    ],
+    "weather_categories": {
+      "fog_mist": 15,
+      "haze": 8
+    },
+    "week": "sample-2024-03",
+    "wind_kt_range": [
+      2,
+      16
+    ]
+  },
+  {
+    "bad_timestamp": 0,
+    "censored_visibility_pct": 37.79,
+    "checks": {
+      "decode_ge_99": true,
+      "temp_plausible": true,
+      "vis_plausible": true,
+      "wind_plausible": true
+    },
+    "conflicting_duplicate_rows": 0,
+    "conservative": {
+      "block": 54,
+      "pass": 18
+    },
+    "coverage_pct": 100.0,
+    "decode_success_pct": 100.0,
+    "duplicate_share_pct": 0.0,
+    "gust_status": {
+      "not_reported": 172
+    },
+    "identical_duplicates": 0,
+    "off_hour_specials": 4,
+    "operating_hours": 72,
+    "permissive": {
+      "block": 7,
+      "pass": 65
+    },
+    "quarantine_examples": [],
+    "quarantined": 0,
+    "raw_rows": 172,
+    "routine_on_hour": 168,
+    "stale_hour_pct": 0.0,
+    "station": "OMAL",
+    "temp_c_range": [
+      30.0,
+      47.0
+    ],
+    "unknown_hour_pct": 0.0,
+    "vis_km_range": [
+      2.0,
+      10.0
+    ],
+    "weather_categories": {
+      "haze": 18,
+      "thunder": 1
+    },
+    "week": "sample-2024-07",
+    "wind_kt_range": [
+      1,
+      17
+    ]
+  },
+  {
+    "bad_timestamp": 0,
+    "censored_visibility_pct": 70.62,
+    "checks": {
+      "decode_ge_99": true,
+      "temp_plausible": true,
+      "vis_plausible": true,
+      "wind_plausible": true
+    },
+    "conflicting_duplicate_rows": 0,
+    "conservative": {
+      "block": 7,
+      "pass": 65
+    },
+    "coverage_pct": 100.0,
+    "decode_success_pct": 100.0,
+    "duplicate_share_pct": 0.0,
+    "gust_status": {
+      "not_reported": 177
+    },
+    "identical_duplicates": 0,
+    "off_hour_specials": 9,
+    "operating_hours": 72,
+    "permissive": {
+      "block": 1,
+      "pass": 71
+    },
+    "quarantine_examples": [],
+    "quarantined": 0,
+    "raw_rows": 177,
+    "routine_on_hour": 168,
+    "stale_hour_pct": 0.0,
+    "station": "OMAL",
+    "temp_c_range": [
+      15.0,
+      33.0
+    ],
+    "unknown_hour_pct": 0.0,
+    "vis_km_range": [
+      0.3,
+      10.0
+    ],
+    "weather_categories": {
+      "fog_mist": 10,
+      "haze": 3,
+      "precip": 2
+    },
+    "week": "sample-2024-03",
+    "wind_kt_range": [
+      2,
+      16
+    ]
+  }
+]

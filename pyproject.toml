@@ -1,0 +1,19 @@
+[project]
+name = "caseforflight"
+version = "1.0.0"
+description = "When does the sky make business sense? A UAE-contextual scenario study."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Akash Gajjar" }]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

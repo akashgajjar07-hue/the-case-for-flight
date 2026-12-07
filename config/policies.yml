@@ -1,0 +1,23 @@
+# Spec v0.3 §9 plus implementation rules the spec leaves open (fixed before any result).
+policies:
+  P0: "Road (strong): batch if feasible, else dedicated, else earliest arrival (late)"
+  P1: "Drone-first (naive diagnostic): drone if feasible, else P0"
+  P2: "Cost-aware hybrid: min expected cost + lambda*P(late) among feasible options; ties go to road"
+  P3: "Urgent-only: drone only if urgent and drone feasible and batch infeasible, else P0"
+lambda_late: 20
+rules:
+  information: "Dispatch sees only the latest hourly weather state that has fully ended (persistence); groundings are known in advance."
+  nowcast_miss: "If the hour in which the aircraft launches is not 'pass', the attempt aborts: it pays c_d and triggers a fallback courier."
+  drone_delivery_time: "geodesic*detour / speed, no pre-launch lag (favours the drone; disclosed)"
+  drone_queue: "A unit may be reserved if it frees up in time to meet the deadline; the persistence gate is re-checked at launch and a closed gate returns the parcel to road logic."
+  abort: "Fallback courier requested abort_recovery_min after launch; the unit stays busy for the full cycle; original deadline retained."
+  eligibility: "All demand parcels are payload eligible; aircraft range is not modelled."
+timing:
+  persistence_hour: "A launch at time t is gated on the state of the hour before floor(t)."
+  batch_delivery: "departure + load_min*parcels + congested drive along the tour + stop_dwell_min per stop up to and including the destination"
+  batch_tour: "nearest-neighbour by free-flow time from the hub over the departure's destinations, then return"
+  batch_feasibility: "next scheduled departure with spare capacity, allowing for vans already out or committed to earlier departures"
+  missed_departure: "If no van is free at a scheduled time the load moves to the next departure."
+  road_hard_stop: "A road movement is not started if it would end after the hard stop; the parcel fails as not dispatched."
+  courier: "busy from assignment (or from becoming free) through lag, outbound, handover and return"
+  year_length: "first 365 days of each calendar year, for both engines"

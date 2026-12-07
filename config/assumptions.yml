@@ -1,0 +1,27 @@
+# Analyst-defined experimental assumptions (class D). Not verified UAE market costs.
+status: frozen
+class: D
+currency: AED
+levels: [low, base, high]
+inputs:
+  c_time:        {values: [30, 50, 100],              unit: "AED per vehicle-hour incl. driver"}
+  c_km:          {values: [0.5, 1.0, 2.0],            unit: "AED per km"}
+  h:             {values: [1, 2, 5],                  unit: "AED per parcel handling, additive to departure cost"}
+  c_d:           {values: [8, 18, 30],                unit: "AED per drone attempt, failed ones included"}
+  p_fb:          {values: [0.02, 0.08333333333333333, 0.20], unit: "fallback probability per attempt"}
+  unit_capex:    {values: [50000, 120000, 250000],    unit: "AED per drone unit"}
+  hub_capex:     {values: [50000, 80000, 500000],     unit: "AED once if n >= 1"}
+  fixed_opex:    {values: [60000, 150000, 300000],    unit: "AED per year; continues during groundings"}
+  discount:      {values: [0.05, 0.10, 0.15],         unit: "annual rate, end-of-year cash flows"}
+  horizon:       {values: [3, 5, 7],                  unit: "years"}
+  urgent_share:  {values: [0.05, 0.20, 0.50],         unit: "share of eligible parcels"}
+  detour:        {values: [1.2, 1.4, 1.6],            unit: "drone path length / geodesic"}
+  drone_speed:   {values: [10, 15, 20],               unit: "m/s cruise (added: spec gives no value)"}
+  late_penalty:  {values: [0, 20, 100],               unit: "AED per late parcel, reported separately"}
+eligible_per_day: {values: [0, 10, 30, 60, 120, 240], base: 60}
+salvage_share:    {base: 0.0, sensitivity: [0.0, 0.10]}
+turnaround_min: 10
+grounding: {days: [0, 30, 122, 186], start_month: 3, start_day: 1}
+emissions:        # secondary metric only, class D
+  road_kg_per_km: 0.23
+  drone_kg_per_km: 0.025

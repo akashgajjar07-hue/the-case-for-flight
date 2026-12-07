@@ -1,0 +1,10 @@
+# v1.1 §5.4
+zero_tolerance_aed: 0.005
+analytic_max_utilisation: 0.85
+des_noninferiority_pp: 1.0
+des_ci_level: 0.95
+verdicts:
+  INFEASIBLE_SERVICE: "Infeasible service"
+  ROAD_WINS: "Road wins"
+  CONDITIONALLY_POSITIVE: "Conditionally positive"
+  INSUFFICIENT_EVIDENCE: "Insufficient evidence"

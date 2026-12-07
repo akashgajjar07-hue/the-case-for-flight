@@ -1,0 +1,26 @@
+# Research scenario assumptions (class D). NOT certified aircraft limits and not operational advice.
+# Thresholds are inclusive; values are rounded to 0.01 before comparison.
+conservative:
+  wind_max_ms: 8.0
+  gust_max_ms: 10.0
+  temp_min_c: 5.0
+  temp_max_c: 40.0
+  vis_min_km: 5.0
+  dust: any_incl_vicinity
+  haze: blocks            # v1.1 §7.2
+  thunder: ts_or_vcts
+  fog: fg_or_br_incl_vicinity
+  precip: any
+permissive:
+  wind_max_ms: 12.0
+  gust_max_ms: 15.0
+  temp_min_c: 0.0
+  temp_max_c: 46.0
+  vis_min_km: 3.0
+  dust: heavy_or_storm    # '+', DS, SS (storms block even in vicinity); light dust/haze allowed
+  haze: allowed
+  thunder: ts_only
+  fog: fg_only
+  precip: moderate_or_heavy
+stale_limit_min: 75
+required_fields: [wind, gust_status, temp, vis]

@@ -1,0 +1,48 @@
+# Pre-registered experimental protocol. Frozen before any economic or simulation result.
+weather_years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+station_for_archetype: {compact_urban: OMAA, dispersed_industrial: OMAL}   # class D mapping
+coverage_classes: {full: 0.90, partial: 0.70}
+permutation_seed: 20261207
+envelopes: [conservative, permissive]
+primary_envelope: conservative
+analytic:
+  policy: urgent_only
+  selection_share: >-
+    s_j = expected share of urgent arrivals for lane j that no scheduled batch departure can deliver
+    within the urgent deadline; the departure loop is the nearest-neighbour tour over lane j plus each
+    other lane independently included with probability 1-(1-1/8)^k, k = eligible parcels per arrival hour.
+    Van availability is ignored (measured by the DES).
+  grid_dimensions: [archetype, eligible_per_day, urgent_share, road_rate, h, c_d, p_fb, capex,
+                    fixed_opex, discount, horizon, n, envelope, grounding_days]
+  capacities: [0, 1, 2, 4]
+  road_rate_levels: "c_time and c_km move together"
+  capex_levels: "unit and hub capex move together"
+  user_cell: [archetype, envelope, grounding_days, eligible_per_day, urgent_share, road_rate, fixed_opex]
+des:
+  demand_levels: [30, 60, 120]
+  urgent_share: 0.20
+  weather_modes: [observed, permuted]
+  policies: [P1, P2, P3]
+  ladder:
+    L1: {capacities: [1, 2, 4], seeds: 20}
+    L2: {capacities: [1, 2, 4], seeds: 10}
+    L3: {capacities: [1, 2], seeds: 10}
+  budget_hours: 3
+  hard_limit_hours: 6
+  seed_to_year: "year = included_years[seed mod len(included_years)]"
+  extra_sets:                     # observed weather only
+    - {envelope: permissive, grounding_days: 0}
+    - {envelope: conservative, grounding_days: 122}
+  seed_extension: {ci_halfwidth_over_mean: 0.10, step: 10, max: 60}
+  verdict_combinations: "demand level x capex level x fixed opex x discount x horizon (repricing only; operations unaffected)"
+  verdict_policy: "best of P1-P3 and n, among service-feasible options; also reported per policy"
+  bootstrap: {resamples: 4000, seed: 11}
+hypotheses:
+  H1: "Supported if h - (c_d + p_fb*C_ded) < 0 for every tested h, c_d, p_fb, road-rate and lane set."
+  H2: "Per archetype with finite base E*: max/min of E* over tested values (no finite E* counts as infinite) is larger for BOTH fixed opex and road rate than for the weather envelope. Supported only if true in every such archetype; inconclusive if none has a finite base E*."
+  H3: "Per observed/permuted cell (archetype, demand, P2|P3, n): bootstrap 95% CI of paired difference in p95 daily fallback trips. Supported if the CI is above zero in most cells; not supported if below zero in most cells; otherwise inconclusive. Secondary, same test: p95 daily courier trips (dedicated + fallback)."
+  H4: "Among grid rows with grounding 0, n>=1 and 0 < dNPV <= 0.15*I: supported only if every one has dNPV <= 0 with the 122-day grounding."
+  H5: "Per primary cell: P2 - P1 annual operating cost CI wholly below zero AND on-time share CI lower bound >= -1 point. Supported if all cells; not supported if none; otherwise mixed. P2 vs P3 reported without a presumed direction."
+sensitivity:
+  base: {eligible_per_day: 60, urgent_share: base, grounding_days: 0, envelope: conservative}
+  joint_top_k: 3

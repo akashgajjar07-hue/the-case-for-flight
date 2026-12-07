@@ -1,0 +1,24 @@
+# The only paths allowed in git (v1.1 §3.3)
+README.md
+LICENSE
+DATA_LICENSES.md
+CITATION.cff
+.gitignore
+publish_allowlist.txt
+pyproject.toml
+requirements.lock
+config/**
+src/**
+scripts/**
+tests/**
+data/manifests/**
+data/processed/**
+research/**
+results/audit/frozen_config_hashes.json
+results/exposure/summary*/**
+results/grid/summary*/**
+results/des/summary*/**
+results/sensitivity/summary*/**
+results/checkpoints/state.json
+web/**
+.github/**

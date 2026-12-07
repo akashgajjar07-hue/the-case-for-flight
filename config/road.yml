@@ -1,0 +1,54 @@
+# Road resources and operating rules (spec v0.3 §4.5), all class D.
+arrival_window: ["08:00", "18:00"]     # uniform arrivals
+operating_window: ["08:00", "20:00"]
+hard_stop: "21:00"                     # no vehicle movement ends later than this
+overtime_premium_factor: 0.5           # premium on c_time for minutes after 20:00 (v1.1 §5.3)
+batch:
+  vans: 2
+  capacity: 30
+  first_departure: "09:00"
+  last_departure: "19:00"
+  interval_min: 60
+  empty_departure: cancel              # or runs_anyway
+  stop_dwell_min: 3
+  load_min_per_parcel: 1
+courier:
+  pool: 2
+  dispatch_lag_min: 15
+  handover_min: 5
+deadlines: {urgent_min: 90, standard_min: 240, standard_cap: "20:00"}
+abort_recovery_min: 20
+congestion:                            # multiplier on free-flow time by departure clock time
+  default: 1.0
+  bands:
+    - {from: "07:00", to: "09:00", factor: 1.8}
+    - {from: "09:00", to: "10:00", factor: 1.3}
+    - {from: "12:00", to: "14:00", factor: 1.3}
+    - {from: "16:00", to: "17:00", factor: 1.3}
+    - {from: "17:00", to: "19:00", factor: 1.8}
+sensitivity:
+  vans: [1, 2, 3]
+  capacity: [15, 30, 60]
+  interval_min: [30, 60, 120]
+  courier_pool: [1, 2, 4]
+  dispatch_lag_min: [5, 15, 30]
+  urgent_deadline_min: [60, 90, 120]
+  abort_recovery_min: [10, 20, 40]
+  congestion_scale: {low: 0.0, base: 1.0, high: 1.875}   # scales (factor-1); high => peak 2.5
+geography:
+  facilities_per_archetype: 8
+  lane_seed: 7
+  emirate_clip_bbox: [51.40, 22.60, 56.10, 25.30]       # lon_min, lat_min, lon_max, lat_max
+  archetypes:
+    compact_urban:
+      label: "Compact urban"
+      zone_bbox: [54.30, 24.42, 54.45, 24.52]
+      lane_km: [3, 12]
+    dispersed_industrial:
+      label: "Dispersed industrial"
+      zone_bbox: [54.40, 24.25, 54.85, 24.80]
+      lane_km: [12, 40]
+  default_speed_kmh:
+    {motorway: 110, trunk: 90, primary: 70, secondary: 60, tertiary: 50, unclassified: 40,
+     residential: 35, living_street: 15, service: 20, motorway_link: 60, trunk_link: 50,
+     primary_link: 40, secondary_link: 40, tertiary_link: 35, road: 30}
