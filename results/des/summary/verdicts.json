@@ -1,0 +1,368 @@
+[
+  {
+    "archetype": "compact_urban",
+    "base_case": {
+      "best_option": {
+        "dnpv": -761926.71,
+        "n": 1,
+        "policy": "P3"
+      },
+      "decision": "NO_GAIN",
+      "demand": 60,
+      "n": 0
+    },
+    "by_policy": {
+      "P1": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P2": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P3": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      }
+    },
+    "combinations": 243,
+    "envelope": "conservative",
+    "grounding_days": 0,
+    "invest": 0,
+    "invest_share_by_input": {
+      "capex": {
+        "base": 0.0,
+        "high": 0.0,
+        "low": 0.0
+      },
+      "demand": {
+        "120": 0.0,
+        "30": 0.0,
+        "60": 0.0
+      },
+      "discount": {
+        "0.05": 0.0,
+        "0.1": 0.0,
+        "0.15": 0.0
+      },
+      "fixed_opex": {
+        "150000.0": 0.0,
+        "300000.0": 0.0,
+        "60000.0": 0.0
+      },
+      "horizon": {
+        "3": 0.0,
+        "5": 0.0,
+        "7": 0.0
+      }
+    },
+    "no_feasible": 0,
+    "no_gain": 243,
+    "verdict": "ROAD_WINS"
+  },
+  {
+    "archetype": "compact_urban",
+    "base_case": {
+      "best_option": {
+        "dnpv": -757694.79,
+        "n": 1,
+        "policy": "P3"
+      },
+      "decision": "NO_GAIN",
+      "demand": 60,
+      "n": 0
+    },
+    "by_policy": {
+      "P1": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P2": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P3": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      }
+    },
+    "combinations": 243,
+    "envelope": "permissive",
+    "grounding_days": 0,
+    "invest": 0,
+    "invest_share_by_input": {
+      "capex": {
+        "base": 0.0,
+        "high": 0.0,
+        "low": 0.0
+      },
+      "demand": {
+        "120": 0.0,
+        "30": 0.0,
+        "60": 0.0
+      },
+      "discount": {
+        "0.05": 0.0,
+        "0.1": 0.0,
+        "0.15": 0.0
+      },
+      "fixed_opex": {
+        "150000.0": 0.0,
+        "300000.0": 0.0,
+        "60000.0": 0.0
+      },
+      "horizon": {
+        "3": 0.0,
+        "5": 0.0,
+        "7": 0.0
+      }
+    },
+    "no_feasible": 0,
+    "no_gain": 243,
+    "verdict": "ROAD_WINS"
+  },
+  {
+    "archetype": "compact_urban",
+    "base_case": {
+      "best_option": {
+        "dnpv": -762394.31,
+        "n": 1,
+        "policy": "P3"
+      },
+      "decision": "NO_GAIN",
+      "demand": 60,
+      "n": 0
+    },
+    "by_policy": {
+      "P1": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P2": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P3": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      }
+    },
+    "combinations": 243,
+    "envelope": "conservative",
+    "grounding_days": 122,
+    "invest": 0,
+    "invest_share_by_input": {
+      "capex": {
+        "base": 0.0,
+        "high": 0.0,
+        "low": 0.0
+      },
+      "demand": {
+        "120": 0.0,
+        "30": 0.0,
+        "60": 0.0
+      },
+      "discount": {
+        "0.05": 0.0,
+        "0.1": 0.0,
+        "0.15": 0.0
+      },
+      "fixed_opex": {
+        "150000.0": 0.0,
+        "300000.0": 0.0,
+        "60000.0": 0.0
+      },
+      "horizon": {
+        "3": 0.0,
+        "5": 0.0,
+        "7": 0.0
+      }
+    },
+    "no_feasible": 0,
+    "no_gain": 243,
+    "verdict": "ROAD_WINS"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "base_case": {
+      "best_option": {
+        "dnpv": -450387.95,
+        "n": 1,
+        "policy": "P3"
+      },
+      "decision": "NO_GAIN",
+      "demand": 60,
+      "n": 0
+    },
+    "by_policy": {
+      "P1": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P2": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P3": {
+        "invest": 6,
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    "combinations": 243,
+    "envelope": "conservative",
+    "grounding_days": 0,
+    "invest": 6,
+    "invest_share_by_input": {
+      "capex": {
+        "base": 0.0,
+        "high": 0.0,
+        "low": 0.0741
+      },
+      "demand": {
+        "120": 0.0,
+        "30": 0.0,
+        "60": 0.0741
+      },
+      "discount": {
+        "0.05": 0.0247,
+        "0.1": 0.0247,
+        "0.15": 0.0247
+      },
+      "fixed_opex": {
+        "150000.0": 0.0,
+        "300000.0": 0.0,
+        "60000.0": 0.0741
+      },
+      "horizon": {
+        "3": 0.0,
+        "5": 0.037,
+        "7": 0.037
+      }
+    },
+    "no_feasible": 0,
+    "no_gain": 237,
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "base_case": {
+      "best_option": {
+        "dnpv": -269722.53,
+        "n": 2,
+        "policy": "P3"
+      },
+      "decision": "NO_GAIN",
+      "demand": 60,
+      "n": 0
+    },
+    "by_policy": {
+      "P1": {
+        "invest": 7,
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      },
+      "P2": {
+        "invest": 6,
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      },
+      "P3": {
+        "invest": 15,
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    "combinations": 243,
+    "envelope": "permissive",
+    "grounding_days": 0,
+    "invest": 15,
+    "invest_share_by_input": {
+      "capex": {
+        "base": 0.0741,
+        "high": 0.0,
+        "low": 0.1111
+      },
+      "demand": {
+        "120": 0.0,
+        "30": 0.0,
+        "60": 0.1852
+      },
+      "discount": {
+        "0.05": 0.0617,
+        "0.1": 0.0617,
+        "0.15": 0.0617
+      },
+      "fixed_opex": {
+        "150000.0": 0.0,
+        "300000.0": 0.0,
+        "60000.0": 0.1852
+      },
+      "horizon": {
+        "3": 0.037,
+        "5": 0.0741,
+        "7": 0.0741
+      }
+    },
+    "no_feasible": 0,
+    "no_gain": 228,
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+    "archetype": "dispersed_industrial",
+    "base_case": {
+      "best_option": {
+        "dnpv": -473316.64,
+        "n": 1,
+        "policy": "P3"
+      },
+      "decision": "NO_GAIN",
+      "demand": 60,
+      "n": 0
+    },
+    "by_policy": {
+      "P1": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P2": {
+        "invest": 0,
+        "verdict": "ROAD_WINS"
+      },
+      "P3": {
+        "invest": 5,
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      }
+    },
+    "combinations": 243,
+    "envelope": "conservative",
+    "grounding_days": 122,
+    "invest": 5,
+    "invest_share_by_input": {
+      "capex": {
+        "base": 0.0,
+        "high": 0.0,
+        "low": 0.0617
+      },
+      "demand": {
+        "120": 0.0,
+        "30": 0.0,
+        "60": 0.0617
+      },
+      "discount": {
+        "0.05": 0.0247,
+        "0.1": 0.0247,
+        "0.15": 0.0123
+      },
+      "fixed_opex": {
+        "150000.0": 0.0,
+        "300000.0": 0.0,
+        "60000.0": 0.0617
+      },
+      "horizon": {
+        "3": 0.0,
+        "5": 0.0247,
+        "7": 0.037
+      }
+    },
+    "no_feasible": 0,
+    "no_gain": 238,
+    "verdict": "INSUFFICIENT_EVIDENCE"
+  }
+]

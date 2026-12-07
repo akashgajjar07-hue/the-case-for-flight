@@ -149,3 +149,9 @@ def test_future_reports_never_leak_backwards():
     start = dt.datetime(2024, 1, 1, 8)
     st, _ = _states([("2024-01-01 04:00", OK), ("2024-01-01 05:00", WINDY)], start, hours=1)
     assert st.state_conservative[0] == "pass"
+
+
+def test_unreadable_gust_group_is_unknown_even_with_readable_wind():
+    r = parse_report("OMAA 010800Z 31008G//KT 9999 30/20 Q1000", tmpf=86, vsby=6.21)
+    assert (r.wind_ms, r.gust_status) == (4.12, "missing")
+    assert hour_state([r], C) == ("unknown", ["missing_gust"])

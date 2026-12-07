@@ -38,7 +38,7 @@ for row in runs.itertuples(index=False):
     arrive, urgent = z["arrive"].astype(float), z["urgent"]
     deadline = np.where(urgent, arrive + 90, np.minimum(arrive + 240, 20 * 60))
     delivered = z["delivered"].astype(float)
-    on_time = ~np.isnan(delivered) & (delivered <= deadline + 1e-3)
+    on_time = ~np.isnan(delivered) & (delivered <= deadline + 1e-9)
     key = (d["archetype"], d["demand"], d["weather"], d["envelope"], d["grounding"], d["policy"], d["n"], d["seed"])
     raw[key] = (op, float(on_time[urgent].mean()), int(np.isnan(delivered).sum()),
                 float(np.percentile(z["daily_fallback"], 95)))
@@ -141,7 +141,9 @@ def lane_quantities(arch, ed, rr):
 rng = np.random.default_rng(123)
 memo = {}
 groups = load("results/grid/summary/groups.json")
-shape = tuple(len(v) for v in axes.values())
+order = ["eligible_per_day", "urgent_share", "road_rate", "h", "c_d", "p_fb", "capex", "fixed_opex",
+         "discount", "horizon", "n"]  # shard row order; grid_meta.json keys are sorted alphabetically
+shape = tuple(len(axes[name]) for name in order)
 for g in groups:
     frame = pd.read_parquet(ROOT / "results/grid/shards" / f"{g['archetype']}_{g['envelope']}_{g['grounding_days']}.parquet")
     dnpv = frame["dnpv"].to_numpy().reshape(shape)

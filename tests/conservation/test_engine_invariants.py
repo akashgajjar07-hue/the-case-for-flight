@@ -103,13 +103,14 @@ def test_no_dispatch_while_grounded():
 
 
 def test_no_leakage_from_future_hours():
-    states = weather()
+    states = np.ones((DAYS, 24), np.int8)
     changed = states.copy()
-    changed[:, 13:] = 0                                           # rewrite the future after 13:00
-    demand, a = run("P2", per_day=90, states=states)
-    _, b = run("P2", per_day=90, states=changed)
-    early = demand.arrive < 12 * 60                               # decided and launched before 13:00
+    changed[:, 10:] = 0                       # rewrite the current hour (10:00) and everything after
+    demand, a = run("P1", per_day=90, states=states)
+    _, b = run("P1", per_day=90, states=changed)
+    early = demand.arrive < 10 * 60 + 20      # before any abort outcome of that hour can feed back
     first = lambda r: [x.split(";")[0] for x, e in zip(r.shipments["reason"], early) if e]
+    assert any("drone" in x for x in first(a))
     assert first(a) == first(b)
 
 
@@ -153,3 +154,23 @@ def test_a_batch_promise_is_not_broken_by_later_parcels(per_day):
     promised = np.array([r == "batch_on_time" for r in res.shipments["reason"]])
     assert promised.any()
     assert (res.shipments["delivered"][promised] <= deadline[promised] + 1e-9).all()
+
+
+@pytest.mark.parametrize("policy", ["P1", "P3"])
+def test_road_reconciliation_when_no_hour_is_flyable(policy):
+    """Nothing can fly, so nothing is avoided: road cost must equal the road-only baseline exactly.
+
+    P2 is excluded on purpose: by definition it also chooses between van and courier on expected cost,
+    so it departs from the road-only rule even without drones (disclosed in the limitations).
+    """
+    closed = np.zeros((DAYS, 24), np.int8)
+    _, p0 = run("P0", 0, per_day=120, states=closed)
+    _, res = run(policy, 2, per_day=120, states=closed)
+    assert res.summary["attempts"] == 0
+    assert res.ledger.road_total() == p0.ledger.road_total() == res.ledger.total()
+
+
+@pytest.mark.parametrize("policy", ["P1", "P2", "P3"])
+def test_road_and_drone_lines_partition_the_total(policy):
+    _, res = run(policy, 2, per_day=120)
+    assert res.ledger.road_total() + res.ledger.total("drone_attempt") == pytest.approx(res.ledger.total())

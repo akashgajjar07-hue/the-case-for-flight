@@ -1,0 +1,132 @@
+{
+  "total": 21,
+  "killed": 21,
+  "results": [
+    {
+      "mutation": "drop the fallback cost",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/fixtures"
+    },
+    {
+      "mutation": "drop the fallback cost in the ledger",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/reconcile"
+    },
+    {
+      "mutation": "skip c_d on failed attempts",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/conservation"
+    },
+    {
+      "mutation": "missing visibility treated as pass",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/metar"
+    },
+    {
+      "mutation": "missing gust treated as zero",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/metar"
+    },
+    {
+      "mutation": "stale hour treated as pass",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/metar"
+    },
+    {
+      "mutation": "double-charge a batch departure",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/fixtures"
+    },
+    {
+      "mutation": "fallback also recorded as dedicated",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/fixtures"
+    },
+    {
+      "mutation": "whole trip at 1.5x instead of premium",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/fixtures"
+    },
+    {
+      "mutation": "cancel a departure that still has parcels",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/conservation"
+    },
+    {
+      "mutation": "dispatch during grounding",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/conservation"
+    },
+    {
+      "mutation": "read the current hour before it ends",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/conservation"
+    },
+    {
+      "mutation": "future reports leak into an hour",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/metar"
+    },
+    {
+      "mutation": "free overtime capacity",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/conservation"
+    },
+    {
+      "mutation": "release the drone at delivery",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/conservation"
+    },
+    {
+      "mutation": "omit fixed cost during grounding",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/unit"
+    },
+    {
+      "mutation": "count availability twice",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/unit"
+    },
+    {
+      "mutation": "count overlapping closed hours twice",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/fixtures"
+    },
+    {
+      "mutation": "classify zero NPV as invest",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/verdicts"
+    },
+    {
+      "mutation": "break a promised batch delivery",
+      "killed": true,
+      "exit": 1,
+      "tests": "tests/conservation"
+    },
+    {
+      "mutation": "simulated result for a fleet that was not run",
+      "killed": true,
+      "exit": 1,
+      "tests": "web/tests/unit"
+    }
+  ]
+}

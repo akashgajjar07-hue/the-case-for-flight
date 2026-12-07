@@ -1,0 +1,596 @@
+{
+  "config_hash": "9eee562ffca03d89",
+  "invest_variants": 0,
+  "labels": {
+    "abort_recovery_min": "Recovery time after an aborted flight",
+    "capacity": "Parcels a van can carry",
+    "congestion_scale": "Traffic congestion",
+    "courier_pool": "Couriers available",
+    "dispatch_lag_min": "Courier dispatch delay",
+    "empty_departure": "Vans run even when empty",
+    "interval_min": "Minutes between van departures",
+    "urgent_deadline_min": "Urgent deadline",
+    "vans": "Number of scheduled vans"
+  },
+  "rows": [
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761959.08,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1756.61,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1759.62,
+      "decision": "NO_GAIN",
+      "input": "base",
+      "road_cost_aed": 298984.93,
+      "road_on_time_urgent": 1.0,
+      "value": "base"
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -741879.97,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 7053.43,
+        "service_feasible": true
+      },
+      "best_saving_aed": 7053.43,
+      "decision": "NO_GAIN",
+      "input": "vans",
+      "road_cost_aed": 284365.39,
+      "road_on_time_urgent": 0.99548,
+      "value": 1
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761956.65,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1757.25,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1760.26,
+      "decision": "NO_GAIN",
+      "input": "vans",
+      "road_cost_aed": 298949.94,
+      "road_on_time_urgent": 1.0,
+      "value": 3
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761951.36,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1758.65,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1761.65,
+      "decision": "NO_GAIN",
+      "input": "capacity",
+      "road_cost_aed": 299025.44,
+      "road_on_time_urgent": 1.0,
+      "value": 15
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761959.08,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1756.61,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1759.62,
+      "decision": "NO_GAIN",
+      "input": "capacity",
+      "road_cost_aed": 298984.93,
+      "road_on_time_urgent": 1.0,
+      "value": 60
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -767112.58,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 397.13,
+        "service_feasible": true
+      },
+      "best_saving_aed": 397.13,
+      "decision": "NO_GAIN",
+      "input": "interval_min",
+      "road_cost_aed": 360238.63,
+      "road_on_time_urgent": 0.99998,
+      "value": 30
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -735140.09,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 8831.39,
+        "service_feasible": true
+      },
+      "best_saving_aed": 8831.39,
+      "decision": "NO_GAIN",
+      "input": "interval_min",
+      "road_cost_aed": 278151.44,
+      "road_on_time_urgent": 0.99749,
+      "value": 120
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -762015.39,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1741.76,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1744.29,
+      "decision": "NO_GAIN",
+      "input": "courier_pool",
+      "road_cost_aed": 298969.95,
+      "road_on_time_urgent": 0.99929,
+      "value": 1
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761953.39,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1758.11,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1761.12,
+      "decision": "NO_GAIN",
+      "input": "courier_pool",
+      "road_cost_aed": 298987.9,
+      "road_on_time_urgent": 1.0,
+      "value": 4
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -762085.72,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1723.2,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1725.53,
+      "decision": "NO_GAIN",
+      "input": "dispatch_lag_min",
+      "road_cost_aed": 298925.42,
+      "road_on_time_urgent": 1.0,
+      "value": 5
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761781.0,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1803.59,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1806.38,
+      "decision": "NO_GAIN",
+      "input": "dispatch_lag_min",
+      "road_cost_aed": 299067.9,
+      "road_on_time_urgent": 0.99989,
+      "value": 30
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -735111.28,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 8838.99,
+        "service_feasible": true
+      },
+      "best_saving_aed": 8849.6,
+      "decision": "NO_GAIN",
+      "input": "urgent_deadline_min",
+      "road_cost_aed": 330447.63,
+      "road_on_time_urgent": 0.9979,
+      "value": 60
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -768382.55,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 62.11,
+        "service_feasible": true
+      },
+      "best_saving_aed": 62.11,
+      "decision": "NO_GAIN",
+      "input": "urgent_deadline_min",
+      "road_cost_aed": 295336.44,
+      "road_on_time_urgent": 1.0,
+      "value": 120
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761941.51,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1761.24,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1763.58,
+      "decision": "NO_GAIN",
+      "input": "abort_recovery_min",
+      "road_cost_aed": 298984.93,
+      "road_on_time_urgent": 1.0,
+      "value": 10
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761984.82,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1749.82,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1751.79,
+      "decision": "NO_GAIN",
+      "input": "abort_recovery_min",
+      "road_cost_aed": 298984.93,
+      "road_on_time_urgent": 1.0,
+      "value": 40
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -767435.63,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 311.91,
+        "service_feasible": true
+      },
+      "best_saving_aed": 311.91,
+      "decision": "NO_GAIN",
+      "input": "congestion_scale",
+      "road_cost_aed": 266504.82,
+      "road_on_time_urgent": 1.0,
+      "value": 0.0
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -752506.36,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 4250.21,
+        "service_feasible": true
+      },
+      "best_saving_aed": 4250.21,
+      "decision": "NO_GAIN",
+      "input": "congestion_scale",
+      "road_cost_aed": 329564.61,
+      "road_on_time_urgent": 0.99989,
+      "value": 1.875
+    },
+    {
+      "archetype": "compact_urban",
+      "best": {
+        "dnpv": -761959.08,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 1756.61,
+        "service_feasible": true
+      },
+      "best_saving_aed": 1759.62,
+      "decision": "NO_GAIN",
+      "input": "empty_departure",
+      "road_cost_aed": 329221.84,
+      "road_on_time_urgent": 1.0,
+      "value": "runs_anyway"
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -453531.17,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 83119.12,
+        "service_feasible": true
+      },
+      "best_saving_aed": 108729.91,
+      "decision": "NO_GAIN",
+      "input": "base",
+      "road_cost_aed": 993597.34,
+      "road_on_time_urgent": 0.88349,
+      "value": "base"
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -725049.69,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 11493.21,
+        "service_feasible": true
+      },
+      "best_saving_aed": 19731.1,
+      "decision": "NO_GAIN",
+      "input": "vans",
+      "road_cost_aed": 958957.2,
+      "road_on_time_urgent": 0.36393,
+      "value": 1
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -486738.04,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 74359.23,
+        "service_feasible": true
+      },
+      "best_saving_aed": 89492.31,
+      "decision": "NO_GAIN",
+      "input": "vans",
+      "road_cost_aed": 1021601.79,
+      "road_on_time_urgent": 0.96801,
+      "value": 3
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -453371.52,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 83161.23,
+        "service_feasible": true
+      },
+      "best_saving_aed": 108798.04,
+      "decision": "NO_GAIN",
+      "input": "capacity",
+      "road_cost_aed": 993934.05,
+      "road_on_time_urgent": 0.88342,
+      "value": 15
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -453531.17,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 83119.12,
+        "service_feasible": true
+      },
+      "best_saving_aed": 108729.91,
+      "decision": "NO_GAIN",
+      "input": "capacity",
+      "road_cost_aed": 993597.34,
+      "road_on_time_urgent": 0.88349,
+      "value": 60
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -455377.93,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 82631.95,
+        "service_feasible": true
+      },
+      "best_saving_aed": 104734.01,
+      "decision": "NO_GAIN",
+      "input": "interval_min",
+      "road_cost_aed": 1021514.81,
+      "road_on_time_urgent": 0.92653,
+      "value": 30
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -459844.76,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 81453.61,
+        "service_feasible": true
+      },
+      "best_saving_aed": 112522.94,
+      "decision": "NO_GAIN",
+      "input": "interval_min",
+      "road_cost_aed": 973694.74,
+      "road_on_time_urgent": 0.77057,
+      "value": 120
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -585447.36,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 48319.96,
+        "service_feasible": true
+      },
+      "best_saving_aed": 66057.03,
+      "decision": "NO_GAIN",
+      "input": "courier_pool",
+      "road_cost_aed": 888094.12,
+      "road_on_time_urgent": 0.63852,
+      "value": 1
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -420330.4,
+        "n": 2,
+        "policy": "P3",
+        "saving_aed": 123533.09,
+        "service_feasible": true
+      },
+      "best_saving_aed": 123533.09,
+      "decision": "NO_GAIN",
+      "input": "courier_pool",
+      "road_cost_aed": 1033406.09,
+      "road_on_time_urgent": 0.98062,
+      "value": 4
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -434580.05,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 88118.37,
+        "service_feasible": true
+      },
+      "best_saving_aed": 114966.89,
+      "decision": "NO_GAIN",
+      "input": "dispatch_lag_min",
+      "road_cost_aed": 1009566.3,
+      "road_on_time_urgent": 0.92635,
+      "value": 5
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -488778.96,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 73820.84,
+        "service_feasible": true
+      },
+      "best_saving_aed": 97422.11,
+      "decision": "NO_GAIN",
+      "input": "dispatch_lag_min",
+      "road_cost_aed": 965126.38,
+      "road_on_time_urgent": 0.80281,
+      "value": 30
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -407556.93,
+        "n": 2,
+        "policy": "P3",
+        "saving_aed": 126902.7,
+        "service_feasible": true
+      },
+      "best_saving_aed": 126902.7,
+      "decision": "NO_GAIN",
+      "input": "urgent_deadline_min",
+      "road_cost_aed": 1046672.05,
+      "road_on_time_urgent": 0.71728,
+      "value": 60
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -506019.58,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 69272.81,
+        "service_feasible": true
+      },
+      "best_saving_aed": 79268.47,
+      "decision": "NO_GAIN",
+      "input": "urgent_deadline_min",
+      "road_cost_aed": 942866.01,
+      "road_on_time_urgent": 0.93427,
+      "value": 120
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -454529.12,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 82855.86,
+        "service_feasible": true
+      },
+      "best_saving_aed": 108333.47,
+      "decision": "NO_GAIN",
+      "input": "abort_recovery_min",
+      "road_cost_aed": 993597.34,
+      "road_on_time_urgent": 0.88349,
+      "value": 10
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -451419.33,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 83676.21,
+        "service_feasible": true
+      },
+      "best_saving_aed": 109398.86,
+      "decision": "NO_GAIN",
+      "input": "abort_recovery_min",
+      "road_cost_aed": 993597.34,
+      "road_on_time_urgent": 0.88349,
+      "value": 40
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -499202.26,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 71071.2,
+        "service_feasible": true
+      },
+      "best_saving_aed": 89196.1,
+      "decision": "NO_GAIN",
+      "input": "congestion_scale",
+      "road_cost_aed": 847271.92,
+      "road_on_time_urgent": 0.98436,
+      "value": 0.0
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -490701.82,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 73313.59,
+        "service_feasible": true
+      },
+      "best_saving_aed": 96709.16,
+      "decision": "NO_GAIN",
+      "input": "congestion_scale",
+      "road_cost_aed": 1072584.18,
+      "road_on_time_urgent": 0.71516,
+      "value": 1.875
+    },
+    {
+      "archetype": "dispersed_industrial",
+      "best": {
+        "dnpv": -453261.44,
+        "n": 1,
+        "policy": "P3",
+        "saving_aed": 83190.27,
+        "service_feasible": true
+      },
+      "best_saving_aed": 108827.94,
+      "decision": "NO_GAIN",
+      "input": "empty_departure",
+      "road_cost_aed": 994125.65,
+      "road_on_time_urgent": 0.88326,
+      "value": "runs_anyway"
+    }
+  ],
+  "runs": 2520,
+  "seeds": 10,
+  "variants": 36
+}

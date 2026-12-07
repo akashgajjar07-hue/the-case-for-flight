@@ -5,6 +5,10 @@ description = "When does the sky make business sense? A UAE-contextual scenario 
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Akash Gajjar" }]
+dependencies = ["numpy", "pandas", "pyarrow", "pyyaml", "pydantic", "requests", "scipy", "jsonschema", "osmium"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov", "hypothesis", "detect-secrets"]
 
 [build-system]
 requires = ["setuptools>=68"]

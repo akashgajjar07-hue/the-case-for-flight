@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "run operating cost": {
+      "n": 11100,
+      "failed": 0
+    },
+    "run urgent on-time": {
+      "n": 11100,
+      "failed": 0
+    },
+    "run failures": {
+      "n": 11100,
+      "failed": 0
+    },
+    "run p95 fallback": {
+      "n": 11100,
+      "failed": 0
+    },
+    "cell annual saving": {
+      "n": 216,
+      "failed": 0
+    },
+    "simulated verdict": {
+      "n": 6,
+      "failed": 0
+    },
+    "analytic group verdict": {
+      "n": 16,
+      "failed": 0
+    },
+    "analytic row dNPV": {
+      "n": 640,
+      "failed": 0
+    },
+    "exposure pass share": {
+      "n": 4,
+      "failed": 0
+    }
+  },
+  "all_match": true
+}

@@ -1,0 +1,10 @@
+# Phrases whose numbers are not research claims. Each needs a written justification.
+allow:
+  - pattern: "24/7"
+    why: "Publisher name (Emirates 24/7) in the regulatory timeline."
+  - pattern: "Part-SPO"
+    why: "Name of a regulatory category."
+  - pattern: "\\b(?:Phase|Step|Chapter) [0-9]+\\b"
+    why: "Navigation ordinals."
+  - pattern: "\\b(?:early |dated )?2026(?= (?:UAE )?suspension)|\\bearly 2026\\b"
+    why: "Calendar year of the dated 2026 suspension, not a research quantity."

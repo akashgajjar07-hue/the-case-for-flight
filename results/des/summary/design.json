@@ -1,0 +1,45 @@
+{
+  "config_hash": "9eee562ffca03d89",
+  "demand_levels": [
+    30,
+    60,
+    120
+  ],
+  "executed_capacities": [
+    1,
+    2,
+    4
+  ],
+  "level": "L1",
+  "policies": [
+    "P0",
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "runs": 11100,
+  "seed_extension_history": [
+    {
+      "cells_over_threshold": 1,
+      "primary_cells": 108,
+      "seeds": 20
+    },
+    {
+      "cells_over_threshold": 1,
+      "primary_cells": 108,
+      "seeds": 30
+    },
+    {
+      "cells_over_threshold": 1,
+      "primary_cells": 108,
+      "seeds": 40
+    },
+    {
+      "cells_over_threshold": 0,
+      "primary_cells": 108,
+      "seeds": 50
+    }
+  ],
+  "seeds": 50,
+  "wall_seconds": 1062
+}

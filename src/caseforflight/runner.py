@@ -74,7 +74,7 @@ def save_unit(unit: dict) -> tuple[str, dict]:
         buf,
         line_kind=np.array([LINE_KINDS.index(x.kind) for x in result.ledger.lines], np.int8),
         line_amount=np.array([x.amount for x in result.ledger.lines], np.float64),
-        delivered=result.shipments["delivered"].astype(np.float32),
+        delivered=result.shipments["delivered"].astype(np.float64),  # full precision: recomputation tests deadlines
         mode=result.shipments["mode"],
         arrive=demand.arrive.astype(np.int16), urgent=demand.urgent,
         day=demand.day.astype(np.int16),
