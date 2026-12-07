@@ -25,3 +25,4 @@ __pycache__/
 .coverage
 *.egg-info/
 .claude/
+results/checkpoints/units.jsonl
