@@ -28,5 +28,11 @@
     "gate_evidence_path": "research/stage_reports/E.md",
     "git_commit": "",
     "status": "passed"
+  },
+  "F": {
+    "completed_utc": "2026-12-07T14:21:35Z",
+    "gate_evidence_path": "research/stage_reports/F.md",
+    "git_commit": "",
+    "status": "passed"
   }
 }

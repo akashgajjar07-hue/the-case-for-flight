@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Case for Flight: when does the sky make business sense?</title>
+  <meta name="description" content="A decision screen for drone investment in light business-to-business logistics, set in Abu Dhabi. It is allowed to say no. Independent, AI-assisted research by Akash Gajjar." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#main"><img src="/assets/favicon.svg" width="28" height="28" alt="" /><span>The Case for Flight</span></a>
+    <nav aria-label="Main">
+      <a href="#invest">Decision</a>
+      <a href="#sky">Weather &amp; risk</a>
+      <a href="#evidence">Evidence</a>
+      <a href="./method/">Method</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">When does the sky make business sense?</p>
+          <h1 id="hero-title">Faster isn't always cheaper.</h1>
+          <p class="lede">Should an Abu Dhabi business add a small drone service to its road network for light, urgent deliveries between its own sites? This screen weighs that against a well-run van and courier operation. <strong>It is allowed to answer no.</strong></p>
+          <p class="actions">
+            <a class="button" href="#invest">Test a business case</a>
+            <button type="button" class="button ghost" id="tour-start">Take the guided tour</button>
+          </p>
+          <p class="byline">Independent, AI-assisted research by Akash Gajjar. Real airport weather and road geometry; assumed costs and demand.</p>
+        </div>
+        <figure class="hero-art">
+          <div id="hero-scene"></div>
+          <figcaption><button type="button" class="button small" id="hero-play">Play one delivery round</button> <span>Schematic, not a real route.</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <div id="bottom-line"></div>
+        <h2 class="sr-only">Three things the study found</h2>
+        <ol class="takeaways" id="takeaways"><li>Loading findings…</li></ol>
+      </div>
+    </section>
+
+    <section id="parcel" aria-labelledby="parcel-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Start here</p>
+          <h2 id="parcel-title">The parcel that shouldn't fly</h2>
+          <p>Taking one parcel off a van that still drives its round saves almost nothing. Tap parcels to send them by drone and watch what is really avoided.</p>
+        </header>
+        <div id="parcel-game"></div>
+      </div>
+    </section>
+
+    <section id="invest" aria-labelledby="invest-title" class="tint">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">The decision</p>
+          <h2 id="invest-title">Should you invest?</h2>
+          <p>Choose what you know about your business. The verdict then covers every tested value of what you probably don't know yet.</p>
+        </header>
+        <div id="invest-tool" class="invest"></div>
+      </div>
+    </section>
+
+    <section id="changes" aria-labelledby="changes-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">What to find out</p>
+          <h2 id="changes-title">What changes the answer</h2>
+          <p>Move one input at a time and see which ones can flip the verdict. Those are the facts worth paying for.</p>
+        </header>
+        <div id="changes-tool"></div>
+      </div>
+    </section>
+
+    <section id="sky" aria-labelledby="sky-title" class="night">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Weather and grounding</p>
+          <h2 id="sky-title">When the sky closes</h2>
+          <p>Seven years of hourly airport reports, tested against two analytical weather envelopes. These are research assumptions, not aircraft operating limits.</p>
+        </header>
+        <div id="sky-tool"></div>
+      </div>
+    </section>
+
+    <section id="fleet" aria-labelledby="fleet-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Capacity</p>
+          <h2 id="fleet-title">How many drones?</h2>
+          <p>A year of operations, simulated parcel by parcel. Road only is the point to beat: higher is cheaper, further right is more punctual.</p>
+        </header>
+        <div id="fleet-tool"></div>
+      </div>
+    </section>
+
+    <section id="replay" aria-labelledby="replay-title" class="tint">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Inside the simulation</p>
+          <h2 id="replay-title">Follow one shipment</h2>
+          <p>Replay one simulated day and ask why each parcel travelled the way it did.</p>
+        </header>
+        <div id="replay-tool"></div>
+      </div>
+    </section>
+
+    <section id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Before committing capital</p>
+          <h2 id="evidence-title">What you'd need to know first</h2>
+          <p>Suitable public data on UAE shipment demand, courier tariffs, drone costs and aircraft performance was not located in this research. Each item below would replace an assumption with evidence.</p>
+        </header>
+        <div id="evidence-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Independent, AI-assisted research by Akash Gajjar.</strong> Not affiliated with any organisation mentioned. Regulatory status: Unknown. Safety: not assessed.</p>
+      <p>Road data © OpenStreetMap contributors (ODbL). Weather reports from the Iowa Environmental Mesonet. <a href="./method/">Method, tests and sources</a> · <a href="https://github.com/akashgajjar07-hue/the-case-for-flight">Code and data</a></p>
+    </div>
+  </footer>
+  <noscript><p class="noscript">This site needs JavaScript for its interactive figures. The findings are also in the repository's research folder.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
