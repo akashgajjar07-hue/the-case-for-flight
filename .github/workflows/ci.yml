@@ -46,6 +46,8 @@ jobs:
           python-version: "3.12"
       - run: npm ci && npx playwright install --with-deps chromium webkit firefox && npm run build
         working-directory: web
-      - run: npx playwright test
+      - run: npx playwright test --project=chromium --project=webkit
+        working-directory: web
+      - run: npx playwright test --project=firefox --workers=1
         working-directory: web
       - run: pip install -r requirements.lock && pip install --no-deps -e . && python -m caseforflight.claims results/tmp/dom.json
