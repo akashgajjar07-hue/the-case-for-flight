@@ -32,3 +32,8 @@ reviews/
 references/
 *legacy*
 dist/
+dist-atmos/
+*.blend1
+web/public/atmos/art/
+# editable Blender files embed local paths; the scripts rebuild them
+art/source/

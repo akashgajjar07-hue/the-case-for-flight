@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the Drone · The Case for Flight (preview)</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <script type="module" src="/src/atmos/viewer.ts"></script>
+  <link rel="stylesheet" href="/src/atmos/theme.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="eyebrow">Concept aircraft · interactive exhibit</p>
+    <h1>What would you actually be buying?</h1>
+    <p>Turn it, take it apart, and choose a part. Each part explains what it does and what our study left out.</p>
+  </header>
+  <div class="exhibit">
+    <div>
+      <div class="stage" id="stage">
+        <div class="overlay">
+          <svg class="wires" id="wires" aria-hidden="true" hidden></svg>
+          <span class="tag" id="tag" hidden></span>
+          <button type="button" class="exit" id="exit" hidden>Done exploring (Esc)</button>
+          <div class="gate">
+            <button type="button" class="primary" id="activate">Explore the model</button>
+            <span class="chip" id="hint" hidden>Drag to turn · pinch or ⌘/Ctrl-scroll to zoom</span>
+          </div>
+          <div class="zoom">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls" id="controls">
+        <div class="row" role="group" aria-label="Assembly">
+          <button type="button" id="assemble" aria-pressed="true">Assembled</button>
+          <button type="button" id="explode" aria-pressed="false">Take it apart</button>
+        </div>
+        <label>Separation <input type="range" id="separation" min="0" max="100" value="0"></label>
+        <div class="row" role="group" aria-label="View">
+          <button type="button" data-view="three">Angle view</button>
+          <button type="button" data-view="front">Front</button>
+          <button type="button" data-view="top">Top</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+    <aside aria-label="Parts">
+      <ul class="parts" id="parts"></ul>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </aside>
+  </div>
+  <noscript><p>The 3D model needs JavaScript. The aircraft is a concept with a top cover, battery, flight computer, cameras, frame, four motors and rotors, a cargo cradle and landing gear.</p></noscript>
+  <p class="note">Concept aircraft for illustration only. No performance, range, payload or safety claim. Permission to operate: Unknown. Safety: Not assessed.</p>
+</main>
+</body>
+</html>

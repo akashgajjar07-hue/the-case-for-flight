@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The loading bay · The Case for Flight (preview)</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <script type="module" src="/src/atmos/bay.ts"></script>
+  <link rel="stylesheet" href="/src/atmos/theme.css">
+</head>
+<body>
+<main class="wrap bay">
+  <header class="top">
+    <p class="eyebrow">Try the parcel test</p>
+    <h1>One parcel. Two ways to deliver it.</h1>
+  </header>
+  <div class="row" role="group" aria-label="Situation">
+    <button type="button" data-case="van" aria-pressed="true">The van is going anyway</button>
+    <button type="button" data-case="courier" aria-pressed="false">A courier would go just for it</button>
+  </div>
+  <div class="question">
+    <p id="question" style="font-weight:600;font-size:1.15em;margin:0">A van is already leaving. Is it cheaper to fly one parcel?</p>
+    <div class="row" role="group" aria-label="Your guess">
+      <button type="button" data-guess="road" aria-pressed="false">I think road</button>
+      <button type="button" data-guess="drone" aria-pressed="false">I think drone</button>
+      <button type="button" id="replay" hidden>Play again</button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="overlay" aria-hidden="true">
+      <span class="tag" id="tag-van" hidden></span>
+      <span class="tag" id="tag-courier" hidden></span>
+      <span class="tag" id="tag-parcel" hidden></span>
+    </div>
+  </div>
+  <p id="feedback" aria-live="polite" style="font-weight:600;margin-top:14px;min-height:1.6em"></p>
+  <ul class="ledger" id="ledger" aria-live="polite"></ul>
+  <p class="note"><strong>Arithmetic illustration · fixed ownership costs excluded.</strong> Teaching values, not a study result. A schematic bay, not a real place or route.</p>
+</main>
+</body>
+</html>

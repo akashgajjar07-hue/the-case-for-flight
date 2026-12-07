@@ -22,3 +22,4 @@ results/sensitivity/summary*/**
 results/checkpoints/state.json
 web/**
 .github/**
+art/**

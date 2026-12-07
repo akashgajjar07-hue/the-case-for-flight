@@ -266,3 +266,13 @@ they remove, so many flights rescue punctuality rather than save a paid trip. La
 """
 atomic_write(ROOT / "research" / "atmosphere_gate1.md", note)
 print(json.dumps({"lanes": lane_report, "fleet": fleet_check, "road": road_rule["industrial_invest_of_243"]}, indent=1))
+
+# ---- the teaching example's constants, for the loading bay (arithmetic illustration, not a result) ----
+import yaml  # noqa: E402
+
+c = {k: v["value"] for k, v in yaml.safe_load((ROOT / "config" / "illustrative_constants.yml").read_text())["constants"].items()}
+expected = c["attempt"] + c["fallback_prob"] * c["dedicated"]
+assert round(expected, 9) == c["drone_expected"]
+assert round(c["handling"] - expected, 9) == c["standard_loss"] and round(c["dedicated"] - expected, 9) == c["urgent_gain"]
+write_json(PUBLIC / "parcel.json", {k: c[k] for k in ("handling", "dedicated", "attempt", "fallback_prob", "drone_expected",
+                                                      "standard_loss", "urgent_gain", "van_parcels_atmos")})
