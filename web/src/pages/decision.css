@@ -111,7 +111,7 @@ table.matrix tbody th { font: 800 20px/1 var(--display); color: var(--petrol); t
 .fa-range { position: absolute; top: 10px; height: 2px; background: var(--petrol); box-shadow: 0 0 0 1px #fff; }
 .swatch.range { height: 2px; background: var(--petrol); border: 0; }
 .fa-pp .warn-text { display: block; white-space: nowrap; }
-@media (min-width: 1181px) { .fa-row { grid-template-columns: minmax(140px, 1.15fr) minmax(110px, 1.1fr) minmax(178px, 1fr) minmax(80px, 0.8fr) minmax(98px, 0.7fr); gap: 12px; } .fa-money { font-size: 14.5px; white-space: nowrap; } }
+@media (min-width: 1181px) { .fa-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) 188px minmax(0, 0.8fr) 118px; gap: 10px; } .fa-money { font-size: 14px; white-space: nowrap; } .fa-pp { font-size: 13.5px; } }
 @media (min-width: 1024px) {
   .rail { padding: var(--s2) 20px; }
   .rail fieldset.seg { margin-bottom: 12px; }

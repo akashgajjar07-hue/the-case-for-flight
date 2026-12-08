@@ -214,6 +214,8 @@ test("decision lab: fleet sizes are only those simulated, labels never overlap, 
         return hits;
       }));
       expect(overlaps, `width ${width}`).toEqual([]);
+      const clipped = await page.$$eval(".fa-name, .fa-money, .fa-pp", (els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent!.slice(0, 40)));
+      expect(clipped, `width ${width}`).toEqual([]);
     }
     const box = page.locator("#fa-running");
     for (let i = 0; i < 9; i++) await page.locator("#fa-running").click();
