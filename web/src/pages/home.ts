@@ -100,13 +100,13 @@ function initParcelTest() {
     reset();
   }
 
-  async function play(g: string) {
+  async function play(g: string, follow = true) {
     reset();
     const mine = run, alive = () => mine === run;
     guess = g;
     root.dataset.state = "playing";
     // bring the picture into view if the click happened with it off screen
-    stage.scrollIntoView({ block: "nearest", behavior: motionOff() ? "auto" : "smooth" });
+    if (follow) stage.scrollIntoView({ block: "nearest", behavior: motionOff() ? "auto" : "smooth" });
     document.querySelectorAll("[data-guess]").forEach((b) => b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.guess === g)));
     feedback.textContent = kase === "van" ? "Watch: one parcel moves to the drone." : "Watch: the courier trip is called off.";
     const lay = L[drawn];
@@ -168,7 +168,13 @@ function initParcelTest() {
   });
   document.querySelectorAll<HTMLButtonElement>("[data-guess]").forEach((b) => b.addEventListener("click", () => play(b.dataset.guess!)));
   replay.addEventListener("click", () => play(guess ?? "road"));
-  new ResizeObserver(() => { if (layout() !== drawn) { const g = guess; reset(); if (root.dataset.state !== "ready" && g) play(g); } }).observe(stage);
+  // redraw for the new shape, and replay the answer if one was showing (rotating a phone must not lose it)
+  new ResizeObserver(() => {
+    if (!stage.clientWidth || layout() === drawn) return;
+    const had = root.dataset.state !== "ready" && guess;
+    reset();
+    if (had) play(had, false);
+  }).observe(stage);
   setCase("van");
 }
 

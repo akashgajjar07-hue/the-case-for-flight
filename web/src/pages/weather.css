@@ -76,3 +76,12 @@
 .src { display: inline-block; font: 600 11.5px/1 var(--body); text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 999px; margin-right: 4px; border: 1px solid var(--line); background: #fff; color: var(--petrol); }
 .src.official { background: var(--petrol); color: #fff; border-color: var(--petrol); }
 .src.news { background: var(--sky); border-color: var(--sky); }
+
+table.mh { border-collapse: separate; border-spacing: 2px; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; }
+table.mh th { font: 600 12.5px/1.2 var(--body); color: var(--muted); padding: 4px 2px; text-align: center; }
+table.mh tbody th { text-align: left; }
+table.mh thead th:first-child { width: 44px; }
+table.mh td { text-align: center; padding: 7px 0; border-radius: 4px; font-size: 13px; }
+.b0 { background: #e9eeef; color: var(--petrol); } .b1 { background: #cfe0fb; color: var(--petrol); } .b2 { background: #8fb4ff; color: var(--petrol); }
+.b3 { background: #1756d1; color: #fff; } .b4 { background: #0f3f9e; color: #fff; }
+@media (max-width: 767px) { table.mh { border-spacing: 1px; } table.mh td { font-size: 9px; padding: 6px 0; } table.mh th { font-size: 10px; padding: 2px 0; } table.mh thead th:first-child { width: 28px; } table.mh .wide-only { display: none; } }

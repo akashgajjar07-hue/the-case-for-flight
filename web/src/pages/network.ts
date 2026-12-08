@@ -99,6 +99,7 @@ async function main() {
   }
   function movers(t: number) {
     const out: string[] = [];
+    const k = $("#b-plan").clientWidth < 520 ? 1.9 : 1.1; // bigger vehicles when the plan is small
     for (const m of day().moves) {
       if (t < m.start || t > m.end) continue;
       const f = (t - m.start) / Math.max(m.end - m.start, 0.1);
@@ -106,13 +107,13 @@ async function main() {
       if (m.kind === "drone") {
         const reach = m.aborted ? 0.55 : 1, out1 = (f < 0.5 ? f * 2 : 2 - f * 2) * reach;
         const p = airEls[site].getPointAtLength(out1 * airEls[site].getTotalLength());
-        out.push(droneIcon(p.x, p.y, 1.1, m.aborted ? "aborted" : ""));
+        out.push(droneIcon(p.x, p.y, k, m.aborted ? "aborted" : ""));
       } else {
         // multi-stop van runs visit each site in turn and return
         const legs = m.stops.length * 2, leg = Math.min(legs - 1, Math.floor(f * legs)), lf = f * legs - leg;
         const road = pathEls[m.stops[Math.floor(leg / 2)]], len = road.getTotalLength();
         const p = road.getPointAtLength((leg % 2 === 0 ? lf : 1 - lf) * len);
-        out.push(vanIcon(p.x + (m.unit % 2) * 6, p.y - 8 + (m.unit % 2) * 6, 1.05, m.kind === "van" ? "#16333D" : m.fallback ? "#B83A12" : "#47616A"));
+        out.push(vanIcon(p.x + (m.unit % 2) * 6, p.y - 8 + (m.unit % 2) * 6, k, m.kind === "van" ? "#16333D" : m.fallback ? "#B83A12" : "#47616A"));
       }
     }
     $("#b-movers").innerHTML = out.join("");

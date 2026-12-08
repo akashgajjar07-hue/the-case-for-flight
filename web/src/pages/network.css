@@ -75,3 +75,13 @@
   .g-marks { left: 64px; }
   .g-hours i:nth-child(4n + 2), .g-hours i:nth-child(4n) { visibility: hidden; }
 }
+
+@media (max-width: 600px) {
+  .plan-card { padding: 12px; }
+  .plan text { font-size: 23px; }
+  .plan .road { stroke-width: 3; } .plan .air { stroke-width: 2.6; }
+  .compare-card { padding: 14px; }
+  .compare-card table.data { font-size: 12.5px; }
+  .compare-card table.data th, .compare-card table.data td { padding: 7px 3px; }
+  .compare-card table.data thead th { font-size: 10px; letter-spacing: 0; text-transform: none; }
+}

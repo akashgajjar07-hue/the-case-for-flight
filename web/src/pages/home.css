@@ -79,3 +79,5 @@
 .finding .scope .prov { margin-right: 8px; vertical-align: 1px; }
 .alt-pointer { margin-top: var(--s4); font-size: 16.5px; color: var(--muted); }
 @media (max-width: 767px) { .finding { grid-template-columns: 1fr; gap: var(--s2); padding-block: var(--s4); } }
+
+.finding-list li.finding { max-width: none; }

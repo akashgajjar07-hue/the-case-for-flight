@@ -31,7 +31,11 @@ export function animate(el: Element, frames: Keyframe[], ms: number, easing = "c
     return Promise.resolve();
   }
   const a = el.animate(frames, { duration: ms, easing, delay, fill: "forwards" });
-  return a.finished.then(() => { a.commitStyles?.(); a.cancel(); }, () => undefined);
+  return a.finished.then(() => {
+    // Safari throws if the element is not rendered (hidden at this width); the end state does not matter then
+    try { a.commitStyles?.(); } catch { /* nothing to commit */ }
+    a.cancel();
+  }, () => undefined);
 }
 export const wait = (ms: number) => (motionOff() ? Promise.resolve() : new Promise<void>((r) => setTimeout(r, ms)));
 

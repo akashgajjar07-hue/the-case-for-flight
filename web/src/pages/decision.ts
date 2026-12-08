@@ -113,12 +113,14 @@ async function main() {
       const v = c[view], shown = num("des.json", ["cells", c.k, view], v, "aedkabs", true);
       return v >= 0 ? `<span class="gain">saves ${shown} a year</span>` : `<span class="loss">▲ costs ${shown} more</span>`;
     };
+    // the exported interval is for running savings; the ownership view shifts it by the same fixed cost as the value
+    const shift = (c: any) => c.saving_aed - c[view];
     const rows = set.map((c: any) => {
       const v = c[view], left = v < 0 ? zero - (-v / span) * 100 : zero, width = (Math.abs(v) / span) * 100;
       const [cl, ch] = c.d_urgent_pp_ci;
       return `<div class="fa-row" role="row" data-n="${c.n}" data-policy="${c.policy}">
         <span class="fa-name" role="rowheader">${PLAN[c.policy]} · <span data-noclaim="id">${c.n}</span> drone${c.n > 1 ? "s" : ""}</span>
-        <span class="fa-track" role="cell"><i class="fa-zero" style="left:${zero}%"></i><i class="fa-bar ${v < 0 ? "neg" : "pos"}" data-value="${v}" style="left:${left}%;width:${width}%"></i></span>
+        <span class="fa-track" role="cell"><i class="fa-zero" style="left:${zero}%"></i><i class="fa-bar ${v < 0 ? "neg" : "pos"}" data-value="${v}" style="left:${left}%;width:${width}%"></i><i class="fa-range" style="left:${zero + ((c.saving_ci[0] - shift(c)) / span) * 100}%;width:${((c.saving_ci[1] - c.saving_ci[0]) / span) * 100}%"></i></span>
         <span class="fa-money" role="cell">${money(c)}</span>
         <span class="fa-dots" role="cell"><i class="fa-zero" style="left:${px(0)}%"></i><i class="fa-ci" style="left:${px(cl)}%;width:${px(ch) - px(cl)}%"></i><i class="fa-dot ${c.service_feasible ? "" : "late"}" style="left:${px(c.d_urgent_pp)}%"></i></span>
         <span class="fa-pp" role="cell">${c.d_urgent_pp > 0 ? "+" : ""}${num("des.json", ["cells", c.k, "d_urgent_pp"], c.d_urgent_pp, "d1", true)} pts${c.service_feasible ? "" : ` <span class="warn-text" title="Less punctual than vans only">✕ less punctual</span>`}</span></div>`;
@@ -134,7 +136,7 @@ async function main() {
         <div class="fa-row pinned" role="row"><span class="fa-name" role="rowheader">Vans and couriers only</span><span class="fa-track" role="cell"><i class="fa-zero" style="left:${zero}%"></i></span><span class="fa-money" role="cell">the comparison</span>
           <span class="fa-dots" role="cell"><i class="fa-zero" style="left:${px(0)}%"></i><i class="fa-dot road" style="left:${px(0)}%"></i></span><span class="fa-pp" role="cell">${num("des.json", ["baseline", b, "on_time_urgent"], des.baseline[b].on_time_urgent, "pct1", true)} on time</span></div>
         ${rows}</div>
-      <ul class="legend"><li><span class="swatch" style="background:var(--cobalt)"></span>Saves money</li><li><span class="swatch" style="background:var(--warning)"></span>Costs more</li><li><span class="swatch dot"></span>On-time change, with its 95% range over simulated years</li></ul>
+      <ul class="legend"><li><span class="swatch" style="background:var(--cobalt)"></span>Saves money</li><li><span class="swatch" style="background:var(--warning)"></span>Costs more</li><li><span class="swatch dot"></span>On-time change, with its 95% range over simulated years</li><li><span class="swatch range"></span>Thin line on a bar: 95% range of the cost</li></ul>
       <div class="three-part"><div><h3>What this shows</h3><p>Each drone plan next to vans and couriers alone, for one simulated year, averaged over many runs.</p></div>
         <div><h3>Why it matters</h3><p>${view === "after_fixed_aed" ? "Owning drones costs money every year, even when flights save a little." : "Running costs leave out the price of owning the drones."}</p></div>
         <div><h3>What a planner would do</h3><p>Only consider plans that save money and stay as punctual as road.</p></div></div>

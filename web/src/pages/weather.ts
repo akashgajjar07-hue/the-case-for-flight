@@ -46,6 +46,30 @@ function pairs(gate1: any, exposure: any, envelopes: Record<string, string>) {
       <div><h3>What a planner would do</h3><p>Test how much heat and wind your aircraft can really take. That choice moves the answer most.</p></div></div>`;
 }
 
+/* ---------- month by hour ---------- */
+function monthHour(exposure: any) {
+  const s = { station: "OMAL", env: "conservative" };
+  const root = $("#month-hour");
+  root.innerHTML = `<div class="weave-controls"><div id="mh-station"></div><div id="mh-env"></div></div><div class="row">${prov("observed")}</div><div class="scroll-x" id="mh-grid"></div>
+    <ul class="legend"><li><span class="swatch b0"></span>Under a quarter open</li><li><span class="swatch b1"></span>Up to half</li><li><span class="swatch b2"></span>Up to three quarters</li><li><span class="swatch b3"></span>Up to nine in ten</li><li><span class="swatch b4"></span>Nine in ten or more</li></ul>
+    <p class="answer" id="mh-answer" aria-live="polite"></p>`;
+  const bin = (v: number) => (v < 0.25 ? 0 : v < 0.5 ? 1 : v < 0.75 ? 2 : v < 0.9 ? 3 : 4);
+  const draw = () => {
+    const m = exposure.stations[s.station][s.env].month_hour_pass as number[][];
+    $("#mh-grid").innerHTML = `<table class="mh"><caption class="sr-only">Share of hours inside the limits by month and hour, ${STATION[s.station]} airport, ${LIMITS[s.env].toLowerCase()}</caption>
+      <thead><tr><th scope="col"><span class="sr-only">Month</span></th>${m[0].map((_, h) => `<th scope="col" data-noclaim="axis">${String(8 + h).padStart(2, "0")}<span class="wide-only">:00</span></th>`).join("")}</tr></thead>
+      <tbody>${m.map((row, i) => `<tr><th scope="row">${MONTHS[i]}</th>${row.map((v, h) => `<td class="b${bin(v)}">${num("exposure.json", ["stations", s.station, s.env, "month_hour_pass", i, h], v, "pct0", true)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    let at = [0, 0];
+    m.forEach((row, i) => row.forEach((v, h) => { if (v < m[at[0]][at[1]]) at = [i, h]; }));
+    $("#mh-answer").innerHTML = `Least open: ${MONTHS[at[0]]}, in the hour from <span data-noclaim="axis">${String(8 + at[1]).padStart(2, "0")}:00</span>, at ${num("exposure.json", ["stations", s.station, s.env, "month_hour_pass", at[0], at[1]], m[at[0]][at[1]], "pct0", true)}. A drone service would lean on vans then.`;
+  };
+  segmented($("#mh-station"), "Airport", Object.entries(STATION).map(([value, html]) => ({ value, html })), s.station, (v) => { s.station = v; draw(); });
+  segmented($("#mh-env"), "Weather limits", Object.entries(LIMITS).map(([value, html]) => ({ value, html })), s.env, (v) => { s.env = v; draw(); });
+  // radio groups need names of their own, apart from the year view's
+  $$<HTMLInputElement>("#mh-station input").forEach((i) => (i.name = "mh-station"));
+  draw();
+}
+
 /* ---------- the year weave (canvas) ---------- */
 async function initWeave(exposure: any) {
   const data = await load("atmos/weather_year.json");
@@ -173,6 +197,7 @@ async function main() {
   const envelopes: Record<string, string> = {};
   for (const env of ["conservative", "permissive"]) for (const key of ["temp_max_c", "wind_max_ms"]) envelopes[`${env}/${key}`] = num("atmos/limits.json", [env, key], limits[env][key], "int", true);
   pairs(gate1, exposure, envelopes);
+  monthHour(exposure);
   spells(exposure, gate1, des);
   nofly(exposure, gate1, site);
   timeline(exposure);

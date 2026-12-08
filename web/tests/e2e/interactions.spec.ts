@@ -40,6 +40,17 @@ test.describe("parcel test", () => {
   });
 });
 
+test("parcel test keeps its answer when the screen changes shape", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page);
+  await page.locator('[data-guess="road"]').click();
+  await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(500);
+  await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
+  await expect(page.locator("#pt-stage svg")).toHaveAttribute("data-layout", "tall");
+});
+
 test.describe("drone viewer", () => {
   test("activate, rotate, zoom, select all nine parts from two angles, explode five times without drift, presets, Esc", async ({ page }) => {
     test.setTimeout(240_000);

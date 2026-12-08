@@ -27,3 +27,11 @@ details.tech summary { cursor: pointer; font-weight: 600; min-height: 44px; disp
 pre { background: var(--petrol); color: #e7eef0; padding: 18px 20px; border-radius: 14px; overflow-x: auto; font-size: 14.5px; }
 .cite { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; overflow-wrap: anywhere; }
 @media (max-width: 1023px) { .longread { grid-template-columns: 1fr; } .toc { position: static; } .toc ol { display: flex; flex-wrap: wrap; border: 0; gap: 4px; } .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; margin: 0; } }
+
+#assumption-table td { white-space: nowrap; }
+@media (max-width: 600px) {
+  #assumption-table table.data { font-size: 13px; }
+  #assumption-table th, #assumption-table td { padding: 8px 4px; }
+  #assumption-table tr > :last-child { display: none; } /* every row is an assumption; the sentence above says so */
+  #assumption-table td { white-space: normal; }
+}
