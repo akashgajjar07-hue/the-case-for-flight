@@ -53,36 +53,42 @@
 
   <section class="band tight" id="pattern" aria-labelledby="mh-title">
     <div class="wrap">
-      <h2 class="figure-q" id="mh-title">Which months and hours are usually open?</h2>
-      <p class="figure-sub">Share of recorded hours inside our limits, for each month and starting hour.</p>
+      <h2 class="figure-q" id="mh-title">When is the weather within our assumed limits?</h2>
+      <p class="figure-sub" id="mh-sub">Share of hours within assumed weather limits, by month and starting hour.</p>
       <div id="month-hour"></div>
     </div>
   </section>
 
-  <section class="band mist" id="weave-band" aria-labelledby="weave-title">
+  <section class="band mist" id="spells" aria-labelledby="spell-title">
     <div class="wrap">
-      <h2 class="figure-q" id="weave-title">A year of skies: when could a drone fly?</h2>
-      <p class="figure-sub">Each column is a day and each row is a daytime hour. Below the recorded year, the same hours shuffled between days.</p>
-      <div id="weave"><p class="note">The year view loads when you reach it.</p></div>
+      <h2 class="figure-q" id="spell-title">Same bad weather, different pattern</h2>
+      <p class="figure-sub">Unsuitable hours can arrive in one block or be spread out. The count is the same, but the longest wait is not.</p>
+      <div class="step3">
+        <section aria-labelledby="s1-title">
+          <h3 id="s1-title">1. The idea</h3>
+          <div id="spell-idea"></div>
+        </section>
+        <section aria-labelledby="s2-title">
+          <h3 id="s2-title">2. What the airport records show</h3>
+          <div id="spell-chart"></div>
+        </section>
+        <section aria-labelledby="s3-title">
+          <h3 id="s3-title">3. What it meant for deliveries</h3>
+          <div id="surprise"></div>
+        </section>
+      </div>
+      <details class="record" id="record">
+        <summary>See the full weather record</summary>
+        <h3 id="weave-title">A year of skies</h3>
+        <p class="figure-sub">Each column is a day and each row is a daytime hour. Below the recorded year, the same hours shuffled between days.</p>
+        <div id="weave"><p class="note">Loading the year view.</p></div>
+        <h3>How long did each closed spell last?</h3>
+        <div id="spell-hist"></div>
+      </details>
     </div>
   </section>
 
-  <section class="band" id="spells" aria-labelledby="spell-title">
-    <div class="wrap grid-12">
-      <div class="span-6">
-        <h2 class="figure-q" id="spell-title">Does bad weather come in spells?</h2>
-        <p class="figure-sub">Length of each run of closed hours, recorded and shuffled. Cautious limits.</p>
-        <div id="spell-chart"></div>
-      </div>
-      <div class="span-6 surprise">
-        <p class="eyebrow">The surprise</p>
-        <h3>Spells did not mean more backup trips</h3>
-        <div id="surprise"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band mist" id="no-fly" aria-labelledby="nf-title">
+  <section class="band" id="no-fly" aria-labelledby="nf-title">
     <div class="wrap">
       <h2 class="figure-q" id="nf-title">What does a long no-fly spell cost?</h2>
       <p class="figure-sub">Days in the first year when drones may not fly at all. Pick a length and a yearly fixed cost.</p>
@@ -90,7 +96,7 @@
     </div>
   </section>
 
-  <section class="band" id="rules" aria-labelledby="reg-title">
+  <section class="band mist" id="rules" aria-labelledby="reg-title">
     <div class="wrap grid-12">
       <div class="span-5">
         <h2 class="figure-q" id="reg-title">Who decides if drones may fly?</h2>

@@ -11,7 +11,7 @@ test.describe("parcel ledger", () => {
     await expect(page.locator(panel("courier"))).toBeHidden();
     await expect(van.locator(".plan-total b")).toHaveText(["AED 2", "AED 23"]);
     await expect(van.locator(".plan").nth(1)).toContainText("AED 18");
-    await expect(van.locator(".plan").nth(1)).toContainText("1 in 12 flights needs a backup trip (AED 60)");
+    await expect(van.locator(".plan").nth(1)).toContainText("One flight in 12 needs a backup trip (AED 60)");
     await expect(van.locator(".pt-result")).toContainText("costs AED 21 more");
     await expect(van.locator(".dots12 i")).toHaveCount(12);
     await expect(van.locator(".dots12 i.on")).toHaveCount(1);
@@ -241,11 +241,11 @@ test("weather: conditions, year view and no-fly buttons respond", async ({ page 
     await page.locator(`#conds input[value=${c}]`).check({ force: true });
     await expect(page.locator("#sky-frame")).toHaveAttribute("data-cond", c);
   }
-  await page.locator("#weave-band").scrollIntoViewIfNeeded();
+  await page.locator("#record summary").click();
   await expect(page.locator("html")).toHaveAttribute("data-weave", "ready", { timeout: 15000 });
   const pixels = () => page.evaluate(() => (document.getElementById("wv-rec") as HTMLCanvasElement).toDataURL().length);
   const a = await pixels();
-  await page.locator('#wv-station input[value="OMAA"]').check({ force: true });
+  await page.locator('#wv-station input[value="OMAL"]').check({ force: true });
   await page.locator('#wv-year input[value="2019"]').check({ force: true });
   expect(await pixels()).not.toBe(a);
   await page.locator('#wv-months button[data-m="0"]').click();
@@ -253,11 +253,49 @@ test("weather: conditions, year view and no-fly buttons respond", async ({ page 
   for (const [i, days] of [[0, 0], [1, 30], [2, 122], [3, 186]] as const) {
     await page.locator(`#nf-days input[value="${i}"]`).check({ force: true });
     await page.waitForTimeout(500);
-    const ratio = await page.evaluate(() => document.getElementById("nf-fill")!.getBoundingClientRect().width / document.getElementById("nf-strip")!.clientWidth);
+    const [ratio, from] = await page.evaluate(() => { const f = document.getElementById("nf-fill")!, w = document.getElementById("nf-strip")!.clientWidth; return [f.getBoundingClientRect().width / w, f.offsetLeft / w]; });
     expect(Math.abs(ratio - days / 365)).toBeLessThan(0.01);
+    expect(Math.abs(from - 59 / 365)).toBeLessThan(0.01);
+    await expect(page.locator("#nf-count")).toContainText(`Shaded: ${days} of 365 days`);
   }
   await page.locator('#nf-opex input[value="0"]').check({ force: true });
   await expect(page.locator("#nf-meter")).toContainText("AED");
+});
+
+test("weather heatmap: Abu Dhabi by default, month totals, marked extremes, controls", async ({ page }) => {
+  await open(page, "weather/");
+  await expect(page.locator('#mh-station input[value="OMAA"]')).toBeChecked();
+  await expect(page.locator('#mh-env input[value="conservative"]')).toBeChecked();
+  await expect(page.locator("#mh-scope")).toContainText("Abu Dhabi airport, 2019 to 2025, 08:00 to 20:00");
+  await expect(page.locator("table.mh tbody tr")).toHaveCount(12);
+  await expect(page.locator("table.mh td.low")).toHaveCount(1);
+  await expect(page.locator("table.mh td.high")).toHaveCount(1);
+  await expect(page.locator("table.mh .mh-total small")).toHaveCount(2);
+  await expect(page.locator("#mh-answer")).toContainText("August was the weakest month, with 50%");
+  for (let i = 0; i < 6; i++) await page.locator(`#mh-station input[value="${i % 2 ? "OMAA" : "OMAL"}"]`).check({ force: true });
+  await page.locator('#mh-station input[value="OMAL"]').check({ force: true });
+  await expect(page.locator("#mh-answer")).toContainText("June was the weakest month, with 30%");
+});
+
+test("same bad weather: equal counts, longest runs 4 and 1, bars to scale, 36 cases", async ({ page }) => {
+  await open(page, "weather/");
+  const rows = await page.locator(".idea-strip").evaluateAll((els) => els.map((el) => [...el.children].map((c) => (c.classList.contains("bad") ? 1 : 0))));
+  expect(rows.map((r) => r.length)).toEqual([12, 12]);
+  expect(rows.map((r) => r.reduce<number>((a, b) => a + b, 0))).toEqual([4, 4]);
+  expect(rows.map((r) => Math.max(...r.join("").split("0").map((x) => x.length)))).toEqual([4, 1]);
+  await expect(page.locator(".idea-sum b")).toHaveText(["4 h", "1 h"]);
+  const widths = () => page.locator(".sp-track").evaluateAll((els) => els.map((el) => el.firstElementChild!.getBoundingClientRect().width / el.getBoundingClientRect().width));
+  for (const [station, values] of [["OMAA", [4.628, 1.721]], ["OMAL", [5.854, 2.444]]] as const) {
+    await page.locator(`#sp-station input[value="${station}"]`).check({ force: true });
+    await expect(page.locator(".sp-value")).toHaveText(values.map((v) => `${v.toFixed(1)} h`));
+    (await widths()).forEach((w, i) => expect(Math.abs(w - values[i] / 6)).toBeLessThan(0.01));
+  }
+  await expect(page.locator(".cases i")).toHaveCount(36);
+  await expect(page.locator(".cases i.fewer")).toHaveCount(30);
+  await expect(page.locator(".cases i.more")).toHaveCount(0);
+  await expect(page.locator(".cases i.unclear")).toHaveCount(6);
+  await expect(page.locator("#record")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#record details")).toHaveCount(0);
 });
 
 test("dispatch board: play, pause, seek, rewind, speed and selection", async ({ page }) => {

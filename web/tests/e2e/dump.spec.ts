@@ -63,7 +63,7 @@ test("dump rendered text for the claims checker", async ({ page, browserName }) 
     }
   // weather: both stations and limits in the year view, every no-fly choice
   await open(page, "weather/");
-  await page.locator("#weave-band").scrollIntoViewIfNeeded();
+  await page.locator("#record summary").click();
   await page.waitForSelector("html[data-weave=ready]");
   for (const st of ["OMAA", "OMAL"]) for (const env of ["conservative", "permissive"]) {
     await page.locator(`#wv-station input[value=${st}]`).check({ force: true });
