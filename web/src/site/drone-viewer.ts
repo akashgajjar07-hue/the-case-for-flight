@@ -14,7 +14,7 @@ const glide = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 
 export interface Viewer {
   select(id: string | null): void; explode(to: number): Promise<void>; setAmount(a: number): void; view(name: string): Promise<void>;
   reset(): void; zoomBy(f: number): void; setActive(on: boolean): void; amount(): number; camera(): { azimuth: number; elevation: number; zoom: number };
-  screenOf(id: string): { x: number; y: number }; stats: any; groups: Map<string, THREE.Object3D>;
+  screenOf(id: string): { x: number; y: number }; hitPoint(id: string): { x: number; y: number } | null; stats: any; groups: Map<string, THREE.Object3D>;
 }
 
 export async function mountViewer(host: HTMLElement, onPick: (id: string | null) => void, onChange: (amount: number) => void): Promise<Viewer> {
@@ -94,7 +94,7 @@ export async function mountViewer(host: HTMLElement, onPick: (id: string | null)
   function view(name: string) {
     const [a, e] = VIEWS[name], fromA = azimuth, fromE = elevation, fromZ = zoom;
     const turn = ((a - fromA + 540) % 360) - 180;
-    return stage.tween(0.7, (t) => { azimuth = fromA + turn * t; elevation = fromE + (e - fromE) * t; zoom = fromZ + (1 - fromZ) * t; place(); }, glide);
+    return stage.tween(0.7, (t) => { azimuth = t === 1 ? a : fromA + turn * t; elevation = fromE + (e - fromE) * t; zoom = fromZ + (1 - fromZ) * t; place(); }, glide);
   }
   const zoomBy = (f: number) => { stop(); zoom = THREE.MathUtils.clamp(zoom * f, 0.45, 1.8); place(); };
 
@@ -159,6 +159,7 @@ export async function mountViewer(host: HTMLElement, onPick: (id: string | null)
     } else lastSpin = 0;
   });
   addEventListener("keydown", () => stop());
+  addEventListener("pointerdown", () => stop(), true); // any input ends the turntable, not only input on the canvas
 
   setAmount(0);
   document.documentElement.dataset.viewer = "ready";
@@ -167,6 +168,35 @@ export async function mountViewer(host: HTMLElement, onPick: (id: string | null)
     select, explode, setAmount: (a) => { stage.cancelTweens(); stop(); setAmount(a); }, view: (n) => { stop(); return view(n); }, zoomBy, setActive,
     reset: () => { stop(); select(null); explode(0); view("three"); },
     amount: () => amount, camera: () => ({ azimuth, elevation, zoom }), stats: stage.stats, groups,
+    // a screen point where a click really lands on this part (used by tests and the label lines)
+    hitPoint: (id: string) => {
+      model.updateMatrixWorld(true);
+      const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
+      const meshes: THREE.Mesh[] = [];
+      groups.get(id)!.traverse((o) => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh); });
+      const samples: THREE.Vector3[] = [];
+      for (const m of meshes) {
+        const pos = m.geometry.getAttribute("position");
+        const step = Math.max(1, Math.floor(pos.count / 24));
+        for (let i = 0; i < pos.count; i += step) samples.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
+      }
+      // nearest to the camera first: those are the least likely to be hidden behind another part
+      samples.sort((p, q) => p.distanceToSquared(stage.camera.position) - q.distanceToSquared(stage.camera.position));
+      for (const sample of samples) {
+        v.copy(sample);
+        const p = v.project(stage.camera);
+        if (Math.abs(p.x) > 0.98 || Math.abs(p.y) > 0.98) continue;
+        // browsers round pointer positions to whole pixels, so verify the whole pixel (and its neighbours) lands on the part
+        const px = Math.round(r.left + (p.x * 0.5 + 0.5) * r.width), py = Math.round(r.top + (-p.y * 0.5 + 0.5) * r.height);
+        const lands = (x: number, y: number) => {
+          ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), stage.camera);
+          const hit = ray.intersectObject(model, true)[0];
+          return !!hit && partOf(hit.object) === id;
+        };
+        if (lands(px, py) && lands(px - 1, py) && lands(px + 1, py) && lands(px, py - 1) && lands(px, py + 1)) return { x: px - r.left, y: py - r.top };
+      }
+      return null;
+    },
     screenOf: (id) => { model.updateMatrixWorld(true); return project(stage, host, new THREE.Box3().setFromObject(groups.get(id)!).getCenter(new THREE.Vector3())); },
     // used by the page to draw labels each frame
     ...{ stage, model, isActive: () => active },

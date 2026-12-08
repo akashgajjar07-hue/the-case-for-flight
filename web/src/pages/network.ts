@@ -43,7 +43,7 @@ async function main() {
       <div id="b-policy"></div>
       <div class="day-pick"><span class="label">Day</span><b><span data-noclaim="id">${data.date}</span></b><span class="note">The only day exported for this replay.</span></div>
     </div>
-    <div class="transport" role="group" aria-label="Playback">
+    <div class="transport" role="group" aria-label="Playback" data-noclaim="ui">
       <span class="clock" id="b-clock" aria-live="off" data-noclaim="axis">09:00</span>
       <button type="button" class="round" id="b-rewind" aria-label="Rewind to the start">⏮</button>
       <button type="button" class="round" id="b-back" aria-label="Back 15 minutes">−15</button>

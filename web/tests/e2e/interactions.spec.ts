@@ -1,0 +1,256 @@
+// G3 and G4: interactions with pointer, touch and keyboard, and charts that agree with their controls and data.
+import { expect, test } from "@playwright/test";
+import { open } from "./helpers.ts";
+
+test.describe("parcel test", () => {
+  test("ordinary case: the van still goes, you pay AED 21 more", async ({ page }) => {
+    await open(page);
+    await page.locator('[data-guess="drone"]').click();
+    await expect(page.locator("html")).toHaveAttribute("data-revealed", "van", { timeout: 8000 });
+    await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
+    await expect(page.locator("#pt-bill")).toContainText("You pay AED 21 more");
+    await expect(page.locator("#pt-bill")).toContainText("AED 2");
+    await expect(page.locator("#pt-feedback")).toContainText("Not this time");
+  });
+  test("courier case by keyboard: the trip is cancelled, you save AED 37", async ({ page }) => {
+    await open(page);
+    await page.locator("#tab-van").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#tab-courier")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#tab-courier")).toBeFocused();
+    await page.locator('[data-guess="drone"]').focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("html")).toHaveAttribute("data-revealed", "courier", { timeout: 8000 });
+    await expect(page.locator("#pt-bill")).toContainText("You save AED 37");
+    await expect(page.locator("#pt-bill")).toContainText("AED 60");
+    await expect(page.locator("#pt-feedback")).toContainText("You called it");
+  });
+  test("switching mid-play clears the old answer, and reduced motion shows the end state at once", async ({ page }) => {
+    await open(page);
+    await page.locator('[data-guess="road"]').click();
+    await page.waitForTimeout(250);
+    await page.locator("#tab-courier").click();
+    await page.waitForTimeout(2500);
+    await expect(page.locator("#pt-bill li.shown")).toHaveCount(0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const t0 = Date.now();
+    await page.locator('[data-guess="road"]').click();
+    await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
+    expect(Date.now() - t0).toBeLessThan(1500);
+  });
+});
+
+test.describe("drone viewer", () => {
+  test("activate, rotate, zoom, select all nine parts from two angles, explode five times without drift, presets, Esc", async ({ page }) => {
+    test.setTimeout(240_000);
+    await open(page, "drone/");
+    const v = () => page.evaluate(() => { const a = (window as any).__atmos; return { ...a.camera(), amount: a.amount() }; });
+    // page scroll is normal before activation
+    await page.mouse.move(400, 500);
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.locator("#activate").click();
+    await expect(page.locator("html")).toHaveAttribute("data-viewer", "ready", { timeout: 30000 });
+    await page.mouse.click(5, 5); // stops the turntable
+    const start = await page.evaluate(() => [...(window as any).__atmos.groups.values()].flatMap((g: any) => g.position.toArray()));
+    for (let i = 0; i < 5; i++) { await page.locator("#explode").click(); await page.waitForTimeout(1050); await page.locator("#assemble").click(); await page.waitForTimeout(1050); }
+    const end = await page.evaluate(() => [...(window as any).__atmos.groups.values()].flatMap((g: any) => g.position.toArray()));
+    expect(Math.max(...start.map((x: number, i: number) => Math.abs(x - end[i])))).toBeLessThan(1e-6);
+    // drag to rotate
+    const box = (await page.locator("#stage canvas").boundingBox())!;
+    const before = await v();
+    await page.mouse.move(box.x + 200, box.y + 200); await page.mouse.down(); await page.mouse.move(box.x + 420, box.y + 220, { steps: 8 }); await page.mouse.up();
+    expect(Math.abs((await v()).azimuth - before.azimuth)).toBeGreaterThan(5);
+    // zoom: buttons, keyboard and Ctrl + wheel
+    const z0 = (await v()).zoom;
+    await page.locator("#zoom-in").click();
+    expect((await v()).zoom).toBeLessThan(z0);
+    await page.locator("#stage canvas").dispatchEvent("wheel", { deltaY: 300, ctrlKey: true, bubbles: true, cancelable: true });
+    await page.locator("#stage canvas").focus();
+    await page.keyboard.press("ArrowLeft");
+    // presets glide to their angles
+    await page.locator('[data-view="front"]').click(); await page.waitForTimeout(800);
+    expect(Math.abs((await v()).azimuth)).toBeLessThan(0.5);
+    // select every part by clicking it, from the front and from the three-quarter view, taken apart
+    await page.locator("#explode").click(); await page.waitForTimeout(1100);
+    for (const view of ["front", "three"]) {
+      await page.locator(`[data-view="${view}"]`).click(); await page.waitForTimeout(800);
+      for (const id of ["shell", "battery", "electronics", "sensors", "frame", "motors", "rotors", "cargo", "landing"]) {
+        // deselect (waiting for an absent button would hang), then click a point that really lies on the part
+        const pressed = page.locator('#parts button[aria-pressed="true"]');
+        if (await pressed.count()) await pressed.click();
+        await expect(pressed).toHaveCount(0);
+        const p = await page.evaluate((id) => (window as any).__atmos.hitPoint(id), id);
+        expect(p, `${id} visible from ${view}`).not.toBeNull();
+        const b = (await page.locator("#stage canvas").boundingBox())!;
+        await page.mouse.click(b.x + p.x, b.y + p.y);
+        const at = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return `${e?.tagName}.${e?.className}`; }, [b.x + p.x, b.y + p.y]);
+        await expect(page.locator(`#parts button[data-id="${id}"]`), `${id} from ${view}, element at point ${at}, y=${Math.round(b.y + p.y)}`).toHaveAttribute("aria-pressed", "true");
+        await expect(page.locator("#detail h3")).not.toHaveText("Pick a part");
+      }
+    }
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#activate")).toBeVisible();
+    await page.locator("#reset").click(); await page.waitForTimeout(1100);
+    expect((await v()).amount).toBe(0);
+  });
+  test("pinch zooms on a touch screen", async ({ browser, browserName }) => {
+    test.skip(browserName !== "chromium", "touch is emulated through Chromium's protocol");
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto("./drone/");
+    await page.waitForSelector("html[data-ready]");
+    await page.locator("#activate").tap();
+    await page.waitForSelector("html[data-viewer=ready]", { timeout: 30000 });
+    const cdp = await ctx.newCDPSession(page);
+    const b = (await page.locator("#stage canvas").boundingBox())!;
+    const cx = b.x + b.width / 2, cy = b.y + b.height / 2, z0 = await page.evaluate(() => (window as any).__atmos.camera().zoom);
+    const pts = (d: number) => [{ x: cx - d, y: cy, id: 1 }, { x: cx + d, y: cy, id: 2 }];
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pts(30) });
+    for (let d = 40; d <= 110; d += 10) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pts(d) });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => (window as any).__atmos.camera().zoom)).toBeLessThan(z0);
+    // the whole aircraft fits at phone width
+    const fits = await page.evaluate(() => { const a = (window as any).__atmos; const host = document.getElementById("stage")!; return [...a.groups.keys()].every((id: string) => { const p = a.screenOf(id); return p.x > 0 && p.x < host.clientWidth && p.y > 0 && p.y < host.clientHeight; }); });
+    expect(fits).toBe(true);
+    await ctx.close();
+  });
+});
+
+test("service stepper: next, back, dots and the end", async ({ page }) => {
+  await open(page, "drone/");
+  for (let i = 0; i < 5; i++) await page.locator("#svc-next").click();
+  await expect(page.locator("#svc-copy h3")).toContainText("The backup van");
+  await expect(page.locator(".svc.s5.on")).toHaveCount(2);
+  await page.locator("#svc-back").click();
+  await expect(page.locator("#svc-copy h3")).toContainText("Permission: Unknown");
+  await page.locator('#svc-dots button[data-step="0"]').click();
+  await expect(page.locator("#svc-back")).toBeDisabled();
+});
+
+test("decision lab: every computed combination gives a consistent verdict, chart, matrix and memo", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "the sweep is data logic; it runs once");
+  test.setTimeout(600_000);
+  await open(page, "decision/");
+  const problems = await page.evaluate(async () => {
+    const lab = (window as any).__lab;
+    const WORD: Record<string, RegExp> = { ROAD_WINS: /Keep vans/, INSUFFICIENT_EVIDENCE: /It depends/, CONDITIONALLY_POSITIVE: /Drones pay back/, INFEASIBLE_SERVICE: /parcels/ };
+    const out: string[] = [];
+    let n = 0;
+    for (const archetype of ["compact_urban", "dispersed_industrial"]) for (const envelope of ["conservative", "permissive"]) for (const grounding of [0, 30, 122, 186])
+      for (let ed = 0; ed < 6; ed++) for (let urgent = 0; urgent < 3; urgent++) for (let road = 0; road < 3; road++) for (let opex = 0; opex < 3; opex++) {
+        Object.assign(lab.s, { archetype, envelope, grounding, ed, urgent, road, opex, view: "after_fixed_aed" });
+        lab.render();
+        n++;
+        const { row } = lab.rowFor();
+        const v = row[lab.col.verdict];
+        const line = document.querySelector(".verdict-line")!;
+        if (line.getAttribute("data-verdict") !== v || !WORD[v].test(line.textContent!)) out.push(`verdict ${archetype} ${envelope} ${grounding} ${ed}${urgent}${road}${opex}`);
+        const cell = document.querySelector('#chart-b .cell[aria-pressed="true"]') as HTMLElement;
+        if (!cell || Number(cell.dataset.ed) !== ed || Number(cell.dataset.road) !== road || !cell.classList.contains(`v-${v}`)) out.push(`matrix ${n}`);
+        if (!document.querySelector("#memo h3")!.textContent!.trim() || document.querySelector("#memo h3")!.textContent !== line.textContent!.replace(/^[✕?✓⊘]/, "")) out.push(`memo ${n}`);
+        // bars: width over track equals |value| over the span, within a pixel
+        const bars = [...document.querySelectorAll<HTMLElement>(".fa-bar")];
+        if (bars.length) {
+          const vals = bars.map((b) => Number(b.dataset.value));
+          const span = Math.max(0, ...vals) - Math.min(0, ...vals) || 1;
+          for (const b of bars) {
+            const track = b.parentElement!.getBoundingClientRect().width;
+            const want = (Math.abs(Number(b.dataset.value)) / span) * track;
+            if (Math.abs(b.getBoundingClientRect().width - want) > 1.01) out.push(`bar ${n} ${b.getBoundingClientRect().width} vs ${want}`);
+            if ((Number(b.dataset.value) < 0) !== b.classList.contains("neg")) out.push(`sign ${n}`);
+          }
+        }
+      }
+    return { n, out: out.slice(0, 20) };
+  });
+  expect(problems.n).toBe(2592);
+  expect(problems.out).toEqual([]);
+});
+
+test("decision lab: fleet sizes are only those simulated, labels never overlap, rapid toggling settles", async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await open(page, "decision/", width);
+    const executed: number[] = (await (await page.request.get("./data/des.json")).json()).design.executed_capacities;
+    for (const ed of ["2", "3", "4"]) {
+      await page.locator(`#c-ed input[value="${ed}"]`).check({ force: true });
+      const ns = await page.$$eval(".fa-row[data-n]", (els) => els.map((e) => Number((e as HTMLElement).dataset.n)));
+      expect(ns.length).toBeGreaterThan(0);
+      for (const n of ns) expect(executed).toContain(n);
+      const overlaps = await page.$$eval(".fa-row", (rows) => rows.flatMap((r) => {
+        const kids = [...r.querySelectorAll(".fa-name, .fa-money, .fa-pp")].map((k) => k.getBoundingClientRect());
+        const hits: string[] = [];
+        for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
+          const a = kids[i], b = kids[j];
+          if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) hits.push(r.textContent!.slice(0, 40));
+        }
+        return hits;
+      }));
+      expect(overlaps, `width ${width}`).toEqual([]);
+    }
+    const box = page.locator("#fa-running");
+    for (let i = 0; i < 9; i++) await page.locator("#fa-running").click();
+    await page.waitForTimeout(500);
+    expect(await box.isChecked()).toBe(true);
+    const running = await page.$$eval(".fa-bar", (b) => b.map((x) => Number((x as HTMLElement).dataset.value)));
+    const cells = await page.evaluate(() => { const lab = (window as any).__lab; return lab.s.view; });
+    expect(cells).toBe("saving_aed");
+    expect(running.length).toBeGreaterThan(0);
+  }
+});
+
+test("weather: conditions, year view and no-fly buttons respond", async ({ page }) => {
+  await open(page, "weather/");
+  for (const c of ["heat", "wind", "dust", "clear"]) {
+    await page.locator(`#conds input[value=${c}]`).check({ force: true });
+    await expect(page.locator("#sky-frame")).toHaveAttribute("data-cond", c);
+  }
+  await page.locator("#weave-band").scrollIntoViewIfNeeded();
+  await expect(page.locator("html")).toHaveAttribute("data-weave", "ready", { timeout: 15000 });
+  const pixels = () => page.evaluate(() => (document.getElementById("wv-rec") as HTMLCanvasElement).toDataURL().length);
+  const a = await pixels();
+  await page.locator('#wv-station input[value="OMAA"]').check({ force: true });
+  await page.locator('#wv-year input[value="2019"]').check({ force: true });
+  expect(await pixels()).not.toBe(a);
+  await page.locator('#wv-months button[data-m="0"]').click();
+  await expect(page.locator("#wv-table tbody tr")).toHaveCount(31);
+  for (const [i, days] of [[0, 0], [1, 30], [2, 122], [3, 186]] as const) {
+    await page.locator(`#nf-days input[value="${i}"]`).check({ force: true });
+    await page.waitForTimeout(500);
+    const ratio = await page.evaluate(() => document.getElementById("nf-fill")!.getBoundingClientRect().width / document.getElementById("nf-strip")!.clientWidth);
+    expect(Math.abs(ratio - days / 365)).toBeLessThan(0.01);
+  }
+  await page.locator('#nf-opex input[value="0"]').check({ force: true });
+  await expect(page.locator("#nf-meter")).toContainText("AED");
+});
+
+test("dispatch board: play, pause, seek, rewind, speed and selection", async ({ page }) => {
+  await open(page, "network/");
+  const t = async () => Number(await page.locator("html").getAttribute("data-board-time"));
+  await page.locator('.speeds button:has-text("16")').click();
+  const t0 = await t();
+  await page.locator("#b-play").click();
+  await page.waitForTimeout(1200);
+  await page.locator("#b-play").click();
+  const t1 = await t();
+  expect(t1).toBeGreaterThan(t0);
+  await page.waitForTimeout(400);
+  expect(await t()).toBe(t1);
+  await page.locator("#b-time").fill("780");
+  await expect(page.locator("#b-clock")).toHaveText("13:00");
+  await page.locator("#b-fwd").click();
+  await expect(page.locator("#b-clock")).toHaveText("13:15");
+  await page.locator("#b-rewind").click();
+  await expect(page.locator("#b-clock")).toHaveText("07:00");
+  await page.locator("#b-tokens button").nth(5).click();
+  await expect(page.locator("#b-card h3")).toContainText("Parcel");
+  await page.locator(".g-bar").first().click();
+  await expect(page.locator("#b-card")).toContainText("What happened");
+  for (const p of ["P0", "P1", "P3"]) {
+    await page.locator(`#b-policy input[value=${p}]`).check({ force: true });
+    await expect(page.locator(".compare-card tr.here th")).toBeVisible();
+  }
+});

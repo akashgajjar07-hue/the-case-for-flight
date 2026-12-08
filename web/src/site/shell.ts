@@ -87,4 +87,17 @@ export function initShell() {
   if (location.pathname.endsWith("/the-case-for-flight/") && old[location.hash]?.endsWith("/")) location.replace(import.meta.env.BASE_URL + old[location.hash]);
 }
 
-export function ready() { document.documentElement.dataset.ready = "true"; }
+/** Wide tables scroll sideways on phones; make each scroller reachable by keyboard. */
+function scrollRegions(root: ParentNode = document) {
+  root.querySelectorAll<HTMLElement>(".scroll-x:not([tabindex])").forEach((el) => {
+    el.tabIndex = 0;
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", el.querySelector("caption")?.textContent || "Scrollable table");
+  });
+}
+
+export function ready() {
+  scrollRegions();
+  new MutationObserver(() => scrollRegions()).observe(document.body, { childList: true, subtree: true });
+  document.documentElement.dataset.ready = "true";
+}

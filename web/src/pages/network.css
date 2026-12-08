@@ -53,8 +53,8 @@
 .g-play { background: var(--peach); width: 3px !important; }
 .g-arrive { border-left: 2px dashed var(--cobalt); }
 .g-deadline { border-left: 2px solid var(--warning); }
-.tokens { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; }
-.tok-btn { width: 100%; aspect-ratio: 1; min-height: 36px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; font-weight: 600; color: var(--petrol); }
+.tokens { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.tok-btn { width: 100%; aspect-ratio: 1; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; font-weight: 600; color: var(--petrol); }
 .tok-btn[aria-pressed="true"] { outline: 3px solid var(--cobalt); outline-offset: 1px; }
 .tok { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: 13px; }
 .s-future { opacity: 0.35; }
