@@ -1,85 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Method, tests and sources · The Case for Flight</title>
-  <meta name="description" content="Equations, protocol, tests, data, sources and limitations behind The Case for Flight. Independent, AI-assisted research by Akash Gajjar." />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <meta charset="utf-8">
+  <!--@head-->
+  <title>Method has moved · The Case for Flight</title>
+  <meta http-equiv="refresh" content="0; url=/the-case-for-flight/evidence/#how">
+  <link rel="canonical" href="https://akashgajjar07-hue.github.io/the-case-for-flight/evidence/">
+  <meta name="robots" content="noindex">
+  <script>location.replace("/the-case-for-flight/evidence/" + (location.hash || "#how"));</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <a class="brand" href="../"><img src="/assets/favicon.svg" width="28" height="28" alt="" /><span>The Case for Flight</span></a>
-    <nav aria-label="Main">
-      <a href="../#invest">Decision</a>
-      <a href="../#sky">Weather &amp; risk</a>
-      <a href="../#evidence">Evidence</a>
-      <a href="./" aria-current="page">Method</a>
-    </nav>
-  </header>
-
-  <main id="main" class="method">
-    <div class="wrap" style="max-width:960px;padding-top:56px;padding-bottom:80px">
-      <p class="eyebrow">Method</p>
-      <h1>How the answer is produced</h1>
-      <p class="lede">This is a partially empirical, UAE-contextual scenario study. The weather record and road geometry come from real public data. Demand, costs, drone performance and operating rules are assumptions chosen by the analyst to explore a decision, not verified UAE market figures.</p>
-
-      <h2>In plain language</h2>
-      <p>A business already delivers by scheduled van and courier. The question is whether adding drones for light parcels saves enough road cost to pay for them, without making urgent deliveries later. Two methods answer it. A closed-form calculation covers a large grid of assumptions. A parcel-by-parcel simulation of a year checks a smaller set where queues, vehicle availability and wrong weather guesses matter.</p>
-
-      <h2>Core equations</h2>
-      <pre data-noclaim="code" tabindex="0" aria-label="Core equations" role="region">E        eligible parcels per year
-R      = E × w × s
-         w: open share, s: share road cannot serve in time
-K(n)   = n × H_fly × 60 / τ
-         H_fly: open hours, τ: minutes per flight cycle
-N_att  = min(R, K)
-N_comp = N_att × (1 − p_fb)
-S      = N_att × (C_ded × (1 − p_fb) − c_d)
-I      = n × aircraft price + hub price
-ΔNPV   = −I + Σ (S_t − F) / (1 + r)^t</pre>
-      <p>Weather and grounding enter once, through a single hourly calendar: an hour is open only if it is in the operating window, passes the weather test and is not grounded. Unknown weather counts as closed.</p>
-
-      <h2>Verdicts</h2>
-      <p>For each tested combination the best fleet that can serve is chosen. Zero value counts as no gain. Across a group of combinations: <strong>Infeasible service</strong> if no combination has a fleet that can serve; <strong>Road wins</strong> if none rewards investing; <strong>Conditionally positive</strong> if all do; <strong>Insufficient evidence</strong> otherwise.</p>
-
-      <div id="method-body"></div>
-
-      <h2>Limitations</h2>
-      <ul>
-        <li>Demand, prices, drone costs and failure rates are assumptions. No public UAE source for them was located.</li>
-        <li>Weather comes from two airports and is a proxy for exposure, not aircraft availability at a business site. The mapping of airports to network types is an analyst choice.</li>
-        <li>Weather limits are research envelopes, not any aircraft's operating limits.</li>
-        <li>The cost-aware dispatch rule also chooses between van and courier by expected cost, so its difference from road only mixes a drone effect with a road-routing effect.</li>
-        <li>Aircraft range and payload are not modelled, so some industrial legs may exceed what a small drone can fly.</li>
-        <li>In the simulation a drone has no preparation lag before launch, while couriers do. This favours the drone.</li>
-        <li>The closed-form estimate ignores van availability and wrong weather guesses, and its urgent-only form cannot respond to handling cost.</li>
-        <li>Demand beyond the largest tested fleet is classed as infeasible service, although a real operator would send the overflow by road.</li>
-        <li>Simulated verdicts vary demand, aircraft price, fixed cost, cost of capital and horizon only. Other inputs stay at middle values.</li>
-        <li>Regulatory status is Unknown. Safety was not assessed. No permission to operate is implied.</li>
-      </ul>
-
-      <h2>Changes made during the work</h2>
-      <ul>
-        <li>Weather-report parsing rules were tightened after inspecting a sample and before the settings were frozen: forecast trend groups are ignored, visibility is read from the raw metre group, and recent-weather codes are not treated as current weather.</li>
-        <li>During the simulation pilot, and before any main result existed, a rule was added: a parcel may join a van run only if every on-time promise already made for that run still holds. The frozen settings were not changed.</li>
-        <li>The independent recomputation first disagreed because delivery times were stored at reduced precision and one check read the grid in the wrong order. Storage and the checking script were corrected and the simulation re-run; results did not move.</li>
-      </ul>
-
-      <h2>AI assistance, licences and citation</h2>
-      <p>This is independent research by Akash Gajjar. Code, analysis and this website were produced with substantial assistance from an AI coding agent (Claude Code by Anthropic) working from a written specification, with automated tests and an independent recomputation. It has not been peer reviewed.</p>
-      <p>Road geometry derived from data © OpenStreetMap contributors, available under the Open Database Licence. Weather reports retrieved from the Iowa Environmental Mesonet. Fonts: Bricolage Grotesque, Instrument Sans and IBM Plex Mono under the SIL Open Font Licence.</p>
-      <p data-noclaim="source">Gajjar, A. (2026). <em>The Case for Flight: when does the sky make business sense?</em> https://github.com/akashgajjar07-hue/the-case-for-flight</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p><strong>Independent, AI-assisted research by Akash Gajjar.</strong> Not affiliated with any organisation mentioned. Regulatory status: Unknown. Safety: not assessed.</p>
-      <p>Road data © OpenStreetMap contributors (ODbL). Weather reports from the Iowa Environmental Mesonet. <a href="../">Back to the decision screen</a> · <a href="https://github.com/akashgajjar07-hue/the-case-for-flight">Code and data</a></p>
-    </div>
-  </footer>
-  <script type="module" src="/src/method.ts"></script>
+<main id="main" class="wrap"><p>The method is now part of the <a href="/the-case-for-flight/evidence/#how">Evidence page</a>.</p></main>
 </body>
 </html>

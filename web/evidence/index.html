@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--@head-->
+  <title>Evidence · The Case for Flight</title>
+  <meta name="description" content="What the study found and exactly how far it goes: data, assumptions, tests, limitations, corrections in this version, and how to reproduce it.">
+  <script type="module" src="/src/pages/evidence.ts"></script>
+</head>
+<body class="page-evidence">
+<!--@nav:evidence-->
+<main id="main">
+  <section class="page-hero band tight" aria-labelledby="e-title">
+    <div class="wrap">
+      <p class="eyebrow">Evidence</p>
+      <h1 id="e-title">Can you trust this?</h1>
+      <p class="lede">Here is what we found, how we found it, and where it stops. Every number on this site comes from a named data file, and a checker confirms each one before release.</p>
+    </div>
+  </section>
+
+  <div class="wrap longread">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#findings">Findings</a></li><li><a href="#how">How the study works</a></li><li><a href="#data">Data and licences</a></li>
+        <li><a href="#assumptions">Assumptions</a></li><li><a href="#tests">Validation and tests</a></li><li><a href="#limits">Limitations</a></li>
+        <li><a href="#corrections">Corrections in this version</a></li><li><a href="#reproduce">Reproduce it</a></li><li><a href="#about">About</a></li>
+        <li><a href="#cite">Cite this</a></li><li><a href="#credits">Image credits</a></li>
+      </ol>
+    </nav>
+
+    <article class="article">
+      <section id="findings" aria-labelledby="h-findings">
+        <h2 id="h-findings">Findings</h2>
+        <p>Each finding states its scope. Counts are tested combinations of our assumptions, not chances, and not real businesses.</p>
+        <div class="find">
+          <h3>Drones rarely paid back</h3>
+          <p>With full ownership cost, cautious weather limits and no no-fly days, {{h:city_invest/k|int}} of {{h:city_invest/of|int}} simulated combinations favoured buying drones in the compact city network. In the spread-out industrial network, {{h:industrial_invest/k|int}} of {{h:industrial_invest/of|int}} did. <span class="prov simulation" data-prov="simulation">Simulation</span> <span class="status ok">Verified</span></p>
+          <p class="note">Baseline costing: courier trips are charged for driving time and distance. The industrial positive cases all used {{r:atmos/gate1.json#/industrial_lanes/chosen_options/0/n|int}} drones flying only urgent parcels at {{r:atmos/gate1.json#/industrial_lanes/chosen_options/0/demand|int}} parcels a day. Their lanes ran {{r:atmos/gate1.json#/industrial_lanes/flown_road_km/0|d1}} to {{r:atmos/gate1.json#/industrial_lanes/flown_road_km/2|d1}} km by road, one way. Drone range, battery and payload were not modelled.</p>
+        </div>
+        <div class="find">
+          <h3>The simple plan beat the clever one</h3>
+          <p>Flying only urgent parcels had lower yearly running cost than choosing the lowest expected cost for every parcel in {{h:h5_urgent_only_cheaper/k|int}} of {{h:h5_urgent_only_cheaper/of|int}} matched cases. The other way round in {{h:h5_urgent_only_cheaper/other_way|int}}. <span class="prov simulation" data-prov="simulation">Simulation</span> <span class="status ok">Verified</span></p>
+          <p class="note">“Cheaper” means running cost: road costs plus drone flights, without ownership. Cautious limits, recorded weather, no no-fly days, compared with paired intervals.</p>
+        </div>
+        <div class="find">
+          <h3>Long groundings erase thin margins</h3>
+          <p>Of {{h:h4_reversed/of|int}} barely profitable calculated cases, {{h:h4_reversed/k|int}} ({{h:h4_reversed/share|pct1}}) lost their value in the {{h:h4_reversed/days|int}}-day no-fly stress scenario. “Barely profitable” means a {{h:h4_reversed/borderline}}. <span class="prov calculation" data-prov="calculation">Calculation</span> <span class="status ok">Verified</span></p>
+        </div>
+        <div class="find">
+          <h3>Weather comes in spells, but that did not raise backup trips</h3>
+          <p>Under cautious limits, Al Ain airport weather was inside the limits for {{h:pass_share_OMAL_conservative/pass|pct1}} of daytime hours, and Abu Dhabi for {{h:pass_share_OMAA_conservative/pass|pct1}}. A recorded closed spell lasted {{h:pass_share_OMAL_conservative/mean_closure_h|d1}} hours on average at Al Ain, against {{h:pass_share_OMAL_conservative/mean_closure_shuffled_h|d1}} if shuffled. <span class="prov observed" data-prov="observed">Observed</span></p>
+          <p>Even so, recorded weather gave fewer busy-day backup trips than shuffled weather in {{h:h3_fallback_peaks/lower|int}} of {{h:h3_fallback_peaks/of|int}} matched cases, and more in {{h:h3_fallback_peaks/higher|int}}. We do not claim a cause. <span class="prov simulation" data-prov="simulation">Simulation</span> <span class="status ok">Verified</span></p>
+        </div>
+        <p class="status-line">Permission to operate: Unknown. Safety: Not assessed. Weather limits are our assumptions, not aircraft data.</p>
+      </section>
+
+      <section id="how" aria-labelledby="h-how">
+        <h2 id="h-how">How the study works</h2>
+        <p>We built two made-up but realistic business networks on real Abu Dhabi road geometry. Then we checked real airport weather against weather limits we chose. Finally we ran each network through a year of synthetic parcels, many times over.</p>
+        <figure class="flow" aria-label="How the study works: data, weather, costs, simulation, verdict">
+          <ol>
+            <li><b>Data</b><span>Airport weather reports and road geometry</span></li>
+            <li><b>Weather</b><span>Each daytime hour: inside or outside our limits</span></li>
+            <li><b>Costs</b><span>Stated prices for vans, couriers and drones</span></li>
+            <li><b>Simulation</b><span>A year of parcels, dispatched hour by hour</span></li>
+            <li><b>Verdict</b><span>Count the combinations that favour drones</span></li>
+          </ol>
+        </figure>
+        <p>A verdict covers many combinations of prices we can't know in advance: aircraft price, yearly fixed cost, cost of capital and years of operation. That is why answers come as counts, such as {{h:industrial_invest/k|int}} of {{h:industrial_invest/of|int}}, rather than a single yes or no.</p>
+        <details class="tech"><summary>Technical detail</summary>
+          <p>Two engines share one cost model. A closed-form calculation covers the full grid of assumptions; a discrete-event simulation replays synthetic shipments for fleets of one, two or four drones under four dispatch plans, with {{r:des.json#/design/seeds|int}} random years per case. A dispatcher sees only the last completed hour of weather. Drone flights that cannot finish hand the parcel to a courier. Verdicts use net present value against road only.</p>
+          <p>Road distances come from an OpenStreetMap graph of {{r:method.json#/lanes/graph_nodes|int}} nodes. Facilities are schematic; no coordinates are published.</p>
+        </details>
+      </section>
+
+      <section id="data" aria-labelledby="h-data">
+        <h2 id="h-data">Data sources and licences</h2>
+        <ul>
+          <li><b>Airport weather:</b> decoded hourly reports for Abu Dhabi and Al Ain airports from the Iowa Environmental Mesonet public archive, covering 2019 to 2025.</li>
+          <li><b>Roads:</b> {{r:method.json#/lanes/attribution|str}}.</li>
+          <li><b>Fonts:</b> Bricolage Grotesque and Instrument Sans under the SIL Open Font Licence.</li>
+          <li><b>Code:</b> MIT licence. Small derived data summaries only; raw records stay with their publishers.</li>
+        </ul>
+        <details class="table"><summary>Show the data manifest</summary><div class="scroll-x" id="manifest"></div></details>
+        <details class="table"><summary>Show the source register</summary><div class="scroll-x" id="sources"></div></details>
+      </section>
+
+      <section id="assumptions" aria-labelledby="h-assumptions">
+        <h2 id="h-assumptions">Assumptions</h2>
+        <p>Every price and rate below is a value we chose for testing, not a market quote. Each has a low, middle and high level.</p>
+        <div class="scroll-x" id="assumption-table"></div>
+      </section>
+
+      <section id="tests" aria-labelledby="h-tests">
+        <h2 id="h-tests">Validation and tests</h2>
+        <ul>
+          <li>The original study build passed {{r:method.json#/tests/passed|int}} of {{r:method.json#/tests/total|int}} automated tests.</li>
+          <li>Deliberately broken versions of the code were caught {{r:method.json#/mutation/killed|int}} times out of {{r:method.json#/mutation/total|int}}.</li>
+          <li>Key results were recomputed independently from the raw run files, and every check matched.</li>
+          <li>Each number on this site is checked against its file and key before release.</li>
+        </ul>
+      </section>
+
+      <section id="limits" aria-labelledby="h-limits">
+        <h2 id="h-limits">Limitations</h2>
+        <ul>
+          <li>Demand is synthetic. Parcels arrive on every day of the year; a weekdays-only check was not run.</li>
+          <li>Costs are assumptions. None is a quote from a real operator.</li>
+          <li>Airport weather stands in for business sites. It is not measured at those sites.</li>
+          <li>Aircraft range, battery life, payload and real flight speed were not modelled.</li>
+          <li>The model adds no preparation delay before a drone launches.</li>
+          <li>Permission to operate is unknown. Safety was not assessed.</li>
+          <li>Only fleets of one, two and four drones were simulated.</li>
+        </ul>
+      </section>
+
+      <section id="corrections" aria-labelledby="h-corrections">
+        <h2 id="h-corrections">Research corrections in this version</h2>
+        <ul class="corrections">
+          <li><b>Retired: a ranking of which inputs “flip” the answer.</b> It mixed two ways of comparing and counted cases with zero parcels. Inputs are now compared one at a time from a common middle case, with zero parcels handled separately. <span class="status off">Removed</span></li>
+          <li><b>Reworded: the weather surprise.</b> An earlier version gave a reason for it. The run records do not show that reason, so we now state the result only. <span class="status off">Removed</span></li>
+          <li><b>Checked: the cost basis of every finding.</b> Findings now say whether they use full ownership or running cost only.</li>
+          <li><b>Checked: why savings fall at the highest volume.</b> In the industrial network with four drones flying only urgent parcels (cautious limits, recorded weather), running savings were {{r:atmos/gate1.json#/fleet_check/0/net_running_saving_aed|aedk}}, {{r:atmos/gate1.json#/fleet_check/1/net_running_saving_aed|aedk}} and {{r:atmos/gate1.json#/fleet_check/2/net_running_saving_aed|aedk}} a year at {{r:atmos/gate1.json#/fleet_check/0/demand|int}}, {{r:atmos/gate1.json#/fleet_check/1/demand|int}} and {{r:atmos/gate1.json#/fleet_check/2/demand|int}} parcels a day. At the top volume, road alone kept only {{r:atmos/gate1.json#/fleet_check/2/urgent_on_time_road|pct0}} of urgent parcels on time against {{r:atmos/gate1.json#/fleet_check/2/urgent_on_time_drone|pct0}} with drones, so the drones bought punctuality rather than savings. Not a bug.</li>
+          <li><b>Pilot: a different way of charging driver time.</b> Our baseline charges courier trips for driving time and distance, as the original specification set out. In a limited pilot that also charged dispatch wait and handover time, at least {{r:atmos/gate1.json#/road_cost_rule/industrial_invest_of_243/lag_and_handover/conservative_g0|int}} of {{h:industrial_invest/of|int}} industrial combinations (cautious weather limits) favoured drones, instead of {{r:atmos/gate1.json#/road_cost_rule/industrial_invest_of_243/baseline/conservative_g0|int}}. No group verdict changed, and the city stayed at {{r:atmos/gate1.json#/road_cost_rule/city_invest_of_243/lag_and_handover|int}}. This was not a full re-run: the cost-aware plan was not re-simulated, so the true counts could be higher.</li>
+        </ul>
+      </section>
+
+      <section id="reproduce" aria-labelledby="h-reproduce">
+        <h2 id="h-reproduce">Reproduce it</h2>
+        <p>The code, settings and summary data are public. From a copy of the repository:</p>
+        <pre><code>uv sync
+.venv/bin/python -m pytest
+.venv/bin/python scripts/atmos_gate1_checks.py
+cd web &amp;&amp; npm ci &amp;&amp; npm run build</code></pre>
+        <p class="note">Settings are frozen and hashed; the website build fails if a displayed number does not match its file.</p>
+      </section>
+
+      <section id="about" aria-labelledby="h-about">
+        <h2 id="h-about">About</h2>
+        <p>Built by Akash Gajjar with AI assistance (Claude). Research design, decisions and review by Akash. This is independent research with no sponsor and no connection to any operator or regulator.</p>
+      </section>
+
+      <section id="cite" aria-labelledby="h-cite">
+        <h2 id="h-cite">Cite this</h2>
+        <p class="cite" data-noclaim="citation">Gajjar, A. (2026). <i>The Case for Flight: when does the sky make business sense?</i> Independent, AI-assisted research. https://akashgajjar07-hue.github.io/the-case-for-flight/</p>
+      </section>
+
+      <section id="credits" aria-labelledby="h-credits">
+        <h2 id="h-credits">Image credits</h2>
+        <p>The Home and Weather artworks are concept images generated with an OpenAI image model for this project, lightly retouched to remove a small emblem. They show a fictional site and are not real aircraft or places. All 3D renders and the interactive drone were made in Blender from scripts in the repository. Line illustrations are drawn in code.</p>
+      </section>
+    </article>
+  </div>
+  <!--@next:|Home|Faster isn't always cheaper.-->
+</main>
+<!--@footer-->
+</body>
+</html>

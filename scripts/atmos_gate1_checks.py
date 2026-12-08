@@ -276,3 +276,8 @@ assert round(expected, 9) == c["drone_expected"]
 assert round(c["handling"] - expected, 9) == c["standard_loss"] == -c["pay_more"] and round(c["dedicated"] - expected, 9) == c["urgent_gain"]
 write_json(PUBLIC / "parcel.json", {k: c[k] for k in ("handling", "dedicated", "attempt", "fallback_prob", "drone_expected",
                                                       "standard_loss", "urgent_gain", "van_parcels_atmos", "pay_more")})
+
+# ---- the assumed weather limits, for the Weather page (assumptions, not aircraft data) ----
+env = yaml.safe_load((ROOT / "config" / "envelopes.yml").read_text())
+write_json(PUBLIC / "limits.json", {k: {f: env[k][f] for f in ("wind_max_ms", "gust_max_ms", "temp_min_c", "temp_max_c", "vis_min_km")}
+                                    for k in ("conservative", "permissive")})
