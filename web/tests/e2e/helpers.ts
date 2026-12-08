@@ -18,4 +18,7 @@ export async function scrollThrough(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 600) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(40); }
   await page.evaluate(() => scrollTo(0, 0));
+  // let the browser repaint and recompute styles before anything reads them (Linux WebKit can lag behind a jump)
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await page.waitForTimeout(500);
 }
