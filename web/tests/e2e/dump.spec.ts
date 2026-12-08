@@ -80,6 +80,7 @@ test("dump rendered text for the claims checker", async ({ page, browserName }) 
   // network: every plan at a few times, with parcels selected
   await open(page, "network/");
   for (const p of ["P0", "P1", "P2", "P3"]) {
+    await page.evaluate(() => scrollTo(0, 0)); // the plan buttons sit above the sticky playback bar
     await page.locator(`#b-policy input[value=${p}]`).check({ force: true });
     for (const t of ["480", "720", "1260"]) {
       await page.locator("#b-time").fill(t);

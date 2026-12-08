@@ -263,6 +263,7 @@ test("dispatch board: play, pause, seek, rewind, speed and selection", async ({ 
   await page.locator(".g-bar").first().click();
   await expect(page.locator("#b-card")).toContainText("What happened");
   for (const p of ["P0", "P1", "P3"]) {
+    await page.evaluate(() => scrollTo(0, 0)); // the plan buttons sit above the sticky playback bar
     await page.locator(`#b-policy input[value=${p}]`).check({ force: true });
     await expect(page.locator(".compare-card tr.here th")).toBeVisible();
   }
