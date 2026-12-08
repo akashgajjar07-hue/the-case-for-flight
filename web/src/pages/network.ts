@@ -22,6 +22,13 @@ const WHY: Record<string, string> = {
   abort_weather: "The weather closed during the flight. The drone turned back and a courier was sent.",
   abort_other: "The flight ended early for a non-weather reason and a courier was sent.",
 };
+/** One line per plan, from the dispatch rule in the simulation (src/caseforflight/policies.py). */
+const RULE: Record<string, string> = {
+  P0: "The next scheduled van if it can arrive in time, otherwise a courier, otherwise whatever arrives soonest.",
+  P1: "A drone whenever one can make the deadline; otherwise the same as vans and couriers only.",
+  P2: "Among options that can arrive in time, the lowest expected cost, counting the risk of being late. Ties go to road.",
+  P3: "A drone only for an urgent parcel the next van would deliver late; otherwise vans and couriers.",
+};
 const STATE: Record<string, [string, string]> = {
   waiting: ["◷", "Waiting"], van: ["▬", "On a van"], courier: ["▶", "With a courier"], drone: ["✈", "On a drone"], backup: ["↺", "Backup courier"],
   delivered: ["✓", "Delivered on time"], late: ["!", "Delivered late"], failed: ["✕", "Not delivered"], future: ["·", "Not yet booked"],
@@ -42,7 +49,7 @@ async function main() {
 
   $("#board").innerHTML = `
     <div class="board-top">
-      <div id="b-policy"></div>
+      <div><div id="b-policy"></div><p class="rule" id="b-rule" aria-live="polite"></p></div>
       <div class="day-pick"><span class="label">Day</span><b><span data-noclaim="id">${data.date}</span></b><span class="note">The only day exported for this replay.</span></div>
     </div>
     <div class="transport" role="group" aria-label="Playback" data-noclaim="ui">
@@ -67,10 +74,10 @@ async function main() {
     </div>
     <div class="gantt-card"><h2 class="h3">Who was doing what</h2><p class="note">One lane per vehicle. Hatched hours were outside the cautious weather limits, so no drone could launch. Select a parcel to mark its arrival and deadline.</p><div id="b-gantt"></div></div>
     <div class="tokens-card"><h2 class="h3">Today's parcels</h2><ul class="legend state-legend">${Object.entries(STATE).map(([k, [i, l]]) => `<li><span class="tok s-${k}" aria-hidden="true">${i}</span>${l}</li>`).join("")}</ul><ul class="tokens" id="b-tokens"></ul></div>
-    <div class="compare-card"><h2 class="h3">The same parcels under each plan</h2><p class="note">The day's parcels, arrival times and deadlines are identical across plans (checked: ${gate1.replay_matched_across_rules ? "matched" : "not matched"}). Counts are tallied from the exported events.</p><div id="b-compare"></div></div>
+    <div class="compare-card"><h2 class="h3">Whole-day result: the same parcels under each plan</h2><p class="note">This covers the full day, whatever the clock above shows. The day's parcels, arrival times and deadlines are identical across plans (checked: ${gate1.replay_matched_across_rules ? "matched" : "not matched"}). Counts are tallied from the exported events.</p><div id="b-bars"></div><div id="b-compare"></div><p class="undelivered" id="b-undelivered"></p></div>
     <p class="note">${prov("simulation")} One day of one simulated year: an example, not an average. Per-parcel costs are not exported for this replay, so no running cost is shown.</p>`;
 
-  segmented($("#b-policy"), "Dispatch plan", Object.entries(PLAN).map(([value, html]) => ({ value, html })), s.policy, (v) => { s.policy = v; s.picked = pickDefault(); gantt(); tokens(); card(); draw(); compare(); });
+  segmented($("#b-policy"), "Dispatch plan", Object.entries(PLAN).map(([value, html]) => ({ value, html })), s.policy, (v) => { s.policy = v; s.picked = pickDefault(); rule(); gantt(); tokens(); draw(); compare(); });
   const slider = $<HTMLInputElement>("#b-time");
 
   /* state of a parcel at time t, from events only */
@@ -113,7 +120,7 @@ async function main() {
       if (m.kind === "drone") {
         const reach = m.aborted ? 0.55 : 1, out1 = (f < 0.5 ? f * 2 : 2 - f * 2) * reach;
         const p = airEls[site].getPointAtLength(out1 * airEls[site].getTotalLength());
-        out.push(droneIcon(p.x, p.y, k, m.aborted ? "aborted" : ""));
+        out.push(droneIcon(p.x, p.y, k, m.aborted && f >= 0.5 ? "aborted" : ""));
       } else {
         // multi-stop van runs visit each site in turn and return
         const legs = m.stops.length * 2, leg = Math.min(legs - 1, Math.floor(f * legs)), lf = f * legs - leg;
@@ -136,9 +143,23 @@ async function main() {
     const label: Record<string, string> = { van: "Van", courier: "Courier", drone: "Drone" };
     $("#b-gantt").innerHTML = `<div class="gantt"><div class="g-axis" aria-hidden="true"><span></span><span class="g-hours">${Array.from({ length: 15 }, (_, i) => `<i style="left:${x(FIRST + i * 60)}%">${clock(FIRST + i * 60)}</i>`).join("")}</span></div>
       ${lanes.map((l) => `<div class="g-lane"><span class="g-name">${label[l.kind]} <span data-noclaim="id">${l.unit + 1}</span></span><span class="g-track">${l.kind === "drone" ? closed : ""}
-        ${day().moves.filter((m: any) => m.kind === l.kind && m.unit === l.unit).map((m: any) => `<button type="button" class="g-bar k-${m.kind}${m.fallback ? " backup" : ""}${m.aborted ? " aborted" : ""}" style="left:${x(m.start)}%;width:${Math.max(0.4, x(m.end) - x(m.start))}%" data-parcel="${m.parcels[0]}" aria-label="${label[l.kind]} trip ${clock(m.start)} to ${clock(m.end)}${m.aborted ? ", turned back" : ""}${m.fallback ? ", backup" : ""}"></button>`).join("")}</span></div>`).join("")}
+        ${day().moves.filter((m: any) => m.kind === l.kind && m.unit === l.unit).map((m: any) => `<button type="button" class="g-bar k-${m.kind}${m.fallback ? " backup" : ""}" data-start="${m.start}" data-end="${m.end}" data-aborted="${m.aborted ? 1 : 0}" data-label="${label[l.kind]} trip from ${clock(m.start)}${m.fallback ? ", backup" : ""}" data-parcel="${m.parcels[0]}" hidden></button>`).join("")}</span></div>`).join("")}
+      <div class="g-later" aria-hidden="true"><i id="g-later"></i></div>
       <div class="g-marks" aria-hidden="true"><i class="g-arrive" id="g-arrive"></i><i class="g-deadline" id="g-deadline"></i><i class="g-play" id="g-play"></i></div></div>`;
     $$<HTMLButtonElement>("#b-gantt .g-bar").forEach((b) => b.addEventListener("click", () => pick(Number(b.dataset.parcel))));
+  }
+  /** Only what has happened by time t: no later trips, no later part of a trip, no outcome in advance. */
+  function reveal(t: number) {
+    const x = (v: number) => ((v - FIRST) / (LAST - FIRST)) * 100;
+    $$<HTMLButtonElement>("#b-gantt .g-bar").forEach((b) => {
+      const start = Number(b.dataset.start), end = Number(b.dataset.end), turned = b.dataset.aborted === "1" && t >= (start + end) / 2;
+      b.hidden = start > t;
+      b.style.left = `${x(start)}%`;
+      b.style.width = `${Math.max(0.4, x(Math.min(end, t)) - x(start))}%`;
+      b.classList.toggle("aborted", turned);
+      b.setAttribute("aria-label", `${b.dataset.label}${t >= end ? ` to ${clock(end)}` : ", under way"}${turned ? ", turned back" : ""}`);
+    });
+    $("#g-later").style.left = `${x(t)}%`;
   }
 
   function tokens() {
@@ -146,16 +167,27 @@ async function main() {
     $$<HTMLButtonElement>("#b-tokens button").forEach((b) => b.addEventListener("click", () => pick(Number(b.dataset.id))));
   }
 
+  let shownCard = "";
   function card() {
     const p = day().parcels.find((q: any) => q.id === s.picked);
     if (!p) return;
-    const events = movesOf(p.id).map((m: any) => `<li><span data-noclaim="axis">${clock(m.start)}</span> ${m.kind === "drone" ? (m.aborted ? "Drone flight, turned back" : "Drone flight") : m.fallback ? "Backup courier" : m.kind === "van" ? "Scheduled van" : "Courier trip"} to site ${letter(m.stops[0])}</li>`).join("");
-    const outcome = p.delivered === null ? "Not delivered by the end of the day." : `Delivered at ${clock(p.delivered)}, ${p.delivered > p.deadline ? "late" : "on time"}.`;
-    $("#b-card").innerHTML = `<p class="eyebrow">Selected parcel</p><h3>Parcel <span data-noclaim="id">${p.id}</span> to Site ${letter(p.facility)}</h3>
-      <dl><dt>Booked</dt><dd><span data-noclaim="axis">${clock(p.arrive)}</span></dd><dt>Due</dt><dd><span data-noclaim="axis">${clock(p.deadline)}</span>${p.urgent ? " · urgent" : ""}</dd>
-      <dt>Why</dt><dd>${p.reason.map((r: string) => WHY[r] ?? r).join(" ")}</dd><dt>What happened</dt><dd><ol class="events">${events || "<li>No trip recorded.</li>"}</ol></dd><dt>Outcome</dt><dd>${outcome}</dd></dl>`;
-    const x = (t: number) => `${((t - FIRST) / (LAST - FIRST)) * 100}%`;
+    const t = s.t, booked = t >= p.arrive;
+    const all = movesOf(p.id), moves = all.filter((m: any) => m.start <= t);
+    const turned = (m: any) => m.aborted && t >= (m.start + m.end) / 2;
+    const events = moves.map((m: any) => `<li><span data-noclaim="axis">${clock(m.start)}</span> ${m.kind === "drone" ? (turned(m) ? "Drone flight, turned back" : "Drone flight") : m.fallback ? "Backup courier" : m.kind === "van" ? "Scheduled van" : "Courier trip"} to site ${letter(m.stops[0])}</li>`).join("");
+    // the first reason is the choice at booking; later ones belong to later events
+    const reasons = p.reason.filter((r: string, k: number) => k === 0 || (r.startsWith("abort") ? all.some(turned) : all.length > 0 && all[all.length - 1].start <= t));
+    const outcome = p.delivered !== null && t >= p.delivered ? `Delivered at ${clock(p.delivered)}, ${p.delivered > p.deadline ? "late" : "on time"}.`
+      : p.delivered === null && t >= LAST ? "Not delivered by the end of the day." : "Not delivered yet.";
+    const html = `<p class="eyebrow">Selected parcel</p><h3>Parcel <span data-noclaim="id">${p.id}</span> to Site ${letter(p.facility)}</h3>
+      ${booked ? `<dl><dt>Booked</dt><dd><span data-noclaim="axis">${clock(p.arrive)}</span></dd><dt>Due</dt><dd><span data-noclaim="axis">${clock(p.deadline)}</span>${p.urgent ? " · urgent" : ""}</dd>
+      <dt>Why</dt><dd>${reasons.map((r: string) => WHY[r] ?? r).join(" ")}</dd><dt>So far</dt><dd><ol class="events">${events || "<li>No trip yet.</li>"}</ol></dd><dt>Outcome</dt><dd>${outcome}</dd></dl>`
+      : `<p class="note">Not booked yet. It arrives later in the day.</p>`}`;
+    // rewrite only when something changed, so the live region stays quiet during playback
+    if (html !== shownCard) { $("#b-card").innerHTML = html; shownCard = html; }
+    const x = (v: number) => `${((v - FIRST) / (LAST - FIRST)) * 100}%`;
     $("#g-arrive").style.left = x(p.arrive); $("#g-deadline").style.left = x(Math.min(p.deadline, LAST));
+    $("#g-arrive").hidden = $("#g-deadline").hidden = !booked;
   }
 
   function totals(t: number) {
@@ -176,17 +208,38 @@ async function main() {
     });
   }
 
+  const tally = (k: string) => {
+    const ps = data.policies[k].parcels;
+    const late = ps.filter((p: any) => p.delivered !== null && p.delivered > p.deadline).length;
+    const failed = ps.filter((p: any) => p.delivered === null).length;
+    return { all: ps.length as number, ontime: ps.length - late - failed, late, failed };
+  };
   function compare() {
+    const max = Math.max(...Object.keys(PLAN).map((k) => tally(k).all));
+    const seg = (cls: string, n: number) => (n ? `<i class="${cls}" data-n="${n}" style="width:${(n / max) * 100}%"></i>` : "");
+    $("#b-bars").innerHTML = `<ul class="day-bars" data-noclaim="tally">${Object.keys(PLAN).map((k) => {
+      const c = tally(k);
+      return `<li data-policy="${k}"${k === s.policy ? ' class="here"' : ""}><span class="db-name">${PLAN[k]}</span>
+        <span class="db-track" aria-hidden="true">${seg("ontime", c.ontime)}${seg("late", c.late)}${seg("failed", c.failed)}</span>
+        <span class="db-text">${c.ontime} on time · ${c.late} late · ${c.failed} undelivered, of ${c.all}</span></li>`;
+    }).join("")}</ul>`;
     const rows = Object.keys(PLAN).map((k) => {
       const d = data.policies[k];
-      const ontime = d.parcels.filter((p: any) => p.delivered !== null && p.delivered <= p.deadline).length;
-      const late = d.parcels.filter((p: any) => p.delivered !== null && p.delivered > p.deadline).length;
-      const failed = d.parcels.filter((p: any) => p.delivered === null).length;
       const flights = d.moves.filter((m: any) => m.kind === "drone").length, back = d.moves.filter((m: any) => m.fallback).length;
-      return `<tr${k === s.policy ? ' class="here"' : ""}><th scope="row">${PLAN[k]}</th><td>${ontime}</td><td>${late}</td><td>${failed}</td><td>${flights}</td><td>${back}</td></tr>`;
+      return `<tr${k === s.policy ? ' class="here"' : ""}><th scope="row">${PLAN[k]}</th><td>${flights}</td><td>${back}</td></tr>`;
     }).join("");
-    $("#b-compare").innerHTML = `<div class="scroll-x"><table class="data" data-noclaim="tally"><thead><tr><th scope="col">Plan</th><th scope="col">On time</th><th scope="col">Late</th><th scope="col">Not delivered</th><th scope="col">Drone flights</th><th scope="col">Backup trips</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    $("#b-compare").innerHTML = `<div class="scroll-x"><table class="data" data-noclaim="tally"><thead><tr><th scope="col">Plan</th><th scope="col">Drone flights</th><th scope="col">Backup trips</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    // report only what the events show about parcels never delivered
+    const plan = Object.keys(PLAN).find((k) => tally(k).failed);
+    if (!plan) { $("#b-undelivered").textContent = ""; return; }
+    const lost = data.policies[plan].parcels.filter((p: any) => p.delivered === null);
+    const times: number[] = lost.map((p: any) => p.arrive);
+    const noTrip = lost.every((p: any) => !data.policies[plan].moves.some((m: any) => m.parcels.includes(p.id)));
+    const noRoad = lost.every((p: any) => p.reason.join() === "no_road_resource");
+    const closed = times.every((t) => data.states[Math.floor(t / 60) - data.first_hour] !== 1);
+    $("#b-undelivered").innerHTML = `<b>The undelivered parcels (${PLAN[plan].toLowerCase()}).</b> <span data-noclaim="tally">${lost.length}</span> parcels were booked between <span data-noclaim="axis">${clock(Math.min(...times))}</span> and <span data-noclaim="axis">${clock(Math.max(...times))}</span>.${noTrip ? " The record shows no trip for any of them." : ""}${noRoad ? " It gives the reason as no van or courier free before the day ended." : ""}${closed ? " The weather was outside the limits, so no drone could launch." : ""} Observed in this simulated day; the events don't isolate a single cause.`;
   }
+  const rule = () => { $("#b-rule").textContent = RULE[s.policy]; };
 
   function draw() {
     const t = s.t;
@@ -197,13 +250,15 @@ async function main() {
     $("#b-weather").innerHTML = data.states[hour] === 1 ? `<span class="dot open"></span>Weather inside the limits: drones may launch.` : `<span class="dot closed"></span>Weather outside the limits: no drone launches.`;
     $("#g-play").style.left = `${((t - FIRST) / (LAST - FIRST)) * 100}%`;
     movers(t);
+    reveal(t);
     totals(t);
+    card();
     const p = day().parcels.find((q: any) => q.id === s.picked);
     $$("#b-plan .site").forEach((g, i) => g.classList.toggle("picked", p?.facility === i));
     document.documentElement.dataset.boardTime = String(Math.round(t));
   }
 
-  function pick(id: number) { s.picked = id; card(); draw(); }
+  function pick(id: number) { s.picked = id; draw(); }
   const pickDefault = () => (day().parcels.find((p: any) => p.reason.includes("abort_weather")) ?? day().parcels.find((p: any) => p.mode === "drone") ?? day().parcels[0]).id;
 
   /* playback */
@@ -233,10 +288,10 @@ async function main() {
   $$<HTMLButtonElement>(".speeds button").forEach((b) => b.addEventListener("click", () => { s.speed = Number(b.dataset.speed); $$(".speeds button").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); }));
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
 
-  planBase(); gantt(); tokens(); compare();
+  planBase(); rule(); gantt(); tokens(); compare();
   new ResizeObserver(() => { const w = $("#b-plan").clientWidth; if (w && (w < 520 ? TALL : WIDE) !== plan) { planBase(); draw(); } }).observe($("#b-plan"));
   s.picked = pickDefault();
-  card(); draw();
+  draw();
   (window as any).__board = { s, draw, stateAt, day };
   ready();
 }

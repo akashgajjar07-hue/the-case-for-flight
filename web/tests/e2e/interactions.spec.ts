@@ -337,11 +337,60 @@ test("dispatch board: play, pause, seek, rewind, speed and selection", async ({ 
   await expect(page.locator("#b-clock")).toHaveText("07:00");
   await page.locator("#b-tokens button").nth(5).click();
   await expect(page.locator("#b-card h3")).toContainText("Parcel");
-  await page.locator(".g-bar").first().click();
-  await expect(page.locator("#b-card")).toContainText("What happened");
+  await expect(page.locator(".g-bar:visible")).toHaveCount(0); // nothing has happened at the start of the day
+  await page.locator("#b-time").fill("780");
+  await page.locator(".g-bar:visible").first().click();
+  await expect(page.locator("#b-card")).toContainText("So far");
   for (const p of ["P0", "P1", "P3"]) {
     await page.evaluate(() => scrollTo(0, 0)); // the plan buttons sit above the sticky playback bar
     await page.locator(`#b-policy input[value=${p}]`).check({ force: true });
     await expect(page.locator(".compare-card tr.here th")).toBeVisible();
+  }
+});
+
+test("network: nothing later than the clock is shown, at three replay times", async ({ page }) => {
+  await open(page, "network/");
+  for (const at of [8 * 60 + 30, 13 * 60, 18 * 60]) {
+    await page.locator("#b-time").fill(String(at));
+    const found = await page.evaluate((at) => {
+      const board = (window as any).__board, day = board.day(), problems: string[] = [];
+      for (const b of document.querySelectorAll<HTMLElement>("#b-gantt .g-bar")) {
+        if (b.hidden !== Number(b.dataset.start) > at) problems.push(`bar ${b.dataset.start}`);
+        if (!b.hidden) {
+          const track = b.parentElement!.getBoundingClientRect(), box = b.getBoundingClientRect();
+          const clockX = track.left + ((at - 420) / 840) * track.width;
+          if (box.right > clockX + 6) problems.push(`bar runs past the clock ${b.dataset.start}`);
+        }
+      }
+      const done = day.parcels.filter((p: any) => p.delivered !== null && p.delivered <= at);
+      const [ontime, late, failed] = [...document.querySelectorAll("#b-totals dd")].map((d) => Number(d.textContent));
+      if (ontime + late !== done.length || failed !== 0) problems.push(`totals ${ontime} ${late} ${failed} against ${done.length}`);
+      return problems;
+    }, at);
+    expect(found, `at ${at}`).toEqual([]);
+    for (const text of await page.locator("#b-card .events li span").allInnerTexts()) {
+      const [h, m] = text.split(":").map(Number);
+      if (text) expect(h * 60 + m).toBeLessThanOrEqual(at);
+    }
+  }
+});
+
+test("network: whole-day stacked bars match the exported events for every plan", async ({ page }) => {
+  await open(page, "network/");
+  const replay = await page.evaluate(async () => (await fetch("/the-case-for-flight/data/replay.json")).json());
+  const expected: Record<string, number[]> = { P0: [59, 1, 0], P1: [52, 8, 0], P2: [47, 10, 3], P3: [59, 1, 0] };
+  for (const [k, [ontime, late, failed]] of Object.entries(expected)) {
+    const ps = replay.policies[k].parcels;
+    expect([ps.filter((p: any) => p.delivered !== null && p.delivered <= p.deadline).length, ps.filter((p: any) => p.delivered === null).length]).toEqual([ontime, failed]);
+    const row = page.locator(`.day-bars li[data-policy="${k}"]`);
+    await expect(row.locator(".db-text")).toHaveText(`${ontime} on time · ${late} late · ${failed} undelivered, of 60`);
+    const widths = await row.locator(".db-track").evaluate((el) => [...el.children].map((c) => c.getBoundingClientRect().width / el.getBoundingClientRect().width));
+    [ontime, late, failed].filter(Boolean).forEach((n, i) => expect(Math.abs(widths[i] - n / 60)).toBeLessThan(0.005));
+  }
+  await expect(page.locator("#b-undelivered")).toContainText("3 parcels were booked between 17:40 and 17:48");
+  await expect(page.locator("#b-undelivered")).toContainText("don't isolate a single cause");
+  for (const k of ["P0", "P1", "P2", "P3"]) {
+    await page.locator(`#b-policy input[value="${k}"]`).check({ force: true });
+    await expect(page.locator("#b-rule")).not.toBeEmpty();
   }
 });

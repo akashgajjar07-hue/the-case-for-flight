@@ -72,7 +72,7 @@
   .transport { top: 60px; padding: 10px; }
   .clock { font-size: 24px; min-width: 76px; }
   .g-axis, .g-lane { grid-template-columns: 64px minmax(0, 1fr); }
-  .g-marks { left: 64px; }
+  .g-marks, .g-later { left: 64px; }
   .g-hours i:nth-child(4n + 2), .g-hours i:nth-child(4n) { visibility: hidden; }
 }
 
@@ -84,3 +84,20 @@
   .compare-card table.data th, .compare-card table.data td { padding: 7px 3px; }
   .compare-card table.data thead th { font-size: 10px; letter-spacing: 0; text-transform: none; }
 }
+.rule { margin: 8px 0 0; font-size: 15px; color: var(--muted); max-width: 62ch; }
+.g-bar[hidden], .g-marks i[hidden] { display: none; }
+.g-later { position: absolute; left: 90px; right: 0; top: 22px; bottom: 0; pointer-events: none; overflow: hidden; }
+.g-later i { position: absolute; top: 0; bottom: 0; right: 0; background: rgb(248 249 246 / 62%); }
+@media (max-width: 767px) { .g-later { left: 64px; } }
+.day-bars { list-style: none; margin: var(--s2) 0; padding: 0; display: grid; gap: 12px; }
+.day-bars li { max-width: none; display: grid; grid-template-columns: 250px minmax(0, 1fr) 280px; gap: 12px; align-items: center; font-size: 15px; }
+.day-bars li.here .db-name { color: var(--cobalt); }
+.db-name { font-weight: 600; }
+.db-track { display: flex; height: 22px; }
+.db-track i { display: block; height: 100%; }
+.db-track .ontime { background: var(--petrol); }
+.db-track .late { background: var(--peach); }
+.db-track .failed { background: var(--warning); }
+.db-text { font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .day-bars li { grid-template-columns: 1fr; gap: 4px; } }
+.undelivered { font-size: 15.5px; max-width: 74ch; }

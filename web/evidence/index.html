@@ -45,11 +45,11 @@
         </div>
         <div class="find">
           <h3>Long groundings erase thin margins</h3>
-          <p>Of {{h:h4_reversed/of|int}} barely profitable calculated cases, {{h:h4_reversed/k|int}} ({{h:h4_reversed/share|pct1}}) lost their value in the {{h:h4_reversed/days|int}}-day no-fly stress scenario. “Barely profitable” means a {{h:h4_reversed/borderline}}. <span class="prov calculation" data-prov="calculation">Calculation</span> <span class="status ok">Verified</span></p>
+          <p>Of {{h:h4_reversed/of|int}} barely profitable calculated cases, {{h:h4_reversed/k|int}} ({{h:h4_reversed/share|pct1}}) lost their value in the {{h:h4_reversed/days|int}}-day no-fly stress scenario. “Barely profitable” means a {{h:h4_reversed/borderline}}. A case is one fleet size with one set of inputs. <span class="prov calculation" data-prov="calculation">Calculation</span> <span class="status ok">Verified</span></p>
         </div>
         <div class="find">
           <h3>Weather comes in spells, but that did not raise backup trips</h3>
-          <p>Under cautious limits, Al Ain airport weather was inside the limits for {{h:pass_share_OMAL_conservative/pass|pct1}} of daytime hours, and Abu Dhabi for {{h:pass_share_OMAA_conservative/pass|pct1}}. A recorded closed spell lasted {{h:pass_share_OMAL_conservative/mean_closure_h|d1}} hours on average at Al Ain, against {{h:pass_share_OMAL_conservative/mean_closure_shuffled_h|d1}} if shuffled. <span class="prov observed" data-prov="observed">Observed</span></p>
+          <p>Under cautious limits, Al Ain airport weather was inside the limits for {{h:pass_share_OMAL_conservative/pass|pct1}} of daytime hours, and Abu Dhabi for {{h:pass_share_OMAA_conservative/pass|pct1}}. A closed spell is a run of daytime hours outside the limits or without a report, carried over the night. A recorded closed spell lasted {{h:pass_share_OMAL_conservative/mean_closure_h|d1}} hours on average at Al Ain, against {{h:pass_share_OMAL_conservative/mean_closure_shuffled_h|d1}} if shuffled. Shuffled means days swapped within the same year, month and hour of day, so seasons and time of day are kept. <span class="prov observed" data-prov="observed">Observed</span></p>
           <p>Even so, recorded weather gave fewer busy-day backup trips than shuffled weather in {{h:h3_fallback_peaks/lower|int}} of {{h:h3_fallback_peaks/of|int}} matched cases, and more in {{h:h3_fallback_peaks/higher|int}}. We do not claim a cause. <span class="prov simulation" data-prov="simulation">Simulation</span> <span class="status ok">Verified</span></p>
         </div>
         <p class="status-line">Permission to operate: Unknown. Safety: Not assessed. Weather limits are our assumptions, not aircraft data.</p>
@@ -63,11 +63,11 @@
             <li><b>Data</b><span>Airport weather reports and road geometry</span></li>
             <li><b>Weather</b><span>Each daytime hour: inside or outside our limits</span></li>
             <li><b>Costs</b><span>Stated prices for vans, couriers and drones</span></li>
-            <li><b>Simulation</b><span>A year of parcels, dispatched hour by hour</span></li>
-            <li><b>Verdict</b><span>Count the combinations that favour drones</span></li>
+            <li><b>Simulation</b><span>A year of parcels, dispatched as they arrive</span></li>
+            <li><b>Verdict</b><span>Count the scenarios that favour drones</span></li>
           </ol>
         </figure>
-        <p>A verdict covers many combinations of prices we can't know in advance: aircraft price, yearly fixed cost, cost of capital and years of operation. That is why answers come as counts, such as {{h:industrial_invest/k|int}} of {{h:industrial_invest/of|int}}, rather than a single yes or no.</p>
+        <p>A verdict covers many combinations of prices we can't know in advance: aircraft price, yearly fixed cost, cost of capital and years of operation. That is why answers come as counts, such as {{h:industrial_invest/k|int}} of {{h:industrial_invest/of|int}}, rather than a single yes or no. In the Decision Lab each answer covers {{r:decide.json#/per_cell|int}} scenarios: three settings for each of six inputs.</p>
         <details class="tech"><summary>Technical detail</summary>
           <p>Two engines share one cost model. A closed-form calculation covers the full grid of assumptions; a discrete-event simulation replays synthetic shipments for fleets of one, two or four drones under four dispatch plans, with {{r:des.json#/design/seeds|int}} random years per case. A dispatcher sees only the last completed hour of weather. Drone flights that cannot finish hand the parcel to a courier. Verdicts use net present value against road only.</p>
           <p>Road distances come from an OpenStreetMap graph of {{r:method.json#/lanes/graph_nodes|int}} nodes. Facilities are schematic; no coordinates are published.</p>
@@ -118,6 +118,11 @@
       <section id="corrections" aria-labelledby="h-corrections">
         <h2 id="h-corrections">Research corrections in this version</h2>
         <ul class="corrections">
+          <li><b>Corrected: the “less punctual” label in the Decision Lab.</b> It marked every plan that failed the service test, including some with a higher on-time share but more parcels undelivered. The label now says which part failed and gives the direction of the change.</li>
+          <li><b>Corrected: the no-fly year strip.</b> It shaded from January. The model grounds drones from the start of March, and the strip now does too. The lengths are unchanged.</li>
+          <li><b>Corrected: the network replay.</b> It showed later trips and outcomes before their time. The replay now shows only what has happened by its clock, with whole-day results kept apart.</li>
+          <li><b>Reworded: zero parcels.</b> The model files it as not served. The Decision Lab now shows it as no verdict. No result changed.</li>
+          <li><b>Simplified: the parcel example and the weather page.</b> The example now sets the road plan beside the drone plan. The weather charts show the same frozen data in fewer views.</li>
           <li><b>Retired: a ranking of which inputs “flip” the answer.</b> It mixed two ways of comparing and counted cases with zero parcels. Inputs are now compared one at a time from a common middle case, with zero parcels handled separately. <span class="status off">Removed</span></li>
           <li><b>Reworded: the weather surprise.</b> An earlier version gave a reason for it. The run records do not show that reason, so we now state the result only. <span class="status off">Removed</span></li>
           <li><b>Checked: the cost basis of every finding.</b> Findings now say whether they use full ownership or running cost only.</li>
