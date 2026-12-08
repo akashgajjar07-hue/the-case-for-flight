@@ -1,28 +1,29 @@
 # Atmosphere redesign: release report
 
-**Status: not published.** The redesign and the explainability changes are complete on the branch `redesign/atmosphere`
-and wait for the owner's authorisation. The live site is unchanged.
+**Status: published** on `2026-12-08`, with the owner's authorisation. The live site serves the redesign.
 
 ## Links and commands
 
 - Live site: https://akashgajjar07-hue.github.io/the-case-for-flight/
 - Repository: https://github.com/akashgajjar07-hue/the-case-for-flight
-- Release commit: not yet created.
-- Rollback tag, to be created at release: `pre-atmosphere-20261208` on `815e5e9`.
+- Release merge: `4702343`. Later fixes on the main branch: `d398d60`, `fb49c0b`, `f088ddd` (the last changes tests only),
+  followed by the commit that updated this report.
+- Rollback tag: `pre-atmosphere-20261208` on `815e5e9`.
 - Local preview, from the repository: `cd web && npm ci && npm run build && npm run preview`
 
-Rollback, if a release has to be undone. It reverses the fix commits and then the merge, without rewriting history:
+Rollback restores the previous release without rewriting history. Run each line in turn:
 
 ```
 git switch main && git pull --ff-only
-git log --first-parent --oneline pre-atmosphere-20261208..main
-git revert --no-edit <each later release fix, newest first>
-git revert --no-edit -m 1 <release merge commit>
+git log --first-parent --oneline 4702343..main
+git revert --no-edit $(git rev-list --first-parent 4702343..main)
+git revert --no-edit -m 1 4702343
 git diff --stat pre-atmosphere-20261208
 git push origin main
 ```
 
-The last diff should be empty. If it lists work unrelated to this release, that work stays.
+The log line shows what the next command will reverse; remove from it any later work unrelated to this release.
+After a full rollback the diff is empty.
 
 ## What was built
 
@@ -62,7 +63,7 @@ Automated lab checks on one local machine.
 
 | Gate | Result |
 |---|---|
-| G1 build, research tests, browser tests (Chromium, WebKit), console | pass; `104` browser tests, `6` engine-specific skips; `6` unit tests |
+| G1 build, research tests, browser tests (Chromium, WebKit), console | pass; `106` browser tests, `6` engine-specific skips; `6` unit tests |
 | G2 every displayed research number traced to its data file | pass |
 | G3 chart geometry, dot and bar counts, label collisions, rapid toggling | pass |
 | G4 pointer, touch emulation and keyboard; `2,592` Decision Lab combinations | pass |
@@ -74,7 +75,32 @@ Automated lab checks on one local machine.
 | G9 privacy audit and secret scan since the published commit | pass |
 | G10 page weight and lab performance | first load at most `204` KB; 3D page about `1.8` MB once opened; performance `100` |
 
-The CI workflow runs on Linux only after a push to the main branch, so its result is not yet known.
+## Live site checks
+
+Run against the published address after the final code deploy.
+
+| Item | Result |
+|---|---|
+| Routes, including the old Method address | `8` of `8` answer `200` |
+| Built files | `117` of `117` fetched |
+| Data, 3D model and decoder files | `13` match the local build byte for byte |
+| Browser tests (Chromium, WebKit) | `106` passed, `6` engine-specific skips |
+| Layout, console, internal links, clipping, touch targets, artwork density | no problems; `28` links |
+
+Lab performance and page weight above were measured before release, not on the live address.
+
+## Build workflow history
+
+The deploy workflow succeeded every time. The separate test workflow, which runs on Linux, failed three times first:
+
+- `4702343`: a research test needed a local file that is not published (it is now skipped where the file is absent);
+  one timing assertion; one unnamed-link finding from the accessibility scan in WebKit.
+- `d398d60`: one unnamed-link finding in WebKit.
+- `fb49c0b`: one contrast finding in WebKit, reporting a text colour that the stylesheet does not contain.
+- `f088ddd`: all jobs passed, after the tests were made to wait for a repaint following a scroll. No assertion changed.
+
+The WebKit findings moved between pages and did not reproduce locally. Late style updates in Linux WebKit are the
+likely cause; this is an inference supported by one passing run, so the failure could recur.
 
 ## Research statements
 
