@@ -73,12 +73,14 @@ test.describe("drone viewer", () => {
     await page.locator("#stage canvas").focus();
     await page.keyboard.press("ArrowLeft");
     // presets glide to their angles
-    await page.locator('[data-view="front"]').click(); await page.waitForTimeout(800);
+    await page.locator('[data-view="front"]').click();
+    await page.waitForFunction(() => (window as any).__atmos.camera().azimuth === 0); // the glide has finished
     expect(Math.abs((await v()).azimuth)).toBeLessThan(0.5);
     // select every part by clicking it, from the front and from the three-quarter view, taken apart
-    await page.locator("#explode").click(); await page.waitForTimeout(1100);
+    await page.locator("#explode").click(); await settled(1);
     for (const view of ["front", "three"]) {
-      await page.locator(`[data-view="${view}"]`).click(); await page.waitForTimeout(800);
+      await page.locator(`[data-view="${view}"]`).click();
+      await page.waitForFunction((to) => (window as any).__atmos.camera().azimuth === to, view === "front" ? 0 : -32);
       for (const id of ["shell", "battery", "electronics", "sensors", "frame", "motors", "rotors", "cargo", "landing"]) {
         // deselect (waiting for an absent button would hang), then click a point that really lies on the part
         const pressed = page.locator('#parts button[aria-pressed="true"]');
@@ -95,7 +97,7 @@ test.describe("drone viewer", () => {
     }
     await page.keyboard.press("Escape");
     await expect(page.locator("#activate")).toBeVisible();
-    await page.locator("#reset").click(); await page.waitForTimeout(1100);
+    await page.locator("#reset").click(); await settled(0);
     expect((await v()).amount).toBe(0);
   });
   test("pinch zooms on a touch screen", async ({ browser, browserName }) => {
