@@ -259,7 +259,11 @@ async function main() {
   }
 
   function pick(id: number) { s.picked = id; draw(); }
-  const pickDefault = () => (day().parcels.find((p: any) => p.reason.includes("abort_weather")) ?? day().parcels.find((p: any) => p.mode === "drone") ?? day().parcels[0]).id;
+  // start on a parcel that already has a story at the clock's time
+  const pickDefault = () => {
+    const booked = day().parcels.filter((p: any) => p.arrive <= s.t);
+    return (booked.find((p: any) => p.reason.includes("abort_weather")) ?? booked.find((p: any) => p.mode === "drone") ?? booked[0] ?? day().parcels[0]).id;
+  };
 
   /* playback */
   const play = $<HTMLButtonElement>("#b-play");
