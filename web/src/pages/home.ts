@@ -105,6 +105,8 @@ function initParcelTest() {
     const mine = run, alive = () => mine === run;
     guess = g;
     root.dataset.state = "playing";
+    // bring the picture into view if the click happened with it off screen
+    stage.scrollIntoView({ block: "nearest", behavior: motionOff() ? "auto" : "smooth" });
     document.querySelectorAll("[data-guess]").forEach((b) => b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.guess === g)));
     feedback.textContent = kase === "van" ? "Watch: one parcel moves to the drone." : "Watch: the courier trip is called off.";
     const lay = L[drawn];

@@ -9,11 +9,11 @@ const [base = "http://localhost:4173/the-case-for-flight/", out = "../results/au
 const chrome = await launcher.launch({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
 const results = {};
 try {
-  for (const route of ["", "method/"]) {
+  for (const route of ["", "drone/", "decision/", "weather/", "network/", "evidence/"]) {
     const { lhr } = await lighthouse(base + route, { port: chrome.port, output: "json", logLevel: "error", onlyCategories: ["performance", "accessibility", "best-practices"] });
     const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, Math.round(v.score * 100)]));
     const failing = Object.values(lhr.audits).filter((a) => a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== "informative" && a.scoreDisplayMode !== "manual").map((a) => `${a.id}: ${a.displayValue ?? a.score}`);
-    results[route || "home"] = { scores, failing };
+    results[route || "home"] = { scores, lcp_ms: Math.round(lhr.audits["largest-contentful-paint"].numericValue), cls: +lhr.audits["cumulative-layout-shift"].numericValue.toFixed(3), failing };
   }
 } finally {
   await chrome.kill();

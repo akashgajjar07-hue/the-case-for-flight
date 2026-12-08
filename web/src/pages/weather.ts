@@ -41,9 +41,9 @@ function pairs(gate1: any, exposure: any, envelopes: Record<string, string>) {
   }).join("");
   $("#pairs").innerHTML = `<div class="row">${prov("observed")}<span class="note">Airport records <span data-noclaim="id">${years[0]}</span> to <span data-noclaim="id">${years[years.length - 1]}</span>. The limits are our assumptions, not aircraft data.</span></div>
     <div class="pairs">${rows}</div>
-    <div class="three-part"><div><h4>What this shows</h4><p>How often the airport weather sat inside each set of limits during working hours.</p></div>
-      <div><h4>Why it matters</h4><p>Every closed hour pushes parcels back onto vans and couriers, so road capacity must stay.</p></div>
-      <div><h4>What a planner would do</h4><p>Test how much heat and wind your aircraft can really take. That choice moves the answer most.</p></div></div>`;
+    <div class="three-part"><div><h3>What this shows</h3><p>How often the airport weather sat inside each set of limits during working hours.</p></div>
+      <div><h3>Why it matters</h3><p>Every closed hour pushes parcels back onto vans and couriers, so road capacity must stay.</p></div>
+      <div><h3>What a planner would do</h3><p>Test how much heat and wind your aircraft can really take. That choice moves the answer most.</p></div></div>`;
 }
 
 /* ---------- the year weave (canvas) ---------- */
@@ -140,9 +140,9 @@ function nofly(exposure: any, gate1: any, site: any) {
     <div><div class="year-strip" role="img" id="nf-strip" aria-label="Share of the year grounded"><i id="nf-fill"></i><span class="months-axis" aria-hidden="true">${MONTHS.map((m) => `<span>${m}</span>`).join("")}</span></div>
     <p class="nf-meter" id="nf-meter" aria-live="polite"></p></div></div>
     <p class="note">Stress scenarios informed by the 2026 UAE suspension timeline, not measured durations.</p>
-    <div class="three-part"><div><h4>What this shows</h4><p>The yearly fixed cost keeps running while the fleet is grounded.</p></div>
-      <div><h4>Why it matters</h4><p>In the ${num("atmos/gate1.json", ["headlines", hk, "value", "days"], h4.days, "int", true)}-day scenario, ${num("atmos/gate1.json", ["headlines", hk, "value", "k"], h4.k, "int", true)} of ${num("atmos/gate1.json", ["headlines", hk, "value", "of"], h4.of, "int", true)} barely profitable cases lost their value. ${prov("calculation")}</p></div>
-      <div><h4>What a planner would do</h4><p>Only invest if the case survives a long grounding, or the contract can pause fixed costs.</p></div></div>`;
+    <div class="three-part"><div><h3>What this shows</h3><p>The yearly fixed cost keeps running while the fleet is grounded.</p></div>
+      <div><h3>Why it matters</h3><p>In the ${num("atmos/gate1.json", ["headlines", hk, "value", "days"], h4.days, "int", true)}-day scenario, ${num("atmos/gate1.json", ["headlines", hk, "value", "k"], h4.k, "int", true)} of ${num("atmos/gate1.json", ["headlines", hk, "value", "of"], h4.of, "int", true)} barely profitable cases lost their value. ${prov("calculation")}</p></div>
+      <div><h3>What a planner would do</h3><p>Only invest if the case survives a long grounding, or the contract can pause fixed costs.</p></div></div>`;
   const draw = () => {
     const row = ops[s.opex].days[s.k];
     $("#nf-fill").style.width = `${(row.days / 365) * 100}%`;

@@ -81,11 +81,11 @@ async function main() {
     const flips: any[] = row[col.flips];
     const change = changes.length ? changes.join(" ") : flips.length ? `Inside this answer, ${flips.map((f) => INPUT[f.input] ?? f.input).join(", ")} can flip it on their own.` : "No nearby choice changes this answer.";
     $("#verdict").innerHTML = `<div class="row verdict-meta">${prov("calculation")}<span class="note">${NET[s.archetype]} · ${LIMITS[s.envelope]} weather limits · ${of} combinations · fixed cost ${cfg(["assumptions", "fixed_opex", s.opex], a.fixed_opex[s.opex], "aedk")} a year</span></div>
-      <p class="verdict-line v-${v}" data-verdict="${v}"><span class="v-icon" aria-hidden="true">${ICON[v]}</span>${headline[v]}</p>
+      <p class="verdict-line v-${v}" data-verdict="${v}"><span class="v-icon" aria-hidden="true">${ICON[v]}</span><span class="v-text">${headline[v]}</span></p>
       <div class="mix" role="img" aria-label="Of the tested combinations: favour drones, road as good or better, cannot be served">
         <i class="m-invest" style="width:${(100 * inv) / N}%"></i><i class="m-gain" style="width:${(100 * gain) / N}%"></i><i class="m-none" style="width:${(100 * none) / N}%"></i></div>
       <ul class="legend"><li><span class="swatch" style="background:var(--cobalt)"></span>Favour drones: ${n(i, "invest", inv, "int")}</li><li><span class="swatch" style="background:var(--petrol)"></span>Road as good or better: ${n(i, "no_gain", gain, "int")}</li><li><span class="swatch hatch"></span>Can't be served: ${n(i, "no_feasible", none, "int")}</li></ul>
-      <div class="three-part"><div><h4>Why</h4><p>${why[v]}</p></div><div><h4>What would change this</h4><p>${change}</p></div><div><h4>What a planner would do next</h4><p>${next[v]}</p></div></div>`;
+      <div class="three-part"><div><h3>Why</h3><p>${why[v]}</p></div><div><h3>What would change this</h3><p>${change}</p></div><div><h3>What a planner would do next</h3><p>${next[v]}</p></div></div>`;
     $("#road-note").innerHTML = `${ROAD[s.road]}: driver and vehicle at ${cfg(["assumptions", "c_time", s.road], a.c_time[s.road], "aed")} an hour, plus ${cfg(["assumptions", "c_km", s.road], a.c_km[s.road], "d1")} dirhams a km.`;
     return { v, i, row, headline: headline[v], why: why[v], change, next: next[v] };
   }
@@ -135,9 +135,9 @@ async function main() {
           <span class="fa-dots" role="cell"><i class="fa-zero" style="left:${px(0)}%"></i><i class="fa-dot road" style="left:${px(0)}%"></i></span><span class="fa-pp" role="cell">${num("des.json", ["baseline", b, "on_time_urgent"], des.baseline[b].on_time_urgent, "pct1", true)} on time</span></div>
         ${rows}</div>
       <ul class="legend"><li><span class="swatch" style="background:var(--cobalt)"></span>Saves money</li><li><span class="swatch" style="background:var(--warning)"></span>Costs more</li><li><span class="swatch dot"></span>On-time change, with its 95% range over simulated years</li></ul>
-      <div class="three-part"><div><h4>What this shows</h4><p>Each drone plan next to vans and couriers alone, for one simulated year, averaged over many runs.</p></div>
-        <div><h4>Why it matters</h4><p>${view === "after_fixed_aed" ? "Owning drones costs money every year, even when flights save a little." : "Running costs leave out the price of owning the drones."}</p></div>
-        <div><h4>What a planner would do</h4><p>Only consider plans that save money and stay as punctual as road.</p></div></div>
+      <div class="three-part"><div><h3>What this shows</h3><p>Each drone plan next to vans and couriers alone, for one simulated year, averaged over many runs.</p></div>
+        <div><h3>Why it matters</h3><p>${view === "after_fixed_aed" ? "Owning drones costs money every year, even when flights save a little." : "Running costs leave out the price of owning the drones."}</p></div>
+        <div><h3>What a planner would do</h3><p>Only consider plans that save money and stay as punctual as road.</p></div></div>
       <p class="note">Simulation with a ${cfg(["assumptions", "urgent_share", 1], a.urgent_share[1], "pct0")} urgent share and middle road costs. Full ownership uses the middle fixed cost and aircraft price, ${num("site.json", ["assumptions", "fixed_opex", 1], a.fixed_opex[1], "aedk", true)} a year plus the purchase spread over the planned years.</p>`;
     $<HTMLInputElement>("#fa-running").addEventListener("change", (e) => { s.view = (e.target as HTMLInputElement).checked ? "saving_aed" : "after_fixed_aed"; chartA(); $("#fa-running").focus(); memo(); });
     return { best, answer };

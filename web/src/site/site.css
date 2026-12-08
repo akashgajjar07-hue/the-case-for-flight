@@ -90,8 +90,8 @@ html:not(.js) .head-row { flex-wrap: wrap; }
 .button:hover { transform: translateY(-1px); text-decoration: none; }
 .button.small { min-height: 44px; padding: 0 18px; font-size: 15.5px; }
 .text-link { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
-.chip-button, .seg-row label span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--petrol); font: 600 15.5px/1.2 var(--body); cursor: pointer; transition: border-color var(--t-micro), background var(--t-micro), color var(--t-micro); text-align: center; }
-.chip-button:hover, .seg-row label:hover span { border-color: var(--cobalt); }
+.chip-button, .seg-row label > span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--petrol); font: 600 15.5px/1.2 var(--body); cursor: pointer; transition: border-color var(--t-micro), background var(--t-micro), color var(--t-micro); text-align: center; }
+.chip-button:hover, .seg-row label:hover > span { border-color: var(--cobalt); }
 .chip-button[aria-pressed="true"], .seg-row input:checked + span { background: var(--petrol); border-color: var(--petrol); color: #fff; }
 .seg-row input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 .seg-row input:disabled + span { opacity: 0.45; cursor: not-allowed; text-decoration: line-through; }
@@ -141,7 +141,7 @@ fieldset.seg legend { font: 600 14px/1.3 var(--body); color: var(--muted); margi
 .figure-sub { color: var(--muted); font-size: 15.5px; margin: 0 0 var(--s2); }
 .answer { font-weight: 600; font-size: 19px; }
 .three-part { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s3); border-top: 1px solid var(--line); padding-top: var(--s3); }
-.three-part h4 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+.three-part h3 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
 .three-part p { font-size: 16.5px; margin: 0; }
 @media (max-width: 767px) { .three-part { grid-template-columns: 1fr; gap: var(--s2); } }
 details.table { margin-top: var(--s3); }
@@ -178,6 +178,13 @@ table.data thead th { font-size: 13px; text-transform: uppercase; letter-spacing
 .pause-toggle[aria-pressed="true"] { background: #fff; color: var(--petrol); }
 .site-foot :focus-visible { outline-color: #8fb4ff; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr; gap: var(--s4); } }
+
+/* ===== No jumping while data loads =====
+   Data pages keep the area under the header the height of the screen and hidden until their figures exist.
+   If loading fails, everything still appears after a few seconds. */
+.js:not([data-ready]) :is(.page-decision .lab, .page-network .board) { min-height: 100vh; }
+.js:not([data-ready]) :is(.page-decision .lab > *, .page-network .board, .page-decision .next-band, .page-network .next-band, .page-decision .site-foot, .page-network .site-foot) { visibility: hidden; animation: show-late 0s 5s forwards; }
+@keyframes show-late { to { visibility: visible; } }
 
 /* ===== Motion ===== */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }

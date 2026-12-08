@@ -175,6 +175,15 @@ test("decision lab: every computed combination gives a consistent verdict, chart
   expect(problems.out).toEqual([]);
 });
 
+test("decision lab: the verdict sentence reads as one block of text", async ({ page }) => {
+  await open(page, "decision/");
+  await page.locator('#c-ed input[value="4"]').check({ force: true });
+  const line = page.locator(".verdict-line");
+  await expect(line).toContainText("It depends");
+  // the sentence must be a single flowing element beside the icon, not split into columns
+  expect(await line.evaluate((el) => el.children.length)).toBe(2);
+});
+
 test("decision lab: fleet sizes are only those simulated, labels never overlap, rapid toggling settles", async ({ page }) => {
   for (const width of [390, 1440]) {
     await open(page, "decision/", width);
