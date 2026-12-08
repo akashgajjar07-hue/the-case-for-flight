@@ -3,13 +3,13 @@
 import { mkdirSync } from "node:fs";
 import { chromium, webkit } from "@playwright/test";
 
-const BASE = "http://localhost:4173/the-case-for-flight/";
+const BASE = process.env.LIVE_URL ?? "http://localhost:4173/the-case-for-flight/";
 const ROUTES = ["", "drone/", "decision/", "weather/", "network/", "evidence/", "summary/"];
 const problems = [];
 const links = new Set();
 for (const [engine, type] of [["chromium", chromium], ["webkit", webkit]]) {
   const browser = await type.launch();
-  const out = `../private/atmosphere/final_shots/v12/${engine}`;
+  const out = `../private/atmosphere/final_shots/v12/${process.env.LIVE_URL ? "live-" : ""}${engine}`;
   mkdirSync(out, { recursive: true });
   for (const [w, h] of [[390, 844], [1440, 900], [768, 1024]]) {
     const context = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: w < 600 });

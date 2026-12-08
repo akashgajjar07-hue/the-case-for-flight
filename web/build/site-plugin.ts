@@ -38,7 +38,7 @@ function nav(active: string) {
   const links = PAGES.map((p) => `<li><a href="${BASE}${p.href}"${p.id === active ? ' aria-current="page"' : ""}>${p.label}</a></li>`).join("");
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-row">
-  <a class="wordmark" href="${BASE}">${MARK}<span>The Case for Flight</span></a>
+  <a class="wordmark" href="${BASE}" aria-label="The Case for Flight">${MARK}<span>The Case for Flight</span></a>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
   <nav id="site-nav" class="site-nav" aria-label="Main"><ul>${links}</ul></nav>
 </div></header>`;
@@ -46,7 +46,7 @@ function nav(active: string) {
 
 function footer() {
   return `<footer class="site-foot"><div class="wrap foot-grid">
-  <div><a class="wordmark" href="${BASE}">${MARK}<span>The Case for Flight</span></a>
+  <div><a class="wordmark" href="${BASE}" aria-label="The Case for Flight">${MARK}<span>The Case for Flight</span></a>
     <p>An independent study of drone parcel delivery for Abu Dhabi businesses. Built by Akash Gajjar with AI assistance (Claude). Research design, decisions and review by Akash.</p></div>
   <ul class="foot-links">${PAGES.map((p) => `<li><a href="${BASE}${p.href}">${p.label}</a></li>`).join("")}<li><a href="${BASE}summary/">60-second summary</a></li><li><a href="https://github.com/akashgajjar07-hue/the-case-for-flight">Code and data</a></li></ul>
   <div class="foot-meta"><button type="button" class="pause-toggle" aria-pressed="false" data-pause>Pause motion</button>

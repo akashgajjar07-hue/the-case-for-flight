@@ -271,10 +271,9 @@ test("weather: conditions, year view and no-fly buttons respond", async ({ page 
   await expect(page.locator("#wv-table tbody tr")).toHaveCount(31);
   for (const [i, days] of [[0, 0], [1, 30], [2, 122], [3, 186]] as const) {
     await page.locator(`#nf-days input[value="${i}"]`).check({ force: true });
-    await page.waitForTimeout(500);
-    const [ratio, from] = await page.evaluate(() => { const f = document.getElementById("nf-fill")!, w = document.getElementById("nf-strip")!.clientWidth; return [f.getBoundingClientRect().width / w, f.offsetLeft / w]; });
-    expect(Math.abs(ratio - days / 365)).toBeLessThan(0.01);
-    expect(Math.abs(from - 59 / 365)).toBeLessThan(0.01);
+    const box = () => page.evaluate(() => { const f = document.getElementById("nf-fill")!, w = document.getElementById("nf-strip")!.clientWidth; return [f.getBoundingClientRect().width / w, f.offsetLeft / w]; });
+    await expect.poll(async () => Math.abs((await box())[0] - days / 365), { timeout: 8000 }).toBeLessThan(0.01);
+    expect(Math.abs((await box())[1] - 59 / 365)).toBeLessThan(0.01);
     await expect(page.locator("#nf-count")).toContainText(`Shaded: ${days} of 365 days`);
   }
   await page.locator('#nf-opex input[value="0"]').check({ force: true });
