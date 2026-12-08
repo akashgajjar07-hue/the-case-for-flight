@@ -55,7 +55,9 @@ test.describe("drone viewer", () => {
     await expect(page.locator("html")).toHaveAttribute("data-viewer", "ready", { timeout: 30000 });
     await page.mouse.click(5, 5); // stops the turntable
     const start = await page.evaluate(() => [...(window as any).__atmos.groups.values()].flatMap((g: any) => g.position.toArray()));
-    for (let i = 0; i < 5; i++) { await page.locator("#explode").click(); await page.waitForTimeout(1050); await page.locator("#assemble").click(); await page.waitForTimeout(1050); }
+    // wait for each animation to finish (not a fixed sleep), so a slow machine cannot read a half-way frame
+    const settled = (to: number) => page.waitForFunction((to) => (window as any).__atmos.amount() === to, to);
+    for (let i = 0; i < 5; i++) { await page.locator("#explode").click(); await settled(1); await page.locator("#assemble").click(); await settled(0); }
     const end = await page.evaluate(() => [...(window as any).__atmos.groups.values()].flatMap((g: any) => g.position.toArray()));
     expect(Math.max(...start.map((x: number, i: number) => Math.abs(x - end[i])))).toBeLessThan(1e-6);
     // drag to rotate
