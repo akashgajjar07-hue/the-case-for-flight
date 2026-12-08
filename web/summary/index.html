@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--@head-->
+  <title>60-second summary · The Case for Flight</title>
+  <meta name="description" content="The Case for Flight in one page: the verdict, three findings, what it means for a planner and what we did not test.">
+  <script type="module" src="/src/pages/summary.ts"></script>
+</head>
+<body class="page-summary">
+<!--@nav:home-->
+<main id="main" class="wrap summary">
+  <p class="eyebrow">60-second summary</p>
+  <h1>Should a business deliver parcels by drone in Abu Dhabi?</h1>
+  <p class="verdict">Usually not yet. Across the combinations we tested, buying drones rarely paid back once the full cost of owning them was counted.</p>
+  <h2>Three findings</h2>
+  <ol class="sum-findings">
+    <li><b>City: {{h:city_invest/k|int}} of {{h:city_invest/of|int}}. Industrial: {{h:industrial_invest/k|int}} of {{h:industrial_invest/of|int}}.</b> Simulated combinations that favoured buying drones, with full ownership cost and cautious weather limits.</li>
+    <li><b>Simple beats clever, {{h:h5_urgent_only_cheaper/k|int}} of {{h:h5_urgent_only_cheaper/of|int}}.</b> Flying only urgent parcels cost less to run than choosing the cheapest option for every parcel.</li>
+    <li><b>Groundings hurt: {{h:h4_reversed/share|pct0}}.</b> Of barely profitable calculated cases, {{h:h4_reversed/k|int}} of {{h:h4_reversed/of|int}} lost their value in a {{h:h4_reversed/days|int}}-day no-fly stress scenario.</li>
+  </ol>
+  <h2>What this means for a planner</h2>
+  <p>Keep vans and couriers. If you have many urgent parcels over long distances, a small pilot may be worth pricing. First learn your real costs and whether flights would be allowed.</p>
+  <h2>What we did not test</h2>
+  <p>Aircraft range, battery life and payload. Weekdays-only demand. Real market prices. Whether flights are permitted today (Unknown) or safe (Not assessed).</p>
+  <p class="byline">Independent research by Akash Gajjar, with AI assistance. <a href="/the-case-for-flight/evidence/">Read the evidence</a>.</p>
+  <p class="row no-print"><button type="button" class="button small" id="print">Print this page</button><a class="text-link" href="/the-case-for-flight/#parcel-test">Try the parcel test</a></p>
+</main>
+<!--@footer-->
+</body>
+</html>

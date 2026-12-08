@@ -8,6 +8,19 @@ ROOT = Path(__file__).resolve().parents[1]
 BANNED_PARTS = ("private/", "data/raw/", "data/interim/", "node_modules/", "web/dist/", "results/logs/")
 # assembled so that this file does not trip its own rule
 LOCAL_PATH = re.compile("/" + r"Users/|/home/[a-z]|(?<![\w.])~" + "/")
+# compressed geometry is random bytes, where the two-character home shorthand appears by chance
+FULL_PATH = re.compile("/" + r"Users/|/home/[a-z]")
+
+
+def has_local_path(path: Path) -> bool:
+    if path.suffix in {".webp", ".avif"}:  # compressed images: only a full home path would be a real leak
+        return bool(FULL_PATH.search(path.read_bytes().decode(errors="ignore")))
+    if path.suffix != ".glb":
+        return bool(LOCAL_PATH.search(path.read_text(errors="ignore")))
+    data = path.read_bytes()
+    end = 20 + int.from_bytes(data[12:16], "little")  # header, then the readable JSON chunk
+    text, binary = data[20:end].decode(errors="ignore"), data[end:].decode(errors="ignore")
+    return bool(LOCAL_PATH.search(text) or FULL_PATH.search(binary))
 
 
 def pattern(glob: str) -> re.Pattern:
@@ -28,7 +41,7 @@ def main() -> int:
         path = ROOT / f
         if path.suffix in {".woff", ".woff2", ".png", ".jpg", ".parquet", ".ico"} or not path.exists():
             continue
-        if LOCAL_PATH.search(path.read_text(errors="ignore")):
+        if has_local_path(path):
             problems.append(f"local path string in: {f}")
         if path.stat().st_size > 20 * 1024 * 1024:
             problems.append(f"over 20 MB: {f}")

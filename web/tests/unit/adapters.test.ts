@@ -57,3 +57,14 @@ test("no simulated result exists, or is allowed, for a fleet that was not run", 
   assert.ok(!simulatedAllowed(3, executed));
   assert.ok(!simulatedAllowed(4, [1, 2]));
 });
+
+test("the parcel ledger on Home uses these constants: 2, 60, 18, 1 in 12, 23, -21 and +37", () => {
+  const text = readFileSync(new URL("../../../config/illustrative_constants.yml", import.meta.url), "utf8");
+  const c = (k: string) => Number(new RegExp(`^  ${k}: \\{value: (-?[0-9.]+)`, "m").exec(text)![1]);
+  assert.deepEqual(["handling", "dedicated", "attempt", "fallback_one_in", "drone_expected", "standard_loss", "urgent_gain"].map(c), [2, 60, 18, 12, 23, -21, 37]);
+  assert.equal(c("attempt") + c("dedicated") / c("fallback_one_in"), c("drone_expected"));
+  assert.equal(c("backup_expected"), c("dedicated") / c("fallback_one_in"));
+  assert.equal(c("handling") - c("drone_expected"), c("standard_loss"));
+  assert.equal(c("dedicated") - c("drone_expected"), c("urgent_gain"));
+  assert.equal(c("pay_more"), -c("standard_loss"));
+});

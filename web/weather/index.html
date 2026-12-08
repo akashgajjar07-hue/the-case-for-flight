@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--@head-->
+  <title>Weather & Risk · The Case for Flight</title>
+  <meta name="description" content="How often would Abu Dhabi weather let a delivery drone fly? Seven years of airport records against stated weather limits, plus the no-fly stress test.">
+  <script type="module" src="/src/pages/weather.ts"></script>
+</head>
+<body class="page-weather">
+<!--@nav:weather-->
+<main id="main">
+  <section class="sky-hero" aria-labelledby="w-title">
+    <div class="wrap">
+      <p class="eyebrow">Weather & Risk</p>
+      <h1 id="w-title">How often can a drone actually fly?</h1>
+      <div class="sky-grid">
+        <figure class="sky-art">
+          <div class="frame sky-frame" id="sky-frame" data-cond="clear">
+            <picture>
+              <source type="image/avif" srcset="/assets/art/weather-sky-840.avif 840w, /assets/art/weather-sky-1260.avif 1260w, /assets/art/weather-sky-1672.avif 1672w" sizes="min(836px, calc(100vw - 32px))">
+              <img src="/assets/art/weather-sky-1260.webp" srcset="/assets/art/weather-sky-840.webp 840w, /assets/art/weather-sky-1260.webp 1260w, /assets/art/weather-sky-1672.webp 1672w" sizes="min(836px, calc(100vw - 32px))" width="1672" height="941" data-native="1672" loading="eager"
+                alt="Concept artwork: a white delivery drone rests on a bright forecourt in front of a low logistics building, under a clear morning sky.">
+            </picture>
+            <div class="cond cond-heat" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 30 Q 12 27 25 30 T 50 30 T 75 30 T 100 30"/><path d="M0 34 Q 12 31 25 34 T 50 34 T 75 34 T 100 34"/><path d="M0 38 Q 12 35 25 38 T 50 38 T 75 38 T 100 38"/></svg></div>
+            <div class="cond cond-wind" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none"></svg></div>
+            <div class="cond cond-dust" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none"></svg></div>
+            <span class="prov illustration frame-prov" data-prov="illustration">Illustration</span>
+          </div>
+          <figcaption class="caption">Concept artwork. Fictional site; not a real aircraft or location. Weather effects are drawn on top.</figcaption>
+        </figure>
+        <div class="sky-side">
+          <p class="lede">A drone can only fly when the weather is inside its limits. We checked seven years of airport weather, hour by hour.</p>
+          <fieldset class="seg conds"><legend>Show the sky as</legend><div class="seg-row" id="conds">
+            <label><input type="radio" name="cond" value="clear" checked><span>Clear</span></label>
+            <label><input type="radio" name="cond" value="heat"><span>Heat</span></label>
+            <label><input type="radio" name="cond" value="wind"><span>Wind</span></label>
+            <label><input type="radio" name="cond" value="dust"><span>Dust</span></label></div></fieldset>
+          <ul class="status-chips"><li>Weather limits: our assumptions</li><li>Permission: Unknown</li><li>Safety: Not assessed</li></ul>
+          <p class="note">These are three separate questions. Good weather does not mean a flight is allowed, or that it is safe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="share" aria-labelledby="share-title">
+    <div class="wrap">
+      <h2 class="figure-q" id="share-title">Abu Dhabi vs Al Ain: what share of daytime hours were inside our weather limits?</h2>
+      <p class="figure-sub" id="share-sub">Daytime means 08:00 to 20:00. Airport weather reports stand in for business sites.</p>
+      <div id="pairs"></div>
+    </div>
+  </section>
+
+  <section class="band tight" id="pattern" aria-labelledby="mh-title">
+    <div class="wrap">
+      <h2 class="figure-q" id="mh-title">When is the weather within our assumed limits?</h2>
+      <p class="figure-sub" id="mh-sub">Share of hours within assumed weather limits, by month and starting hour.</p>
+      <div id="month-hour"></div>
+    </div>
+  </section>
+
+  <section class="band mist" id="spells" aria-labelledby="spell-title">
+    <div class="wrap">
+      <h2 class="figure-q" id="spell-title">Same bad weather, different pattern</h2>
+      <p class="figure-sub">Unsuitable hours can arrive in one block or be spread out. The count is the same, but the longest wait is not.</p>
+      <div class="step3">
+        <section aria-labelledby="s1-title">
+          <h3 id="s1-title">1. The idea</h3>
+          <div id="spell-idea"></div>
+        </section>
+        <section aria-labelledby="s2-title">
+          <h3 id="s2-title">2. What the airport records show</h3>
+          <div id="spell-chart"></div>
+        </section>
+        <section aria-labelledby="s3-title">
+          <h3 id="s3-title">3. What it meant for deliveries</h3>
+          <div id="surprise"></div>
+        </section>
+      </div>
+      <details class="record" id="record">
+        <summary>See the full weather record</summary>
+        <h3 id="weave-title">A year of skies</h3>
+        <p class="figure-sub">Each column is a day and each row is a daytime hour. Below the recorded year, the same hours shuffled between days.</p>
+        <div id="weave"><p class="note">Loading the year view.</p></div>
+        <h3>How long did each closed spell last?</h3>
+        <div id="spell-hist"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band" id="no-fly" aria-labelledby="nf-title">
+    <div class="wrap">
+      <h2 class="figure-q" id="nf-title">What does a long no-fly spell cost?</h2>
+      <p class="figure-sub">Days in the first year when drones may not fly at all. Pick a length and a yearly fixed cost.</p>
+      <div id="nofly"></div>
+    </div>
+  </section>
+
+  <section class="band mist" id="rules" aria-labelledby="reg-title">
+    <div class="wrap grid-12">
+      <div class="span-5">
+        <h2 class="figure-q" id="reg-title">Who decides if drones may fly?</h2>
+        <p class="status-line"><b>Current permission for these operations: Unknown.</b></p>
+        <p>Dated public events, each tagged by the kind of source behind it and how we checked it. We found no official notice that sets terms for flights like these.</p>
+      </div>
+      <div class="span-7"><ol class="reg" id="timeline" data-noclaim="source"></ol></div>
+    </div>
+  </section>
+  <!--@next:network/|A Day in the Network|Watch one day of deliveries.-->
+</main>
+<!--@footer-->
+</body>
+</html>

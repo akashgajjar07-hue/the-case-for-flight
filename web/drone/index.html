@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--@head-->
+  <title>Inside the Drone · The Case for Flight</title>
+  <meta name="description" content="Take a concept delivery drone apart. Each part says what it does, why it matters for deliveries, and whether our study modelled it.">
+  <script type="module" src="/src/pages/drone.ts"></script>
+</head>
+<body class="page-drone">
+<!--@nav:drone-->
+<main id="main">
+  <section class="drone-intro band tight" aria-labelledby="d-title">
+    <div class="wrap">
+      <p class="eyebrow">Concept aircraft · interactive exhibit</p>
+      <h1 id="d-title">What would you actually be buying?</h1>
+      <p class="lede">Turn it, take it apart and choose a part. Each part explains what it does, why it matters for deliveries, and what our study left out.</p>
+    </div>
+  </section>
+
+  <section class="exhibit-band" aria-label="The concept aircraft">
+    <div class="wrap exhibit">
+      <div class="exhibit-main">
+        <div class="stage" id="stage" data-state="still">
+          <picture class="stage-still">
+            <source type="image/avif" srcset="/assets/renders/drone-34-left-parcel-800.avif 800w, /assets/renders/drone-34-left-parcel-1600.avif 1600w" sizes="(min-width: 1024px) 760px, 100vw">
+            <img src="/assets/renders/drone-34-left-parcel-1600.webp" srcset="/assets/renders/drone-34-left-parcel-800.webp 800w, /assets/renders/drone-34-left-parcel-1600.webp 1600w" sizes="(min-width: 1024px) 760px, 100vw" width="1600" height="1200"
+              alt="Studio render of the concept drone: a white shell with a tinted canopy, four rotors with cobalt motor rings, and one parcel held in the cargo cradle.">
+          </picture>
+          <div class="overlay">
+            <svg class="wires" id="wires" aria-hidden="true" hidden></svg>
+            <svg class="sel-line" id="sel-line" aria-hidden="true"><polyline points=""/></svg>
+            <span class="tag" id="tag" hidden></span>
+            <button type="button" class="button small exit" id="exit" hidden>Done exploring <span class="kbd">Esc</span></button>
+            <div class="gate"><button type="button" class="button primary" id="activate">Explore the model</button><span class="hint" id="hint" hidden>Drag to turn · pinch or ⌘/Ctrl + scroll to zoom</span></div>
+            <div class="zoom" id="zoom" hidden><button type="button" class="round" id="zoom-in" aria-label="Zoom in">+</button><button type="button" class="round" id="zoom-out" aria-label="Zoom out">−</button></div>
+            <p class="loading" id="loading" hidden aria-live="polite">Loading the 3D model…</p>
+          </div>
+        </div>
+        <div class="viewer-controls" id="viewer-controls">
+          <div class="row" role="group" aria-label="Assembly"><button type="button" class="chip-button" id="assemble" aria-pressed="true">Assembled</button><button type="button" class="chip-button" id="explode" aria-pressed="false">Take it apart</button></div>
+          <label class="slider">Separation <input type="range" id="separation" min="0" max="100" value="0"></label>
+          <div class="row" role="group" aria-label="View"><button type="button" class="chip-button" data-view="three">¾ view</button><button type="button" class="chip-button" data-view="front">Front</button><button type="button" class="chip-button" data-view="top">Top</button><button type="button" class="chip-button" id="reset">Reset</button></div>
+        </div>
+        <p class="caption">Concept aircraft for illustration. Not a real or tested design.</p>
+      </div>
+      <aside class="parts-panel" aria-labelledby="parts-title">
+        <h2 class="h3" id="parts-title">The nine parts</h2>
+        <ul class="parts" id="parts">
+          <li><button type="button" class="chip-button" data-id="shell" aria-pressed="false">Top cover</button></li>
+          <li><button type="button" class="chip-button" data-id="battery" aria-pressed="false">Battery pack</button></li>
+          <li><button type="button" class="chip-button" data-id="electronics" aria-pressed="false">Flight computer</button></li>
+          <li><button type="button" class="chip-button" data-id="sensors" aria-pressed="false">Cameras and sensors</button></li>
+          <li><button type="button" class="chip-button" data-id="frame" aria-pressed="false">Frame and arms</button></li>
+          <li><button type="button" class="chip-button" data-id="motors" aria-pressed="false">Motors</button></li>
+          <li><button type="button" class="chip-button" data-id="rotors" aria-pressed="false">Rotors</button></li>
+          <li><button type="button" class="chip-button" data-id="cargo" aria-pressed="false">Cargo cradle</button></li>
+          <li><button type="button" class="chip-button" data-id="landing" aria-pressed="false">Landing gear</button></li>
+        </ul>
+        <div class="part-detail" id="detail" aria-live="polite">
+          <h3>Pick a part</h3>
+          <p>Choose a name above, or select a part on the aircraft once the model is open.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band service" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The service around it</p>
+        <h2 id="svc-title">The aircraft is only one part of the system</h2>
+        <p>Step through what a drone service needs besides the drone. We show cost categories, not prices.</p>
+      </div>
+      <div class="stepper" id="stepper">
+        <div class="stepper-scene" id="svc-scene" aria-hidden="true"></div>
+        <div class="stepper-text">
+          <p class="step-count" id="svc-count" data-noclaim="axis">Step 1 of 6</p>
+          <div id="svc-copy" aria-live="polite">
+            <h3>The aircraft</h3>
+            <p>It is the part everyone pictures. In our study, its price is one cost among several.</p>
+          </div>
+          <div class="row stepper-nav"><button type="button" class="button small" id="svc-back" disabled>Back</button><button type="button" class="button small primary" id="svc-next">Next</button></div>
+          <ol class="step-dots" id="svc-dots" aria-label="Steps"></ol>
+        </div>
+      </div>
+      <noscript><ol><li>The aircraft: a capital cost.</li><li>Hub and charging: a one-off hub cost.</li><li>People: inside one yearly fixed cost.</li><li>Maintenance and insurance: inside the yearly fixed cost and the cost per flight.</li><li>Permission to operate: Unknown.</li><li>The backup van: every drone plan in this study keeps the same vans and couriers.</li></ol></noscript>
+    </div>
+  </section>
+  <!--@next:decision/|Decision Lab|You're the planner. Would you buy drones?-->
+</main>
+<!--@footer-->
+</body>
+</html>

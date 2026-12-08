@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 git = lambda *a, binary=False: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, check=True,
                                               text=not binary).stdout
-BINARY = (".woff", ".woff2", ".png", ".jpg", ".parquet", ".ico")
+BINARY = (".woff", ".woff2", ".png", ".jpg", ".parquet", ".ico", ".webp", ".avif", ".glb")  # scanned separately for full paths
 PRIVATE = ("private/", "data/raw/", "data/interim/", ".env", "results/des/ledgers/", "results/grid/shards/")
 PATTERNS = {
     "local path": re.compile("/" + r"Users/|/home/[a-z]|(?<![\w.])~" + "/"),
@@ -53,6 +53,8 @@ def main() -> int:
             data = git("cat-file", "blob", sha, binary=True)
             largest, total, scanned = max(largest, len(data)), total + len(data), scanned + 1
             if name.endswith(BINARY) or name.startswith("web/public/fonts/"):
+                if re.search(rb"/" + rb"Users/|/home/[a-z]", data):
+                    problems.append(f"full local path inside binary blob of {name}")
                 continue
             text = data.decode("utf-8", "replace")
             for label, pattern in PATTERNS.items():

@@ -1,0 +1,7 @@
+.summary { max-width: 820px; padding-block: var(--s6) var(--section); }
+.summary h1 { font-size: clamp(36px, 5vw, 64px); }
+.summary h2 { font-size: 26px; margin-top: var(--s5); }
+.verdict { font: 600 clamp(21px, 2vw, 26px)/1.4 var(--body); border-left: 4px solid var(--cobalt); padding-left: 18px; }
+.sum-findings { padding-left: 22px; display: grid; gap: 12px; }
+.byline { margin-top: var(--s5); color: var(--muted); }
+@media print { .summary { padding: 0; } .summary h1 { font-size: 28pt; } }
