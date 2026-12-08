@@ -78,8 +78,7 @@
 
 @media (max-width: 600px) {
   .plan-card { padding: 12px; }
-  .plan text { font-size: 23px; }
-  .plan .road { stroke-width: 3; } .plan .air { stroke-width: 2.6; }
+  .plan text { font-size: 14px; }
   .compare-card { padding: 14px; }
   .compare-card table.data { font-size: 12.5px; }
   .compare-card table.data th, .compare-card table.data td { padding: 7px 3px; }

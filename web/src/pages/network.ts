@@ -28,8 +28,10 @@ const STATE: Record<string, [string, string]> = {
 };
 
 // fixed schematic positions: a depot and eight sites spread across the plan (not real places)
-const HUB: [number, number] = [150, 250];
-const SITES: [number, number][] = [[330, 90], [470, 70], [620, 120], [660, 250], [600, 370], [450, 400], [300, 380], [420, 240]];
+type Plan = { box: [number, number]; hub: [number, number]; sites: [number, number][] };
+const WIDE: Plan = { box: [720, 460], hub: [150, 250], sites: [[330, 90], [470, 70], [620, 120], [660, 250], [600, 370], [450, 400], [300, 380], [420, 240]] };
+// phones get a tall plan, so labels and vehicles stay readable
+const TALL: Plan = { box: [360, 500], hub: [180, 440], sites: [[56, 268], [76, 160], [140, 66], [250, 60], [312, 150], [304, 262], [250, 346], [182, 200]] };
 
 async function main() {
   initShell();
@@ -83,14 +85,18 @@ async function main() {
   }
 
   /* site plan */
-  const roads = SITES.map(([x, y]) => roadPath(HUB[0] + 30, HUB[1] + 10, x, y + 8, 0.45));
-  const airs = SITES.map(([x, y]) => airPath(HUB[0] + 10, HUB[1] - 30, x, y - 22, 0.18));
+  let plan = WIDE;
   const pathEls: SVGPathElement[] = [], airEls: SVGPathElement[] = [];
   function planBase() {
-    $("#b-plan").innerHTML = `${defs()}<rect x="0" y="0" width="720" height="460" fill="url(#la-ground)"/>
+    plan = $("#b-plan").clientWidth < 520 ? TALL : WIDE;
+    const HUB = plan.hub, SITES = plan.sites;
+    const roads = SITES.map(([x, y]) => roadPath(HUB[0] + (plan === WIDE ? 30 : 0), HUB[1] - (plan === WIDE ? -10 : 30), x, y + 8, plan === WIDE ? 0.45 : 0.2));
+    const airs = SITES.map(([x, y]) => airPath(HUB[0], HUB[1] - 40, x, y - 22, plan === WIDE ? 0.18 : 0.08));
+    $("#b-plan").setAttribute("viewBox", `0 0 ${plan.box[0]} ${plan.box[1]}`);
+    $("#b-plan").innerHTML = `${defs()}<rect x="0" y="0" width="${plan.box[0]}" height="${plan.box[1]}" fill="url(#la-ground)"/>
       ${roads.map((d) => `<path class="road-soft" d="${d}"/>`).join("")}${roads.map((d, i) => `<path class="road" data-road="${i}" d="${d}"/>`).join("")}
       ${airs.map((d, i) => `<path class="air" data-air="${i}" d="${d}" opacity=".55"/>`).join("")}
-      ${depot(HUB[0] - 100, HUB[1] - 40, 140, 70, 2)}<text x="${HUB[0] - 30}" y="${HUB[1] + 52}" text-anchor="middle" class="label-muted">Depot</text>
+      ${plan === WIDE ? depot(HUB[0] - 100, HUB[1] - 40, 140, 70, 2) : depot(HUB[0] - 55, HUB[1] - 26, 110, 52, 2)}<text x="${plan === WIDE ? HUB[0] - 30 : HUB[0]}" y="${HUB[1] + (plan === WIDE ? 52 : 46)}" text-anchor="middle" class="label-muted">Depot</text>
       ${SITES.map(([x, y], i) => `<g class="site" data-site="${i}">${facility(x, y + 8, 1.1)}<text x="${x}" y="${y + 30}" text-anchor="middle">Site ${letter(i)}</text></g>`).join("")}
       <g id="b-movers"></g>`;
     pathEls.length = 0; airEls.length = 0;
@@ -99,7 +105,7 @@ async function main() {
   }
   function movers(t: number) {
     const out: string[] = [];
-    const k = $("#b-plan").clientWidth < 520 ? 1.9 : 1.1; // bigger vehicles when the plan is small
+    const k = plan === TALL ? 1.35 : 1.1;
     for (const m of day().moves) {
       if (t < m.start || t > m.end) continue;
       const f = (t - m.start) / Math.max(m.end - m.start, 0.1);
@@ -228,6 +234,7 @@ async function main() {
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
 
   planBase(); gantt(); tokens(); compare();
+  new ResizeObserver(() => { const w = $("#b-plan").clientWidth; if (w && (w < 520 ? TALL : WIDE) !== plan) { planBase(); draw(); } }).observe($("#b-plan"));
   s.picked = pickDefault();
   card(); draw();
   (window as any).__board = { s, draw, stateAt, day };
