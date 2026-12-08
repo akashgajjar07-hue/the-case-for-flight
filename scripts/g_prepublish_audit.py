@@ -53,6 +53,8 @@ def main() -> int:
             data = git("cat-file", "blob", sha, binary=True)
             largest, total, scanned = max(largest, len(data)), total + len(data), scanned + 1
             if name.endswith(BINARY) or name.startswith("web/public/fonts/"):
+                if re.search(rb"/" + rb"Users/|/home/[a-z]", data):
+                    problems.append(f"full local path inside binary blob of {name}")
                 continue
             text = data.decode("utf-8", "replace")
             for label, pattern in PATTERNS.items():
