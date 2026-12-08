@@ -218,7 +218,7 @@ function nofly(exposure: any, gate1: any, site: any) {
     <p class="nf-meter" id="nf-meter" aria-live="polite"></p></div></div>
     <p class="note">Stress scenarios informed by the 2026 UAE suspension timeline, not measured durations.</p>
     <div class="three-part"><div><h3>What this shows</h3><p>The yearly fixed cost keeps running while the fleet is grounded.</p></div>
-      <div><h3>Why it matters</h3><p>In the ${num("atmos/gate1.json", ["headlines", hk, "value", "days"], h4.days, "int", true)}-day scenario, ${num("atmos/gate1.json", ["headlines", hk, "value", "k"], h4.k, "int", true)} of ${num("atmos/gate1.json", ["headlines", hk, "value", "of"], h4.of, "int", true)} barely profitable cases lost their value. ${prov("calculation")}</p></div>
+      <div><h3>Why it matters</h3><p>In the ${num("atmos/gate1.json", ["headlines", hk, "value", "days"], h4.days, "int", true)}-day scenario, ${num("atmos/gate1.json", ["headlines", hk, "value", "k"], h4.k, "int", true)} of ${num("atmos/gate1.json", ["headlines", hk, "value", "of"], h4.of, "int", true)} barely profitable cases lost their value. ${prov("calculation")}</p><p class="note">Barely profitable: net present value above zero, but no more than <span data-noclaim="id">15%</span> of the purchase cost. A case is one fleet size with one set of inputs.</p></div>
       <div><h3>What a planner would do</h3><p>Only invest if the case survives a long grounding, or the contract can pause fixed costs.</p></div></div>`;
   const draw = () => {
     const row = ops[s.opex].days[s.k];

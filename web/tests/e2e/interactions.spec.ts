@@ -159,7 +159,7 @@ test("decision lab: every computed combination gives a consistent verdict, chart
   await open(page, "decision/");
   const problems = await page.evaluate(async () => {
     const lab = (window as any).__lab;
-    const WORD: Record<string, RegExp> = { ROAD_WINS: /Keep vans/, INSUFFICIENT_EVIDENCE: /It depends/, CONDITIONALLY_POSITIVE: /Drones pay back/, INFEASIBLE_SERVICE: /parcels/ };
+    const WORD: Record<string, RegExp> = { ROAD_WINS: /Keep vans/, INSUFFICIENT_EVIDENCE: /It depends/, CONDITIONALLY_POSITIVE: /Drones pay back/, INFEASIBLE_SERVICE: /Too many parcels/, NO_PARCELS: /no verdict/ };
     const out: string[] = [];
     let n = 0;
     for (const archetype of ["compact_urban", "dispersed_industrial"]) for (const envelope of ["conservative", "permissive"]) for (const grounding of [0, 30, 122, 186])
@@ -168,12 +168,12 @@ test("decision lab: every computed combination gives a consistent verdict, chart
         lab.render();
         n++;
         const { row } = lab.rowFor();
-        const v = row[lab.col.verdict];
+        const v = ed === 0 ? "NO_PARCELS" : row[lab.col.verdict];
         const line = document.querySelector(".verdict-line")!;
         if (line.getAttribute("data-verdict") !== v || !WORD[v].test(line.textContent!)) out.push(`verdict ${archetype} ${envelope} ${grounding} ${ed}${urgent}${road}${opex}`);
         const cell = document.querySelector('#chart-b .cell[aria-pressed="true"]') as HTMLElement;
         if (!cell || Number(cell.dataset.ed) !== ed || Number(cell.dataset.road) !== road || !cell.classList.contains(`v-${v}`)) out.push(`matrix ${n}`);
-        if (!document.querySelector("#memo h3")!.textContent!.trim() || document.querySelector("#memo h3")!.textContent !== line.textContent!.replace(/^[✕?✓⊘]/, "")) out.push(`memo ${n}`);
+        if (!document.querySelector("#memo h3")!.textContent!.trim() || document.querySelector("#memo h3")!.textContent !== line.textContent!.replace(/^[✕?✓⊘–]/, "")) out.push(`memo ${n}`);
         // bars: width over track equals |value| over the span, within a pixel
         const bars = [...document.querySelectorAll<HTMLElement>(".fa-bar")];
         if (bars.length) {
@@ -191,6 +191,25 @@ test("decision lab: every computed combination gives a consistent verdict, chart
   });
   expect(problems.n).toBe(2592);
   expect(problems.out).toEqual([]);
+});
+
+test("decision lab: scenario count, neutral zero demand, capacity wording and punctuality direction", async ({ page }) => {
+  await open(page, "decision/");
+  const decide = await page.evaluate(async () => (await fetch("/the-case-for-flight/data/decide.json")).json());
+  expect(["c_d", "p_fb", "h", "capex", "discount", "horizon"].reduce((n, k) => n * decide.axes[k].length, 1)).toBe(decide.per_cell);
+  await expect(page.locator("#verdict .scen")).toContainText("729 scenarios = 3 settings for each of 6 inputs (3⁶)");
+  await page.locator('#c-ed input[value="0"]').check({ force: true });
+  await expect(page.locator(".verdict-line")).toHaveText(/No parcels to deliver: no verdict/);
+  await expect(page.locator(".verdict-line")).toHaveAttribute("data-verdict", "NO_PARCELS");
+  await expect(page.locator('#chart-b .cell[data-ed="0"]').first()).toContainText("no verdict");
+  await expect(page.locator("#verdict")).not.toContainText("Can't be served");
+  await page.locator('#c-ed input[value="5"]').check({ force: true });
+  await expect(page.locator("#verdict")).toContainText("busy more than 85% of its flyable time");
+  await page.locator('#c-ed input[value="3"]').check({ force: true });
+  const rows = await page.locator(".fa-row[data-n] .fa-pp").allInnerTexts();
+  expect(rows.length).toBeGreaterThan(0);
+  for (const text of rows) expect(text).toMatch(/^[0-9.]+ pts (higher|lower)/);
+  await expect(page.locator("#chart-a")).not.toContainText("less punctual");
 });
 
 test("decision lab: the verdict sentence reads as one block of text", async ({ page }) => {

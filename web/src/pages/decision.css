@@ -110,7 +110,7 @@ table.matrix tbody th { font: 800 20px/1 var(--display); color: var(--petrol); t
 
 .fa-range { position: absolute; top: 10px; height: 2px; background: var(--petrol); box-shadow: 0 0 0 1px #fff; }
 .swatch.range { height: 2px; background: var(--petrol); border: 0; }
-.fa-pp .warn-text { display: block; white-space: nowrap; }
+.fa-pp .warn-text { display: block; }
 @media (min-width: 1181px) { .fa-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) 188px minmax(0, 0.8fr) 118px; gap: 10px; } .fa-money { font-size: 14px; white-space: nowrap; } .fa-pp { font-size: 13.5px; } }
 @media (min-width: 1024px) {
   .rail { padding: var(--s2) 20px; }
@@ -131,3 +131,8 @@ table.matrix tbody th { font: 800 20px/1 var(--display); color: var(--petrol); t
   .cell { padding: 8px 6px; font-size: 12.5px; }
   .cell-k { font-size: 11.5px; }
 }
+.cell.v-NO_PARCELS { background: #f0f1f0; color: var(--muted); }
+.v-NO_PARCELS .v-icon { background: #d9dedd; color: var(--petrol); }
+.m-void { background: var(--line); }
+.step.d-void .step-bar { background: var(--line); }
+.scen { margin-top: 4px; }
