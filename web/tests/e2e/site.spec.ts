@@ -111,3 +111,10 @@ test("without WebGL the drone page shows still images and the part list", async 
   await page.locator('#parts button[data-id="battery"]').click();
   await expect(page.locator("#detail")).toContainText("Not modelled");
 });
+
+test("blocks held back while data loads are visible once the page is ready", async ({ page }) => {
+  for (const route of ["decision/", "network/"]) {
+    await open(page, route);
+    for (const selector of [".next-band a", ".site-foot a.wordmark"]) await expect(page.locator(selector).first()).toHaveCSS("visibility", "visible");
+  }
+});

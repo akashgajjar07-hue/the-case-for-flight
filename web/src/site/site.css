@@ -182,8 +182,14 @@ table.data thead th { font-size: 13px; text-transform: uppercase; letter-spacing
 /* ===== No jumping while data loads =====
    Data pages keep the area under the header the height of the screen and hidden until their figures exist.
    If loading fails, everything still appears after a few seconds. */
-.js:not([data-ready]) :is(.page-decision .lab, .page-network .board) { min-height: 100vh; }
-.js:not([data-ready]) :is(.page-decision .lab > *, .page-network .board, .page-decision .next-band, .page-network .next-band, .page-decision .site-foot, .page-network .site-foot) { visibility: hidden; animation: show-late 0s 5s forwards; }
+.js:not([data-ready]) .page-decision .lab,
+.js:not([data-ready]) .page-network .board { min-height: 100vh; }
+.js:not([data-ready]) .page-decision .lab > *,
+.js:not([data-ready]) .page-network .board,
+.js:not([data-ready]) .page-decision .next-band,
+.js:not([data-ready]) .page-network .next-band,
+.js:not([data-ready]) .page-decision .site-foot,
+.js:not([data-ready]) .page-network .site-foot { visibility: hidden; animation: show-late 0s 5s forwards; }
 @keyframes show-late { to { visibility: visible; } }
 
 /* ===== Motion ===== */
