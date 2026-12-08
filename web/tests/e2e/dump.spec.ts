@@ -40,10 +40,8 @@ test("dump rendered text for the claims checker", async ({ page, browserName }) 
   // home: both parcel cases revealed
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page);
-  await page.locator('[data-guess="road"]').click();
   pages["home-van"] = await dump(page);
-  await page.locator("#tab-courier").click();
-  await page.locator('[data-guess="drone"]').click();
+  await page.locator('.pt-tabs [data-case="courier"]').click();
   pages["home-courier"] = await dump(page);
   // drone: every part panel and every stepper step
   await open(page, "drone/");

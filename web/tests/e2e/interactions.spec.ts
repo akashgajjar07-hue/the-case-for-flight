@@ -2,53 +2,60 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers.ts";
 
-test.describe("parcel test", () => {
-  test("ordinary case: the van still goes, you pay AED 21 more", async ({ page }) => {
+test.describe("parcel ledger", () => {
+  const panel = (c: string) => `[data-case-panel="${c}"]`;
+  test("ordinary route is the default: 2 against 18 plus 5 = 23, so AED 21 more", async ({ page }) => {
     await open(page);
-    await page.locator('[data-guess="drone"]').click();
-    await expect(page.locator("html")).toHaveAttribute("data-revealed", "van", { timeout: 8000 });
-    await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
-    await expect(page.locator("#pt-bill")).toContainText("You pay AED 21 more");
-    await expect(page.locator("#pt-bill")).toContainText("AED 2");
-    await expect(page.locator("#pt-feedback")).toContainText("Not this time");
+    const van = page.locator(panel("van"));
+    await expect(van).toBeVisible();
+    await expect(page.locator(panel("courier"))).toBeHidden();
+    await expect(van.locator(".plan-total b")).toHaveText(["AED 2", "AED 23"]);
+    await expect(van.locator(".plan").nth(1)).toContainText("AED 18");
+    await expect(van.locator(".plan").nth(1)).toContainText("1 in 12 flights needs a backup trip (AED 60)");
+    await expect(van.locator(".pt-result")).toContainText("costs AED 21 more");
+    await expect(van.locator(".dots12 i")).toHaveCount(12);
+    await expect(van.locator(".dots12 i.on")).toHaveCount(1);
+    await expect(van.getByRole("img", { name: /one flight in twelve/ })).toBeVisible();
+    await expect(page.locator("[data-guess]")).toHaveCount(0);
   });
-  test("courier case by keyboard: the trip is cancelled, you save AED 37", async ({ page }) => {
+  test("dedicated courier by keyboard: 60 against 23, so AED 37 saved", async ({ page }) => {
     await open(page);
-    await page.locator("#tab-van").focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#tab-courier")).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#tab-courier")).toBeFocused();
-    await page.locator('[data-guess="drone"]').focus();
+    await page.locator('.pt-tabs [data-case="courier"]').focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator("html")).toHaveAttribute("data-revealed", "courier", { timeout: 8000 });
-    await expect(page.locator("#pt-bill")).toContainText("You save AED 37");
-    await expect(page.locator("#pt-bill")).toContainText("AED 60");
-    await expect(page.locator("#pt-feedback")).toContainText("You called it");
+    const c = page.locator(panel("courier"));
+    await expect(c.locator(".plan-total b")).toHaveText(["AED 60", "AED 23"]);
+    await expect(c.locator(".avoided s")).toHaveText("AED 60");
+    await expect(c.locator(".pt-result")).toContainText("save AED 37");
+    await expect(page.locator(panel("van"))).toBeHidden();
   });
-  test("switching mid-play clears the old answer, and reduced motion shows the end state at once", async ({ page }) => {
-    await open(page);
-    await page.locator('[data-guess="road"]').click();
-    await page.waitForTimeout(250);
-    await page.locator("#tab-courier").click();
-    await page.waitForTimeout(2500);
-    await expect(page.locator("#pt-bill li.shown")).toHaveCount(0);
+  test("rapid toggling settles on the last choice, and reduced motion shows the end state at once", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    const t0 = Date.now();
-    await page.locator('[data-guess="road"]').click();
-    await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
-    expect(Date.now() - t0).toBeLessThan(1500);
+    await open(page);
+    await page.locator("#pt-stage").scrollIntoViewIfNeeded();
+    for (let i = 0; i < 7; i++) await page.locator(`.pt-tabs [data-case="${i % 2 ? "van" : "courier"}"]`).click();
+    await expect(page.locator(".pt")).toHaveAttribute("data-case", "courier");
+    await expect(page.locator("html")).toHaveAttribute("data-revealed", "courier", { timeout: 1500 });
+    await expect(page.locator("[data-case-panel]:visible")).toHaveCount(1);
   });
-});
-
-test("parcel test keeps its answer when the screen changes shape", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await open(page);
-  await page.locator('[data-guess="road"]').click();
-  await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(500);
-  await expect(page.locator("#pt-bill li.shown")).toHaveCount(3);
-  await expect(page.locator("#pt-stage svg")).toHaveAttribute("data-layout", "tall");
+  test("phone: road plan stacks above the drone plan, and the case survives a change of shape", async ({ page }) => {
+    await open(page);
+    await page.locator('.pt-tabs [data-case="courier"]').click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator("#pt-stage svg")).toHaveAttribute("data-layout", "tall");
+    const [road, drone] = await page.locator(`${panel("courier")} .plan`).evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+    expect(drone.top).toBeGreaterThanOrEqual(road.bottom);
+    await expect(page.locator(".pt")).toHaveAttribute("data-case", "courier");
+  });
+  test("without JavaScript both cases and the three findings are readable", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("");
+    await expect(page.locator(panel("van"))).toBeVisible();
+    await expect(page.locator(panel("courier"))).toBeVisible();
+    await expect(page.locator(".finding h3")).toHaveCount(3);
+    for (const el of await page.locator(".finding").all()) await expect(el).toHaveCSS("opacity", "1");
+    await context.close();
+  });
 });
 
 test.describe("drone viewer", () => {

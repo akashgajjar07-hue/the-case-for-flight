@@ -1,4 +1,4 @@
-import { animate, initShell, motionOff, ready, wait } from "../site/shell.ts";
+import { animate, initShell, motionOff, ready } from "../site/shell.ts";
 import { airPath, defs, depot, parcel } from "../site/lineart.ts";
 import "./home.css";
 
@@ -19,9 +19,9 @@ function sessionStorageGet() { try { const seen = sessionStorage.getItem("cff-he
 /* ---------- the parcel test ---------- */
 const L = {
   wide: { w: 800, h: 400, depot: [24, 118, 250, 132], horizon: 250, road: 356, pad: [330, 318], drone: [252, 214, 156, 117], cradle: [330, 286],
-    van: [438, 196, 330, 186], win: [472, 238, 160, 54], vanGo: 470, courier: [458, 226, 270, 152], cwin: [490, 262, 96, 40], route: 734 },
+    van: [438, 196, 330, 186], win: [472, 238, 160, 54], vanGo: 32, courier: [458, 226, 270, 152], cwin: [490, 262, 96, 40], route: 734 },
   tall: { w: 360, h: 540, depot: [24, 70, 312, 112], horizon: 182, road: 498, pad: [104, 318], drone: [34, 216, 140, 105], cradle: [104, 288],
-    van: [112, 336, 244, 138], win: [134, 368, 122, 44], vanGo: 320, courier: [128, 360, 210, 118], cwin: [150, 388, 78, 34], route: 344 },
+    van: [112, 336, 244, 138], win: [134, 368, 122, 44], vanGo: 4, courier: [128, 360, 210, 118], cwin: [150, 388, 78, 34], route: 344 },
 };
 
 function scene(layout: Layout, kase: Case, total: number) {
@@ -53,8 +53,8 @@ function scene(layout: Layout, kase: Case, total: number) {
     ${courierG}${vanG}
     <g id="pt-drone"><image href="${R}drone-sprite-480.webp" x="${dx}" y="${dy}" width="${dw}" height="${dh}" preserveAspectRatio="xMidYMid meet"/></g>
     <g id="pt-fly" opacity="0">${parcel(0, 0, 16, "story")}</g>
-    <g id="pt-cancel" opacity="0"><rect x="${g.courier[0] + 20}" y="${g.courier[1] - 6}" width="150" height="30" rx="15" fill="#FFC4A3"/><text x="${g.courier[0] + 95}" y="${g.courier[1] + 14}" text-anchor="middle">✕ Trip cancelled</text></g>
-    <text id="pt-tag" x="${layout === "wide" ? g.van[0] + 40 : g.van[0] + 10}" y="${g.van[1] + 8}" class="label-muted">${kase === "van" ? "Van with today's parcels" : "Courier booked for one parcel"}</text>
+    ${kase === "courier" ? `<g id="pt-backup" opacity="0"><rect x="${g.courier[0] + 14}" y="${g.courier[1] - 6}" width="176" height="30" rx="15" fill="#fff" stroke="#5b747c" stroke-dasharray="4 4"/><text class="label-muted" x="${g.courier[0] + 102}" y="${g.courier[1] + 14}" text-anchor="middle">Backup possible</text></g>` : ""}
+    <text id="pt-tag" x="${layout === "wide" ? g.van[0] + 40 : g.van[0] + 10}" y="${g.van[1] + 8}" class="label-muted">${kase === "van" ? "Van with today's parcels" : ""}</text>
     <circle id="pt-start" cx="${sx}" cy="${sy}" r="0"/></svg>`;
 }
 
@@ -62,14 +62,8 @@ function initParcelTest() {
   const root = document.querySelector<HTMLElement>(".pt")!;
   const stage = document.getElementById("pt-stage")!;
   const total = Number(document.querySelector('[data-claim^="illustrative:van_parcels_atmos"]')?.textContent ?? 10);
-  const feedback = document.getElementById("pt-feedback")!;
-  const rows = [...document.querySelectorAll<HTMLElement>("#pt-bill li")];
-  const replay = document.getElementById("pt-replay")!;
-  const QUESTIONS = {
-    van: document.getElementById("pt-question")!.innerHTML,
-    courier: "A courier van would set off with just this one urgent parcel. Is it cheaper to fly it?",
-  };
-  let kase: Case = "van", run = 0, guess: string | null = null;
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".pt-tabs button")];
+  let kase: Case = "van", run = 0, seen = false;
   const layout = (): Layout => (stage.clientWidth < 560 ? "tall" : "wide");
   let drawn: Layout = layout();
 
@@ -78,50 +72,20 @@ function initParcelTest() {
     stage.querySelectorAll("*").forEach((el) => el.getAnimations?.().forEach((a) => a.cancel()));
     drawn = layout();
     stage.innerHTML = scene(drawn, kase, total);
-    rows.forEach((r) => r.classList.remove("shown"));
     root.dataset.state = "ready";
   }
 
-  function setCase(next: Case, focus = false) {
-    kase = next;
-    root.dataset.case = next;
-    document.querySelectorAll<HTMLButtonElement>(".pt-tabs [role=tab]").forEach((t) => {
-      const on = t.dataset.case === next;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (on && focus) t.focus();
-    });
-    document.getElementById("pt-panel")!.setAttribute("aria-labelledby", `tab-${next}`);
-    document.getElementById("pt-question")!.innerHTML = QUESTIONS[next];
-    document.querySelectorAll("[data-guess]").forEach((b) => b.setAttribute("aria-pressed", "false"));
-    feedback.textContent = "";
-    replay.hidden = true;
-    guess = null;
-    reset();
-  }
-
-  async function play(g: string, follow = true) {
+  /** The ledger is always complete; the picture only illustrates which road cost goes away. */
+  async function play() {
     reset();
     const mine = run, alive = () => mine === run;
-    guess = g;
     root.dataset.state = "playing";
-    // bring the picture into view if the click happened with it off screen
-    if (follow) stage.scrollIntoView({ block: "nearest", behavior: motionOff() ? "auto" : "smooth" });
-    document.querySelectorAll("[data-guess]").forEach((b) => b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.guess === g)));
-    feedback.textContent = kase === "van" ? "Watch: one parcel moves to the drone." : "Watch: the courier trip is called off.";
     const lay = L[drawn];
     const start = stage.querySelector<SVGCircleElement>("#pt-start")!;
     const [sx, sy] = [Number(start.getAttribute("cx")), Number(start.getAttribute("cy"))];
     const [tx, ty] = lay.cradle;
     const fly = stage.querySelector<SVGGElement>("#pt-fly")!, slot = stage.querySelector("#pt-slot")!, air = stage.querySelector("#pt-air")!;
-    if (kase === "courier") {
-      const route = stage.querySelector<SVGPathElement>("#pt-route")!;
-      const len = route.getTotalLength();
-      route.style.strokeDasharray = `${len}`;
-      await animate(route, [{ strokeDashoffset: "0" }, { strokeDashoffset: `${-len}` }], 600, "cubic-bezier(.65,0,.35,1)");
-      if (!alive()) return;
-    }
-    // the parcel lifts along an arc into the drone's cradle (800 ms)
+    // the parcel lifts along an arc into the drone's cradle
     animate(air, [{ opacity: 0 }, { opacity: 1 }], 200);
     animate(slot, [{ opacity: 1 }, { opacity: 0 }], 150);
     const lift = Math.hypot(tx - sx, ty - sy) * 0.32;
@@ -133,49 +97,43 @@ function initParcelTest() {
     if (!alive()) return;
     animate(air, [{ opacity: 1 }, { opacity: 0 }], 300);
     if (kase === "van") {
-      const van = stage.querySelector("#pt-van")!;
       stage.querySelector("#pt-tag")!.textContent = "The van still goes, with the other nine";
-      await animate(van, [{ transform: "translateX(0)" }, { transform: `translateX(${lay.vanGo}px)` }], 600, "cubic-bezier(.55,0,.75,.4)");
+      await animate(stage.querySelector("#pt-van")!, [{ transform: "translateX(0)" }, { transform: `translateX(${lay.vanGo}px)` }], 600);
     } else {
-      const courier = stage.querySelector("#pt-courier")!;
-      await Promise.all([animate(courier, [{ opacity: 1, filter: "grayscale(0)" }, { opacity: 0.38, filter: "grayscale(1)" }], 600),
-        animate(stage.querySelector("#pt-cancel")!, [{ opacity: 0 }, { opacity: 1 }], 400, "ease-out", 200)]);
+      await Promise.all([animate(stage.querySelector("#pt-courier")!, [{ opacity: 1, filter: "grayscale(0)" }, { opacity: 0.3, filter: "grayscale(1)" }], 600),
+        animate(stage.querySelector("#pt-route")!, [{ opacity: 1 }, { opacity: 0.25 }], 600),
+        animate(stage.querySelector("#pt-backup")!, [{ opacity: 0 }, { opacity: 1 }], 400, "ease-out", 200)]);
     }
     if (!alive()) return;
-    for (const [i, row] of rows.entries()) {
-      if (i) await wait(300);
-      if (!alive()) return;
-      row.classList.add("shown");
-    }
-    const answer = kase === "van" ? "road" : "drone";
-    feedback.innerHTML = `${g === answer ? "✓ You called it." : "✕ Not this time."} ${answer === "road" ? "Road is cheaper here: the van was going anyway." : "The drone is cheaper here: it replaces a whole trip."}`;
-    replay.hidden = false;
     root.dataset.state = "done";
     document.documentElement.dataset.revealed = kase;
     // the loaded drone lifts away
-    const drone = stage.querySelector("#pt-drone")!;
-    animate(drone, [{ transform: "none" }, { transform: "translateY(-46px)" }], 700, "cubic-bezier(.16,1,.3,1)");
+    animate(stage.querySelector("#pt-drone")!, [{ transform: "none" }, { transform: "translateY(-46px)" }], 700, "cubic-bezier(.16,1,.3,1)");
     animate(fly, [{ transform: frames[10].transform }, { transform: `translate(${tx}px, ${ty - 46}px)` }], 700, "cubic-bezier(.16,1,.3,1)");
   }
 
-  document.querySelectorAll<HTMLButtonElement>(".pt-tabs [role=tab]").forEach((t, i, all) => {
-    t.addEventListener("click", () => setCase(t.dataset.case as Case));
-    t.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      setCase(all[(i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length].dataset.case as Case, true);
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-guess]").forEach((b) => b.addEventListener("click", () => play(b.dataset.guess!)));
-  replay.addEventListener("click", () => play(guess ?? "road"));
-  // redraw for the new shape, and replay the answer if one was showing (rotating a phone must not lose it)
+  function setCase(next: Case) {
+    kase = next;
+    root.dataset.case = next;
+    tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.case === next)));
+    document.querySelectorAll<HTMLElement>("[data-case-panel]").forEach((el) => { el.hidden = el.dataset.casePanel !== next; });
+    if (seen) play(); else reset();
+  }
+
+  tabs.forEach((t) => t.addEventListener("click", () => setCase(t.dataset.case as Case)));
+  document.getElementById("pt-replay")!.addEventListener("click", () => play());
+  // redraw for the new shape, and bring the picture back to where it was
   new ResizeObserver(() => {
     if (!stage.clientWidth || layout() === drawn) return;
-    const had = root.dataset.state !== "ready" && guess;
-    reset();
-    if (had) play(had, false);
+    if (seen) play(); else reset();
   }).observe(stage);
   setCase("van");
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    seen = true;
+    play();
+  }, { threshold: 0.5 }).observe(stage);
 }
 
 initShell();

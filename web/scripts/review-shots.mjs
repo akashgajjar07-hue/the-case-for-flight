@@ -9,7 +9,7 @@ for (const w of [1440, 390]) for (const route of ["", "drone/", "decision/", "we
   await p.goto(base + route);
   await p.waitForSelector("html[data-ready]");
   for (let y = 0; y < 20000; y += 600) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(40); }
-  if (route === "") await p.click('[data-guess="road"]');
+  if (route === "") await p.click("#pt-replay");
   if (route === "network/") await p.fill("#b-time", "780");
   await p.evaluate(() => scrollTo(0, 0));
   await p.waitForTimeout(900);

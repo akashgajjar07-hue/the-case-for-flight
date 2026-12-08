@@ -273,9 +273,11 @@ import yaml  # noqa: E402
 c = {k: v["value"] for k, v in yaml.safe_load((ROOT / "config" / "illustrative_constants.yml").read_text())["constants"].items()}
 expected = c["attempt"] + c["fallback_prob"] * c["dedicated"]
 assert round(expected, 9) == c["drone_expected"]
+assert c["backup_expected"] == c["dedicated"] / c["fallback_one_in"] == expected - c["attempt"]
 assert round(c["handling"] - expected, 9) == c["standard_loss"] == -c["pay_more"] and round(c["dedicated"] - expected, 9) == c["urgent_gain"]
 write_json(PUBLIC / "parcel.json", {k: c[k] for k in ("handling", "dedicated", "attempt", "fallback_prob", "drone_expected",
-                                                      "standard_loss", "urgent_gain", "van_parcels_atmos", "pay_more")})
+                                                      "standard_loss", "urgent_gain", "van_parcels_atmos", "pay_more",
+                                                      "fallback_one_in", "backup_expected")})
 
 # ---- the assumed weather limits, for the Weather page (assumptions, not aircraft data) ----
 env = yaml.safe_load((ROOT / "config" / "envelopes.yml").read_text())

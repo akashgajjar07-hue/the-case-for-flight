@@ -30,8 +30,8 @@ const scrollTo = (page, sel) => page.evaluate((s) => document.querySelector(s).s
 await record("1-home-parcel-test", "", async (p, snap, wait) => {
   await wait(250); await snap(); await wait(1500);
   await scrollTo(p, "#parcel-test"); await wait(700);
-  await p.click('[data-guess="road"]'); await wait(450); await snap(); await wait(500); await snap(); await wait(2600); await snap();
-  await p.click("#tab-courier"); await wait(600); await p.click('[data-guess="drone"]'); await wait(3500);
+  await p.click("#pt-replay"); await wait(450); await snap(); await wait(500); await snap(); await wait(2600); await snap();
+  await p.click('.pt-tabs [data-case="courier"]'); await wait(3500);
 });
 await record("2-drone-explode-select", "drone/", async (p, snap, wait) => {
   await scrollTo(p, ".exhibit-band"); await wait(600);
