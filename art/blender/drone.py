@@ -201,6 +201,9 @@ def battery(root):
         kit.box("latch", (0.026, 0.090, 0.105), (x, -0.04, z), "peach", root, bevel=0.010)
         kit.box("grip", (0.012, 0.25, 0.062), (x, 0.21, z), "rubber", root, bevel=0.005)
     kit.box("endcap", (0.37, 0.022, 0.110), (0, -0.175, z), "composite_grey", root, bevel=0.010)
+    for k in range(6):  # cell ridges along each flank
+        for x in (-0.218, 0.218):
+            kit.box("ridge", (0.008, 0.012, 0.10), (x, -0.10 + 0.045 * k, z), "carbon_dark", root, bevel=0.003, segments=1)
     for k in range(3):
         kit.box("charge_light", (0.052, 0.008, 0.024), (-0.078 + 0.078 * k, -0.190, z), "cobalt_glow", root, bevel=0.003)
 

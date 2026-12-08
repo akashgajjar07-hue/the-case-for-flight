@@ -60,6 +60,8 @@ def format_value(value, fmt: str) -> str:
     """Independent re-implementation of the website's number formats."""
     if fmt == "str":
         return str(value)
+    if fmt in ("aedkabs", "d1abs"):  # magnitude only; the sign is carried by the words around it
+        return format_value(abs(float(value)), fmt[:-3])
     x = Decimal(repr(float(value)))
 
     def num(v: Decimal, places: int) -> str:

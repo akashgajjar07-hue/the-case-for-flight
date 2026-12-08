@@ -61,25 +61,28 @@ def arch(cx, r, n=10):
     return [(cx - r * math.cos(math.pi * k / n), 0.28 + r * math.sin(math.pi * k / n)) for k in range(n + 1)]
 
 
-def van(name="van", length=2.55, height=1.0, accent="cobalt_anodised", parent=None):
-    """length: half length of the body; height scales the roofline."""
+def van(name="van", length=2.55, height=1.0, accent="cobalt_anodised", parent=None, body_material="composite_white"):
+    """length: half length of the body; height scales the roofline. Modern rounded van, no badges or lettering."""
     root = kit.empty(name, (0, 0, 0), parent)
     body = kit.empty(f"{name}_body", (0, 0, 0), root)
     L, k = length / 2.55, height
     H = lambda z: 0.28 + (z - 0.28) * k
     fx, rx = -1.55 * L, 1.55 * L                      # wheel centres
-    profile = [(-2.52 * L, H(0.42)), (-2.50 * L, 0.30), *arch(fx, 0.43), *arch(rx, 0.43), (2.46 * L, 0.30),
-               (2.55 * L, H(0.50)), (2.55 * L, H(2.20)), (2.42 * L, H(2.38)), (-0.55 * L, H(2.40)),
-               (-1.18 * L, H(2.22)), (-1.95 * L, H(1.47)), (-2.38 * L, H(1.22)), (-2.55 * L, H(0.92))]
-    half = lambda z: 0.99 - max(0.0, z - H(1.25)) * 0.13
-    extrude_profile("shell", profile, half, "composite_white", body, bevel=0.085)
+    # rounded roof running into a long raked windscreen, short bonnet and a blunt rounded nose (refined pass)
+    profile = [(-2.55 * L, H(0.50)), (-2.50 * L, 0.30), *arch(fx, 0.43), *arch(rx, 0.43), (2.46 * L, 0.30),
+               (2.55 * L, H(0.50)), (2.56 * L, H(2.16)), (2.52 * L, H(2.31)), (2.40 * L, H(2.39)),
+               (-0.30 * L, H(2.41)), (-0.78 * L, H(2.37)), (-1.10 * L, H(2.27)), (-1.32 * L, H(2.08)),
+               (-1.93 * L, H(1.40)), (-2.22 * L, H(1.27)), (-2.45 * L, H(1.15)), (-2.57 * L, H(0.96)),
+               (-2.58 * L, H(0.70))]
+    half = lambda z: 0.99 - max(0.0, z - H(1.30)) * 0.15
+    extrude_profile("shell", profile, half, body_material, body, bevel=0.13, segments=7)
     for s in (-1, 1):
         y = s * 0.985
-        panel("cab_window", [(-1.90 * L, H(1.50)), (-1.20 * L, H(2.16)), (-0.62 * L, H(2.22)), (-0.62 * L, H(1.50))],
-              s * (half(H(1.8)) - 0.002), "canopy_tint", body)
-        panel("sill", [(fx + 0.45, 0.31), (rx - 0.45, 0.31), (rx - 0.45, 0.52), (fx + 0.45, 0.52)], y,
-              "petrol_structure", body, thickness=0.018)
-        panel("stripe", [(-2.36 * L, H(1.06)), (2.50 * L, H(1.06)), (2.50 * L, H(1.12)), (-2.36 * L, H(1.12))], y,
+        panel("cab_window", [(-1.86 * L, H(1.48)), (-1.26 * L, H(2.10)), (-0.60 * L, H(2.20)), (-0.60 * L, H(1.48))],
+              s * (half(H(1.8)) - 0.002), "glass_dark", body)
+        panel("sill", [(fx + 0.45, 0.31), (rx - 0.45, 0.31), (rx - 0.45, 0.56), (fx + 0.45, 0.56)], y,
+              "carbon_dark", body, thickness=0.018)
+        panel("stripe", [(-2.40 * L, H(1.075)), (2.50 * L, H(1.075)), (2.50 * L, H(1.10)), (-2.40 * L, H(1.10))], y,
               accent, body, thickness=0.006, bevel=0.002)
         for x in (-0.52 * L, 0.95 * L):
             panel("seam", [(x, 0.58), (x + 0.014, 0.58), (x + 0.014, H(2.12)), (x, H(2.12))], s * 0.975,
@@ -89,7 +92,7 @@ def van(name="van", length=2.55, height=1.0, accent="cobalt_anodised", parent=No
         kit.box("mirror_arm", (0.07, 0.17, 0.05), (-1.78 * L, s * 1.05, H(1.44)), "carbon_dark", body, bevel=0.015)
         kit.box("mirror", (0.12, 0.09, 0.26), (-1.78 * L, s * 1.15, H(1.55)), "composite_white", body, bevel=0.035)
         kit.box("tail_light", (0.04, 0.09, 0.50), (2.555 * L, s * 0.84, H(1.35)), "peach", body, bevel=0.015)
-        kit.box("head_light", (0.10, 0.34, 0.075), (-2.49 * L, s * 0.60, H(0.99)), "cobalt_glow", body, bevel=0.025)
+        kit.box("drl", (0.05, 0.05, 0.24), (-2.555 * L, s * 0.86, H(0.80)), "led_white", body, bevel=0.018)
         for x in (fx, rx):
             wheel(root, x, s * 0.86)
             kit.tube("arch_trim", [(x - 0.46 * math.cos(math.pi * t / 8), s * 0.985, 0.28 + 0.46 * math.sin(math.pi * t / 8))
@@ -97,17 +100,18 @@ def van(name="van", length=2.55, height=1.0, accent="cobalt_anodised", parent=No
     # windscreen on the sloped face
     bm = bmesh.new()
     rows = []
-    for x, z in ((-1.93 * L, H(1.52)), (-1.57 * L, H(1.875)), (-1.21 * L, H(2.215))):
+    for x, z in ((-1.90 * L, H(1.45)), (-1.60 * L, H(1.78)), (-1.30 * L, H(2.10))):
         w = half(z) - 0.10
         rows.append([Vector((x - 0.032, -w, z + 0.032)), Vector((x - 0.045, 0, z + 0.045)), Vector((x - 0.032, w, z + 0.032))])
     kit.grid_mesh(bm, rows)
-    screen = kit.finish("windscreen", bm, "canopy_tint", body, sharp_deg=60)
+    screen = kit.finish("windscreen", bm, "glass_dark", body, sharp_deg=60)
     mod = screen.modifiers.new("solid", "SOLIDIFY")
     mod.thickness, mod.offset = 0.02, 0.0
-    kit.box("grille", (0.05, 1.05, 0.20), (-2.515 * L, 0, H(0.70)), "carbon_dark", body, bevel=0.022)
+    kit.box("light_bar", (0.05, 1.62, 0.032), (-2.475 * L, 0, H(1.13)), "led_white", body, bevel=0.012)
+    kit.box("intake", (0.05, 1.30, 0.16), (-2.56 * L, 0, 0.56), "carbon_dark", body, bevel=0.04)
     kit.box("bumper", (0.16, 1.80, 0.20), (-2.47 * L, 0, 0.43), "petrol_structure", body, bevel=0.07)
     kit.box("rear_bumper", (0.12, 1.84, 0.18), (2.52 * L, 0, 0.42), "petrol_structure", body, bevel=0.06)
-    kit.box("roof_rail", (2.3 * L, 1.2, 0.035), (0.9 * L, 0, H(2.41)), "composite_grey", body, bevel=0.015)
+
     return root
 
 

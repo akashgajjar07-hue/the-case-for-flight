@@ -1,134 +1,118 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Case for Flight: when does the sky make business sense?</title>
-  <meta name="description" content="A decision screen for drone investment in light business-to-business logistics, set in Abu Dhabi. It is allowed to say no. Independent, AI-assisted research by Akash Gajjar." />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <meta charset="utf-8">
+  <!--@head-->
+  <title>The Case for Flight: should a business deliver parcels by drone?</title>
+  <meta name="description" content="An independent study for Abu Dhabi: when do delivery drones beat vans on cost? Try the parcel test, then see what the simulation found.">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/art/hero-desktop-840.avif 840w, /assets/art/hero-desktop-1260.avif 1260w, /assets/art/hero-desktop-1672.avif 1672w" imagesizes="(min-width: 1024px) 660px, (min-width: 640px) min(720px, calc(100vw - 80px)), 1px" media="(min-width: 640px)" fetchpriority="high">
+  <script type="module" src="/src/pages/home.ts"></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <a class="brand" href="#main"><img src="/assets/favicon.svg" width="28" height="28" alt="" /><span>The Case for Flight</span></a>
-    <nav aria-label="Main">
-      <a href="#invest">Decision</a>
-      <a href="#sky">Weather &amp; risk</a>
-      <a href="#evidence">Evidence</a>
-      <a href="./method/">Method</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">When does the sky make business sense?</p>
-          <h1 id="hero-title">Faster isn't always cheaper.</h1>
-          <p class="lede">Should an Abu Dhabi business add a small drone service to its road network for light, urgent deliveries between its own sites? This screen weighs that against a well-run van and courier operation. <strong>It is allowed to answer no.</strong></p>
-          <p class="actions">
-            <a class="button" href="#invest">Test a business case</a>
-            <button type="button" class="button ghost" id="tour-start">Take the guided tour</button>
-          </p>
-          <p class="byline">Independent, AI-assisted research by Akash Gajjar. Real airport weather and road geometry; assumed costs and demand.</p>
+<body class="page-home">
+<!--@nav:home-->
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">An independent study · Abu Dhabi</p>
+        <h1 id="hero-title">Faster isn't always cheaper.</h1>
+        <p class="lede">Should a business send parcels by drone or by van? We tested it for Abu Dhabi, and the answer is usually “not yet”.</p>
+        <div class="row hero-actions">
+          <a class="button primary" href="#parcel-test">Try the parcel test</a>
+          <a class="text-link" href="/the-case-for-flight/summary/">Read the 60-second summary</a>
         </div>
-        <figure class="hero-art">
-          <div id="hero-scene"></div>
-          <figcaption><button type="button" class="button small" id="hero-play">Play one delivery round</button> <span>Schematic, not a real route.</span></figcaption>
-        </figure>
       </div>
-      <div class="wrap">
-        <div id="bottom-line"></div>
-        <h2 class="sr-only">Three things the study found</h2>
-        <ol class="takeaways" id="takeaways"><li>Loading findings…</li></ol>
-      </div>
-    </section>
-
-    <section id="parcel" aria-labelledby="parcel-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">Start here</p>
-          <h2 id="parcel-title">The parcel that shouldn't fly</h2>
-          <p>Taking one parcel off a van that still drives its round saves almost nothing. Tap parcels to send them by drone and watch what is really avoided.</p>
-        </header>
-        <div id="parcel-game"></div>
-      </div>
-    </section>
-
-    <section id="invest" aria-labelledby="invest-title" class="tint">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">The decision</p>
-          <h2 id="invest-title">Should you invest?</h2>
-          <p>Choose what you know about your business. The verdict then covers every tested value of what you probably don't know yet.</p>
-        </header>
-        <div id="invest-tool" class="invest"></div>
-      </div>
-    </section>
-
-    <section id="changes" aria-labelledby="changes-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">What to find out</p>
-          <h2 id="changes-title">What changes the answer</h2>
-          <p>Move one input at a time and see which ones can flip the verdict. Those are the facts worth paying for.</p>
-        </header>
-        <div id="changes-tool"></div>
-      </div>
-    </section>
-
-    <section id="sky" aria-labelledby="sky-title" class="night">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">Weather and grounding</p>
-          <h2 id="sky-title">When the sky closes</h2>
-          <p>Seven years of hourly airport reports, tested against two analytical weather envelopes. These are research assumptions, not aircraft operating limits.</p>
-        </header>
-        <div id="sky-tool"></div>
-      </div>
-    </section>
-
-    <section id="fleet" aria-labelledby="fleet-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">Capacity</p>
-          <h2 id="fleet-title">How many drones?</h2>
-          <p>A year of operations, simulated parcel by parcel. Road only is the point to beat: higher is cheaper, further right is more punctual.</p>
-        </header>
-        <div id="fleet-tool"></div>
-      </div>
-    </section>
-
-    <section id="replay" aria-labelledby="replay-title" class="tint">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">Inside the simulation</p>
-          <h2 id="replay-title">Follow one shipment</h2>
-          <p>Replay one simulated day and ask why each parcel travelled the way it did.</p>
-        </header>
-        <div id="replay-tool"></div>
-      </div>
-    </section>
-
-    <section id="evidence" aria-labelledby="evidence-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">Before committing capital</p>
-          <h2 id="evidence-title">What you'd need to know first</h2>
-          <p>Suitable public data on UAE shipment demand, courier tariffs, drone costs and aircraft performance was not located in this research. Each item below would replace an assumption with evidence.</p>
-        </header>
-        <div id="evidence-list"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p><strong>Independent, AI-assisted research by Akash Gajjar.</strong> Not affiliated with any organisation mentioned. Regulatory status: Unknown. Safety: not assessed.</p>
-      <p>Road data © OpenStreetMap contributors (ODbL). Weather reports from the Iowa Environmental Mesonet. <a href="./method/">Method, tests and sources</a> · <a href="https://github.com/akashgajjar07-hue/the-case-for-flight">Code and data</a></p>
+      <figure class="hero-art">
+        <div class="frame hero-frame">
+          <picture>
+            <source media="(max-width: 639px)" type="image/avif" srcset="/assets/art/hero-mobile-600.avif 600w, /assets/art/hero-mobile-941.avif 941w" sizes="min(420px, calc(100vw - 24px))">
+            <source media="(max-width: 639px)" type="image/webp" srcset="/assets/art/hero-mobile-600.webp 600w, /assets/art/hero-mobile-941.webp 941w" sizes="min(420px, calc(100vw - 24px))">
+            <source type="image/avif" srcset="/assets/art/hero-desktop-840.avif 840w, /assets/art/hero-desktop-1260.avif 1260w, /assets/art/hero-desktop-1672.avif 1672w" sizes="(min-width: 1024px) 660px, min(720px, calc(100vw - 80px))">
+            <source type="image/webp" srcset="/assets/art/hero-desktop-840.webp 840w, /assets/art/hero-desktop-1260.webp 1260w, /assets/art/hero-desktop-1672.webp 1672w" sizes="(min-width: 1024px) 660px, min(720px, calc(100vw - 80px))">
+            <img src="/assets/art/hero-desktop-1260.webp" width="1672" height="941" fetchpriority="high" data-native="1672"
+              alt="Concept artwork: a white delivery drone with an empty cargo cradle hovers over a bright logistics forecourt. A white van is parked beside one cardboard parcel on a low lit stand.">
+          </picture>
+        </div>
+        <svg class="line-ext hero-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="air" d="M0 14 C -6 6, -12 4, -16 5" vector-effect="non-scaling-stroke"/><path class="road" d="M0 88 C -6 88, -10 90, -15 90" vector-effect="non-scaling-stroke"/></svg>
+        <figcaption class="caption">Concept artwork. Fictional site; not a real aircraft or location.</figcaption>
+      </figure>
     </div>
-  </footer>
-  <noscript><p class="noscript">This site needs JavaScript for its interactive figures. The findings are also in the repository's research folder.</p></noscript>
-  <script type="module" src="/src/main.ts"></script>
+  </section>
+
+  <section class="band parcel-band" id="parcel-test" aria-labelledby="pt-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The parcel test</p>
+        <h2 id="pt-title">Should this one parcel fly?</h2>
+        <p>Pick a situation, make your guess, then watch the costs add up. The numbers are a simple worked example.</p>
+      </div>
+      <div class="pt" data-case="van">
+        <div class="pt-tabs" role="tablist" aria-label="Situation">
+          <button type="button" role="tab" id="tab-van" aria-selected="true" aria-controls="pt-panel" data-case="van">The van is going anyway</button>
+          <button type="button" role="tab" id="tab-courier" aria-selected="false" aria-controls="pt-panel" data-case="courier" tabindex="-1">A courier would go just for this parcel</button>
+        </div>
+        <div class="pt-panel" id="pt-panel" role="tabpanel" aria-labelledby="tab-van">
+          <p class="pt-question" id="pt-question">A van is already leaving with {{i:van_parcels_atmos|int}} parcels. Is it cheaper to fly one of them?</p>
+          <div class="pt-guess row" role="group" aria-label="Your guess">
+            <span class="pt-guess-label">Your guess:</span>
+            <button type="button" class="chip-button" data-guess="road" aria-pressed="false">Road</button>
+            <button type="button" class="chip-button" data-guess="drone" aria-pressed="false">Drone</button>
+            <button type="button" class="chip-button" id="pt-replay" hidden>Play again</button>
+          </div>
+          <div class="pt-stage" id="pt-stage" aria-hidden="true"></div>
+          <p class="pt-feedback" id="pt-feedback" aria-live="polite"></p>
+          <ol class="bill" id="pt-bill" aria-live="polite">
+            <li data-row="0"><span class="bill-label">Road cost you avoid</span><strong class="bill-value" data-show="van">{{i:handling|aed}}</strong><strong class="bill-value" data-show="courier">{{i:dedicated|aed}}</strong><span class="bill-note" data-show="van">Only the handling. The van still goes.</span><span class="bill-note" data-show="courier">The whole courier trip is cancelled.</span></li>
+            <li data-row="1"><span class="bill-label">Expected drone cost</span><strong class="bill-value">{{i:drone_expected|aed}}</strong><span class="bill-note">{{i:attempt|aed}} per flight, plus a one-in-twelve chance of a {{i:dedicated|aed}} backup trip.</span></li>
+            <li data-row="2" class="bill-total"><span class="bill-label">So flying it</span><strong class="bill-value loss" data-show="van"><span aria-hidden="true">▲ </span>You pay {{i:pay_more|aed}} more</strong><strong class="bill-value gain" data-show="courier"><span aria-hidden="true">✓ </span>You save {{i:urgent_gain|aed}}</strong><span class="bill-note">On this parcel, before the cost of owning drones.</span></li>
+          </ol>
+          <p class="note pt-note"><span class="prov illustration" data-prov="illustration">Illustration</span> Arithmetic illustration, not a simulation result. Fixed ownership costs not included. Urgent doesn't always mean a courier trip is avoided.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist findings" aria-labelledby="found-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we found</p>
+        <h2 id="found-title">Three things the study shows</h2>
+        <p>Simulated years of parcels across two kinds of business network, with stated costs and real airport weather.</p>
+      </div>
+      <ol class="finding-list">
+        <li class="finding reveal">
+          <p class="finding-big"><span>{{h:city_invest/k|int}}</span> <span class="finding-of">of {{h:city_invest/of|int}}</span></p>
+          <div>
+            <h3>Drones never paid off in the compact city network.</h3>
+            <p>In a compact city network, {{h:city_invest/k|int}} of {{h:city_invest/of|int}} tested combinations favoured buying drones. In a spread-out industrial network, {{h:industrial_invest/k|int}} of {{h:industrial_invest/of|int}} did.</p>
+            <p class="scope"><span class="prov simulation" data-prov="simulation">Simulation</span> Full ownership cost. Cautious weather limits. Courier trips charged for driving time and distance.</p>
+            <a class="text-link" href="/the-case-for-flight/decision/">See how</a>
+          </div>
+        </li>
+        <li class="finding reveal">
+          <p class="finding-big"><span>{{h:h5_urgent_only_cheaper/k|int}}</span> <span class="finding-of">of {{h:h5_urgent_only_cheaper/of|int}}</span></p>
+          <div>
+            <h3>The simple plan beat the clever one.</h3>
+            <p>Flying only urgent parcels cost less to run than choosing the cheapest option for every parcel in {{h:h5_urgent_only_cheaper/k|int}} of {{h:h5_urgent_only_cheaper/of|int}} matched cases.</p>
+            <p class="scope"><span class="prov simulation" data-prov="simulation">Simulation</span> Yearly running cost only: road costs plus drone flights, without ownership costs.</p>
+            <a class="text-link" href="/the-case-for-flight/decision/#fleet">See how</a>
+          </div>
+        </li>
+        <li class="finding reveal">
+          <p class="finding-big"><span>{{h:h4_reversed/share|pct0}}</span></p>
+          <div>
+            <h3>A long no-fly spell wipes out thin margins.</h3>
+            <p>In a {{h:h4_reversed/days|int}}-day no-fly stress scenario, {{h:h4_reversed/k|int}} of {{h:h4_reversed/of|int}} barely profitable cases lost their value.</p>
+            <p class="scope"><span class="prov calculation" data-prov="calculation">Calculation</span> “Barely profitable” means a {{h:h4_reversed/borderline}}. These are calculated cases, not businesses or odds.</p>
+            <a class="text-link" href="/the-case-for-flight/weather/#no-fly">See how</a>
+          </div>
+        </li>
+      </ol>
+      <p class="alt-pointer">A different way of charging driver time would favour drones in more industrial cases. <a href="/the-case-for-flight/evidence/#corrections">See Evidence</a>.</p>
+    </div>
+  </section>
+  <!--@next:drone/|Inside the Drone|What would you actually be buying?-->
+</main>
+<!--@footer-->
 </body>
 </html>

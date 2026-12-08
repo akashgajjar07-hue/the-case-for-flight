@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--@head-->
+  <title>Decision Lab · The Case for Flight</title>
+  <meta name="description" content="Choose your network, parcel volume and costs. See whether drones pay back in every tested combination, and print a decision memo.">
+  <script type="module" src="/src/pages/decision.ts"></script>
+</head>
+<body class="page-decision">
+<!--@nav:decision-->
+<main id="main">
+  <section class="page-hero band tight">
+    <div class="wrap">
+      <p class="eyebrow">Decision Lab</p>
+      <h1>You're the planner. Would you buy drones?</h1>
+      <p class="lede">Describe your business. We look up every combination we tested that matches it, and tell you how many favoured drones.</p>
+    </div>
+  </section>
+
+  <section class="band lab-band" aria-label="Planner">
+    <div class="wrap lab">
+      <aside class="rail" aria-label="Your business">
+        <div class="rail-inner" id="controls">
+          <noscript><p>The planner needs JavaScript. The Evidence page lists every finding in plain text.</p></noscript>
+        </div>
+      </aside>
+      <div class="result" id="result">
+        <div class="verdict-block" id="verdict" aria-live="polite">
+          <p class="note">Loading the tested combinations…</p>
+        </div>
+
+        <section class="figure" id="fleet" aria-labelledby="fa-title">
+          <h2 class="figure-q" id="fa-title">Which fleet plan costs least, and does it stay on time?</h2>
+          <p class="figure-sub">Yearly cost compared with vans and couriers only, in dirhams. On-time change in percentage points for urgent parcels.</p>
+          <div id="chart-a"></div>
+        </section>
+
+        <section class="figure" id="matrix" aria-labelledby="fb-title">
+          <h2 class="figure-q" id="fb-title">Where are drones worth it?</h2>
+          <p class="figure-sub">Each square counts the tested combinations that favoured drones, for your other choices. Select a square to move there.</p>
+          <div id="chart-b"></div>
+        </section>
+
+        <section class="figure" id="breakeven" aria-labelledby="fc-title">
+          <h2 class="figure-q" id="fc-title">How many parcels before drones pay back?</h2>
+          <p class="figure-sub">With every other input at its middle value. Only the volumes we tested are shown.</p>
+          <div id="chart-c"></div>
+        </section>
+
+        <section class="memo-wrap" aria-labelledby="memo-title">
+          <h2 class="figure-q" id="memo-title">Your decision memo</h2>
+          <p class="figure-sub">Written from the data for your choices. Copy it or print it.</p>
+          <article class="memo" id="memo"></article>
+          <div class="row no-print"><button type="button" class="button small" id="memo-copy">Copy memo</button><button type="button" class="button small" id="memo-print">Print memo</button><span class="note" id="memo-status" aria-live="polite"></span></div>
+        </section>
+
+        <aside class="disclosures" aria-labelledby="disc-title">
+          <h2 class="h3" id="disc-title">Read these before you decide</h2>
+          <ul id="disclosures">
+            <li><b>Costs are assumptions.</b> Every price here is a stated value we chose, not a market quote.</li>
+            <li><b>Ownership or running costs.</b> Answers count the full cost of owning drones unless you switch to running costs only. Running costs alone are not a measure of profit.</li>
+            <li><b>Every day counts.</b> Parcels arrive on every day of the year. A weekdays-only check was not run.</li>
+            <li><b>No waiting before take-off.</b> The model adds no preparation delay before a drone launches.</li>
+            <li><b>Not modelled:</b> aircraft range, battery life and payload.</li>
+            <li><b>Permission to operate: Unknown. Safety: Not assessed.</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <!--@next:weather/|Weather & Risk|How often can a drone actually fly?-->
+</main>
+<!--@footer-->
+</body>
+</html>

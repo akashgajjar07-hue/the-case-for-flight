@@ -13,6 +13,8 @@ FULL_PATH = re.compile("/" + r"Users/|/home/[a-z]")
 
 
 def has_local_path(path: Path) -> bool:
+    if path.suffix in {".webp", ".avif"}:  # compressed images: only a full home path would be a real leak
+        return bool(FULL_PATH.search(path.read_bytes().decode(errors="ignore")))
     if path.suffix != ".glb":
         return bool(LOCAL_PATH.search(path.read_text(errors="ignore")))
     data = path.read_bytes()

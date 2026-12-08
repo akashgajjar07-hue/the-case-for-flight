@@ -4,6 +4,7 @@
   "drone_expected": 23,
   "fallback_prob": 0.08333333333333333,
   "handling": 2,
+  "pay_more": 21,
   "standard_loss": -21,
   "urgent_gain": 37,
   "van_parcels_atmos": 10

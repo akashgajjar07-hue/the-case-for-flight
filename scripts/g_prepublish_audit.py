@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 git = lambda *a, binary=False: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, check=True,
                                               text=not binary).stdout
-BINARY = (".woff", ".woff2", ".png", ".jpg", ".parquet", ".ico")
+BINARY = (".woff", ".woff2", ".png", ".jpg", ".parquet", ".ico", ".webp", ".avif", ".glb")  # scanned separately for full paths
 PRIVATE = ("private/", "data/raw/", "data/interim/", ".env", "results/des/ledgers/", "results/grid/shards/")
 PATTERNS = {
     "local path": re.compile("/" + r"Users/|/home/[a-z]|(?<![\w.])~" + "/"),

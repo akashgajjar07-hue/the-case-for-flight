@@ -10,3 +10,4 @@ constants:
   standard_loss: {value: -21, explanation: "Saving when a standard parcel leaves a van that still runs."}
   urgent_gain: {value: 37, explanation: "Saving when a drone replaces a dedicated trip."}
   van_parcels_atmos: {value: 10, explanation: "Parcels booked on the van in the Atmosphere loading bay, including the story parcel."}
+  pay_more: {value: 21, explanation: "Extra cost of flying one parcel off a van that leaves anyway: drone_expected minus handling (the size of standard_loss)."}

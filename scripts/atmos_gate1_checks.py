@@ -273,6 +273,6 @@ import yaml  # noqa: E402
 c = {k: v["value"] for k, v in yaml.safe_load((ROOT / "config" / "illustrative_constants.yml").read_text())["constants"].items()}
 expected = c["attempt"] + c["fallback_prob"] * c["dedicated"]
 assert round(expected, 9) == c["drone_expected"]
-assert round(c["handling"] - expected, 9) == c["standard_loss"] and round(c["dedicated"] - expected, 9) == c["urgent_gain"]
+assert round(c["handling"] - expected, 9) == c["standard_loss"] == -c["pay_more"] and round(c["dedicated"] - expected, 9) == c["urgent_gain"]
 write_json(PUBLIC / "parcel.json", {k: c[k] for k in ("handling", "dedicated", "attempt", "fallback_prob", "drone_expected",
-                                                      "standard_loss", "urgent_gain", "van_parcels_atmos")})
+                                                      "standard_loss", "urgent_gain", "van_parcels_atmos", "pay_more")})
